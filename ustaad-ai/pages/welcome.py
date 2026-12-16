@@ -55,7 +55,7 @@ def render() -> None:
         with cols[idx]:
             st.markdown(
                 f"""
-                <div class="ustaad-card">
+                <div class="ustaad-card ustaad-subject-card">
                     <h4>{subj['title'].get(locale)}</h4>
                     <p>{subj['description'].get(locale)}</p>
                 </div>

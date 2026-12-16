@@ -153,6 +153,29 @@ def inject_accessible_css(
             margin-bottom: 0.9rem;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
         }}
+        .ustaad-subject-card {{
+            min-height: 225px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }}
+        .ustaad-subject-card h4 {{
+            margin: 0 0 0.5rem 0;
+            min-height: 3.1rem;
+            line-height: 1.35;
+        }}
+        .ustaad-subject-card p {{
+            margin: 0;
+            flex: 1;
+        }}
+        @media (max-width: 640px) {{
+            .ustaad-subject-card {{
+                min-height: auto;
+            }}
+            .ustaad-subject-card h4 {{
+                min-height: auto;
+            }}
+        }}
         .ustaad-badge {{
             display: inline-block;
             padding: 0.15rem 0.6rem;
