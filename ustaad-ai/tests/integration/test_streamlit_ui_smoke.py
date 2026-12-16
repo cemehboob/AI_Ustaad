@@ -64,3 +64,19 @@ def test_clicking_urdu_radio_switches_welcome_to_urdu() -> None:
     assert at.session_state["locale"] == "ur"
     assert "استاد AI" in at.title[0].value
     assert at.radio(key="welcome_top_lang_toggle").value == "ur"
+
+
+def test_math_solver_renders_only_in_mathematics_section() -> None:
+    # Math lesson -> solver IS rendered
+    at_math = AppTest.from_file(str(ROOT / "pages/lesson.py"), default_timeout=15)
+    at_math.session_state["active_lesson_id"] = "math-l1-place-value"
+    at_math.run()
+    assert not at_math.exception
+    assert any("Mathematics Question Solver" in m.value for m in at_math.markdown)
+
+    # English lesson -> solver is NOT rendered
+    at_en = AppTest.from_file(str(ROOT / "pages/lesson.py"), default_timeout=15)
+    at_en.session_state["active_lesson_id"] = "english-l1-daily-sentences"
+    at_en.run()
+    assert not at_en.exception
+    assert not any("Mathematics Question Solver" in m.value for m in at_en.markdown)

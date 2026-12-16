@@ -6,6 +6,7 @@ import streamlit as st
 
 from components.feedback import render_empty_state, render_success_state
 from components.language import render_language_toggle, t
+from components.math_solver_ui import render_math_solver_section
 from components.navigation import navigate_to, render_shell
 from models.schemas import Locale
 
@@ -102,6 +103,10 @@ def render() -> None:
             use_container_width=True,
         ):
             navigate_to("tutor", lesson_id=lesson.id)
+
+    if lesson.subject_slug == "math":
+        st.divider()
+        render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
 
 
 if __name__ == "__main__":
