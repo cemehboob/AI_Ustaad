@@ -121,18 +121,45 @@ def _render_simulation(sol: MathSolution, key_prefix: str) -> None:
         st.plotly_chart(fig, use_container_width=True)
 
     elif sol.category == "fraction":
-        n1 = sol.sim_params.get("n1", 1)
-        d1 = sol.sim_params.get("d1", 2)
-        n2 = sol.sim_params.get("n2", 1)
-        d2 = sol.sim_params.get("d2", 4)
-        fig = go.Figure(data=[go.Bar(x=[f"First ({n1}/{d1})", f"Second ({n2}/{d2})"], y=[n1 / d1, n2 / d2], marker_color=["#0F766E", "#D97706"])])
-        fig.update_layout(height=250, yaxis_title="Decimal Value", margin=dict(l=20, r=20, t=20, b=25))
+        c1, c2, c3, c4 = st.columns(4)
+        n1 = c1.slider("Numerator 1", 0, 12, min(12, max(0, int(sol.sim_params.get("n1", 1)))), key=f"{key_prefix}_fn1")
+        d1 = c2.slider("Denominator 1", 1, 12, min(12, max(1, int(sol.sim_params.get("d1", 2)))), key=f"{key_prefix}_fd1")
+        n2 = c3.slider("Numerator 2", 0, 12, min(12, max(0, int(sol.sim_params.get("n2", 1)))), key=f"{key_prefix}_fn2")
+        d2 = c4.slider("Denominator 2", 1, 12, min(12, max(1, int(sol.sim_params.get("d2", 4)))), key=f"{key_prefix}_fd2")
+        op = str(sol.sim_params.get("op", "+"))
+        v1 = n1 / d1
+        v2 = n2 / d2
+        combined = v1 + v2 if op == "+" else (v1 - v2 if op == "-" else (v1 * v2 if op == "*" else (v1 / v2 if v2 != 0 else 0.0)))
+        fig = go.Figure(
+            data=[
+                go.Bar(
+                    x=[f"First ({n1}/{d1})", f"Second ({n2}/{d2})", f"Result ({op})"],
+                    y=[v1, v2, combined],
+                    marker_color=["#0F766E", "#0284C7", "#D97706"],
+                    text=[f"{v1:.3f}", f"{v2:.3f}", f"{combined:.3f}"],
+                    textposition="auto",
+                )
+            ]
+        )
+        fig.update_layout(height=270, yaxis_title="Decimal Value", margin=dict(l=20, r=20, t=20, b=25))
         st.plotly_chart(fig, use_container_width=True)
 
     elif sol.category == "arithmetic":
         val = float(sol.sim_params.get("value", 0.0))
         scale = st.slider("Explore Multiplier", 1, 10, 1, key=f"{key_prefix}_arith_mult")
-        st.info(f"Result × {scale} = **{val * scale:.4g}**")
+        fig = go.Figure(
+            data=[
+                go.Bar(
+                    x=["Base Result", f"Result × {scale}"],
+                    y=[val, val * scale],
+                    marker_color=["#0F766E", "#D97706"],
+                    text=[f"{val:.4g}", f"{val * scale:.4g}"],
+                    textposition="auto",
+                )
+            ]
+        )
+        fig.update_layout(height=250, margin=dict(l=20, r=20, t=20, b=25))
+        st.plotly_chart(fig, use_container_width=True)
 
 
 def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver") -> None:

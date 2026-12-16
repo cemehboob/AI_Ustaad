@@ -9,6 +9,7 @@ from components.language import apply_subject_locale, t
 from components.math_solver_ui import render_math_solver_section
 from components.navigation import navigate_to, render_shell
 from components.simulation_studio import render_simulation_studio
+from components.visual_demonstrations import render_lesson_visual_demo
 from models.schemas import Locale
 
 
@@ -108,12 +109,13 @@ def render() -> None:
         ):
             navigate_to("tutor", lesson_id=lesson.id)
 
-    st.divider()
-    render_simulation_studio(lesson, locale)
-
     if lesson.subject_slug == "math":
         st.divider()
         render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
+
+    st.divider()
+    render_lesson_visual_demo(lesson, locale)
+    render_simulation_studio(lesson, locale)
 
 
 if __name__ == "__main__":
