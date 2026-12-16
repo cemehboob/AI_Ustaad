@@ -296,16 +296,25 @@ def inject_accessible_css(
             unicode-bidi: plaintext;
             min-height: 36px;
         }}
+        [data-baseweb="select"] > div {{
+            min-height: 36px !important;
+            height: 36px !important;
+            border-radius: 8px !important;
+            font-size: 0.86rem !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }}
         .stButton > button,
         .stFormSubmitButton > button,
         .stDownloadButton > button {{
             min-height: 36px;
-            height: auto;
-            padding: 0.28rem 0.75rem;
+            height: 36px;
+            padding: 0.2rem 0.7rem;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            line-height: 1.25;
+            line-height: 1.2;
+            white-space: nowrap;
             background-color: {card_bg} !important;
             color: {fg_color} !important;
             border: 1.5px solid {accent_color} !important;
