@@ -42,7 +42,7 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         return
 
     with st.container(border=True):
-        c_mode, c_style, c_lang, c_opts, c_gen = st.columns([1.4, 1.5, 1.3, 1.5, 1.3])
+        c_mode, c_style, c_lang = st.columns([1.4, 1.5, 1.3])
 
         with c_mode:
             st.caption("Visual Mode (Admin Controlled)")
@@ -80,20 +80,20 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
             )
             sim_locale = Locale.UR if sim_lang_code == "ur" else Locale.EN
 
-        with c_opts:
+        c_opt1, c_opt2, c_gen = st.columns([1.4, 1.4, 1.4], vertical_alignment="center")
+        with c_opt1:
             enable_narration = st.checkbox(
                 "Voice Narration (Browser TTS)",
                 value=True,
                 key=f"sim_narr_{lesson.id}",
             )
+        with c_opt2:
             enable_subtitles = st.checkbox(
                 "Synchronized Subtitles",
                 value=True,
                 key=f"sim_subs_{lesson.id}",
             )
-
         with c_gen:
-            st.write("")
             if st.button(
                 "✨ Generate Simulation",
                 key=f"sim_gen_btn_{lesson.id}",
@@ -118,7 +118,7 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         enable_narration=enable_narration,
         enable_subtitles=enable_subtitles,
     )
-    components.html(sim_html, height=620, scrolling=True)
+    components.html(sim_html, height=690, scrolling=False)
 
     st.download_button(
         label="📥 Download Offline Simulation (HTML)",

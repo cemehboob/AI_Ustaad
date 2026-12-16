@@ -105,12 +105,12 @@ def render() -> None:
         ):
             navigate_to("tutor", lesson_id=lesson.id)
 
+    st.divider()
+    render_simulation_studio(lesson, locale)
+
     if lesson.subject_slug == "math":
         st.divider()
         render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
-
-    st.divider()
-    render_simulation_studio(lesson, locale)
 
 
 if __name__ == "__main__":

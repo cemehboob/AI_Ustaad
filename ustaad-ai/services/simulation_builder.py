@@ -187,9 +187,10 @@ def build_simulation_html(
 <title>Ustaad AI Simulation — {html.escape(lesson.title.get(locale))}</title>
 <style>
   * {{ box-sizing: border-box; }}
-  body {{
+  html, body {{
     margin: 0;
     padding: 0;
+    overflow: hidden;
     background: transparent;
     font-family: {'"Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif' if is_ur else '"Inter", "Segoe UI", system-ui, sans-serif'};
     color: #F8FAFC;
@@ -240,8 +241,8 @@ def build_simulation_html(
   }}
   .canvas-area {{
     position: relative;
-    padding: 20px 18px 14px 18px;
-    min-height: 315px;
+    padding: 16px 18px 12px 18px;
+    min-height: 270px;
     background-image:
       linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
       linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
