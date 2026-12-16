@@ -195,7 +195,7 @@ class AIService:
             )
             logger.warning("ai_tutor_error provider=%s err=%s", self._provider.provider_name, exc)
             return self._worked_example_fallback(
-                lesson, locale, "AI provider temporarily unavailable"
+                lesson, locale, str(exc)
             )
 
     def evaluate_open_response(
@@ -233,9 +233,9 @@ class AIService:
             logger.warning("ai_eval_error provider=%s err=%s", self._provider.provider_name, exc)
             res = DisabledAIProvider().evaluate_response(rubric, prompt, cleaned_ans, locale)
             res.disclaimer = (
-                "AI جائزہ فی الحال دستیاب نہیں ہو سکا۔ کوئی جعلی اسکور نہیں بنایا گیا۔"
+                f"AI جائزہ فی الحال دستیاب نہیں ہو سکا ({exc})۔ کوئی جعلی اسکور نہیں بنایا گیا۔"
                 if locale == Locale.UR
-                else "AI evaluation failed due to a temporary provider error. No fake estimate was generated."
+                else f"AI evaluation failed ({exc}). No fake estimate was generated."
             )
             return res
 

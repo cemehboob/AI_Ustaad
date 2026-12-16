@@ -45,14 +45,24 @@ class GroqAIProvider(BaseAIProvider):
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
         }
-        payload = {
-            "model": self.model_name,
-            "messages": [{"role": "user", "content": prompt_text}],
-            "temperature": 0.3,
-            "response_format": {"type": "json_object"},
-        }
-        last_error: Exception | None = None
-        for _ in range(self._max_retries + 1):
+        base_messages = [
+            {
+                "role": "system",
+                "content": "You are Ustaad AI. Follow all safety rules and respond ONLY with a valid JSON object.",
+            },
+            {"role": "user", "content": prompt_text},
+        ]
+        use_json_mode = True
+        last_error_detail = "unknown error"
+
+        for _ in range(self._max_retries + 2):
+            payload: dict[str, object] = {
+                "model": self.model_name,
+                "messages": base_messages,
+                "temperature": 0.3,
+            }
+            if use_json_mode:
+                payload["response_format"] = {"type": "json_object"}
             try:
                 if self._http_client is not None:
                     resp = self._http_client.post(
@@ -61,12 +71,33 @@ class GroqAIProvider(BaseAIProvider):
                 else:
                     with httpx.Client(timeout=self._timeout) as client:
                         resp = client.post(GROQ_API_URL, headers=headers, json=payload)
+
+                if resp.status_code == 400 and use_json_mode:
+                    # Fallback if Groq json_object validation rejects output on this model
+                    use_json_mode = False
+                    try:
+                        err_body = resp.json().get("error", {}).get("message", resp.text[:160])
+                    except Exception:
+                        err_body = resp.text[:160]
+                    last_error_detail = f"HTTP 400: {err_body}"
+                    continue
+
                 resp.raise_for_status()
                 body = resp.json()
                 return str(body["choices"][0]["message"]["content"])
+            except httpx.HTTPStatusError as exc:
+                status_code = exc.response.status_code
+                try:
+                    err_msg = exc.response.json().get("error", {}).get("message", "")
+                except Exception:
+                    err_msg = exc.response.text[:160]
+                last_error_detail = f"HTTP {status_code}: {err_msg or exc.response.reason_phrase}"
+                if status_code in {401, 403, 404}:
+                    break
             except Exception as exc:
-                last_error = exc
-        raise ProviderError(f"Groq request failed after retries: {type(last_error).__name__}")
+                last_error_detail = f"{type(exc).__name__}"
+
+        raise ProviderError(f"Groq request failed ({last_error_detail})")
 
     def generate_tutor_reply(
         self, context: str, question: str, locale: Locale, level: str
