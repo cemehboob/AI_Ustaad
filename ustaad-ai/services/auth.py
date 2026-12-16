@@ -153,26 +153,42 @@ class AuthService:
                 resp = client.auth.sign_in_with_password(
                     {"email": email_clean, "password": password}
                 )
-                if not resp.user or not resp.session:
-                    return AuthResult(False, "Invalid email or password.")
-                uid = str(resp.user.id)
-                access_token = resp.session.access_token
-                refresh_token = resp.session.refresh_token
+            except Exception as exc:
+                err_msg = str(exc)
+                if "email not confirmed" in err_msg.lower():
+                    return AuthResult(
+                        False,
+                        "Your email is not confirmed yet. Check your inbox/spam for the verification link, or disable 'Confirm email' in Supabase Auth → Providers → Email.",
+                    )
+                return AuthResult(
+                    False,
+                    f"Sign-in failed: {err_msg}",
+                )
+
+            if not resp.user or not resp.session:
+                return AuthResult(False, "Invalid email or password.")
+
+            uid = str(resp.user.id)
+            access_token = resp.session.access_token
+            refresh_token = resp.session.refresh_token
+            user_meta = getattr(resp.user, "user_metadata", None) or {}
+            role = Role.STUDENT
+            display_name = str(user_meta.get("display_name") or "Learner")
+            locale = Locale.UR if user_meta.get("locale") == "ur" else Locale.EN
+            accessibility = AccessibilityPrefs()
+
+            try:
                 user_client = create_user_client(access_token, refresh_token, self._config)
-                role = Role.STUDENT
-                display_name = "Learner"
-                locale = Locale.EN
-                accessibility = AccessibilityPrefs()
                 if user_client is not None:
                     prof = (
                         user_client.table("profiles")
                         .select("display_name,locale,role,accessibility")
                         .eq("id", uid)
-                        .single()
+                        .maybe_single()
                         .execute()
                     )
-                    if prof.data:
-                        display_name = str(prof.data.get("display_name", "Learner"))
+                    if prof and prof.data:
+                        display_name = str(prof.data.get("display_name", display_name))
                         locale = (
                             Locale.UR if prof.data.get("locale") == "ur" else Locale.EN
                         )
@@ -182,22 +198,22 @@ class AuthService:
                             accessibility = AccessibilityPrefs.model_validate(
                                 prof.data["accessibility"]
                             )
-                user_ctx = UserContext(
-                    user_id=uid,
-                    email=email_clean,
-                    display_name=display_name,
-                    role=role,
-                    locale=locale,
-                    is_authenticated=True,
-                    access_token=access_token,
-                    refresh_token=refresh_token,
-                    accessibility=accessibility,
-                )
-                return AuthResult(True, "Signed in successfully.", user=user_ctx)
             except Exception:
-                return AuthResult(
-                    False, "Sign-in failed. Please check your email and password."
-                )
+                # Profile read failure should not block an authenticated student session
+                pass
+
+            user_ctx = UserContext(
+                user_id=uid,
+                email=email_clean,
+                display_name=display_name,
+                role=role,
+                locale=locale,
+                is_authenticated=True,
+                access_token=access_token,
+                refresh_token=refresh_token,
+                accessibility=accessibility,
+            )
+            return AuthResult(True, "Signed in successfully.", user=user_ctx)
 
         record = self._local_users.get(email_clean)
         pw_hash = hashlib.sha256(password.encode("utf-8")).hexdigest()
