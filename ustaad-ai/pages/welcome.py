@@ -9,6 +9,7 @@ from components.language import t
 from components.navigation import (
     get_logo_data_uri,
     navigate_to,
+    open_auth_dialog,
     render_shell,
 )
 from models.schemas import Locale
@@ -43,6 +44,12 @@ def render() -> None:
     )
     st.markdown(f'<div class="ustaad-card">{mission_text}</div>', unsafe_allow_html=True)
 
+    login_prompt = (
+        "سیکھنا شروع کرنے اور تمام فیچرز تک رسائی کے لیے براہِ کرم لاگ ان کریں یا مفت اکاؤنٹ بنائیں۔"
+        if locale == Locale.UR
+        else "Please sign in or create a free student account to start learning and unlock all features."
+    )
+
     col1, col2 = st.columns(2)
     with col1:
         if st.button(
@@ -52,7 +59,10 @@ def render() -> None:
             icon=":material/rocket_launch:",
             use_container_width=True,
         ):
-            navigate_to("onboarding")
+            if user.is_guest:
+                open_auth_dialog(locale, notice=login_prompt)
+            else:
+                navigate_to("onboarding")
     with col2:
         if user.is_authenticated:
             if st.button(
@@ -69,7 +79,7 @@ def render() -> None:
                 icon=":material/library_books:",
                 use_container_width=True,
             ):
-                navigate_to("subjects")
+                open_auth_dialog(locale, notice=login_prompt)
 
     st.divider()
     st.markdown(
@@ -94,7 +104,44 @@ def render() -> None:
                 icon=":material/menu_book:",
                 use_container_width=True,
             ):
-                navigate_to("subjects", subject_slug=subj["slug"])
+                if user.is_guest:
+                    open_auth_dialog(locale, notice=login_prompt)
+                else:
+                    navigate_to("subjects", subject_slug=subj["slug"])
+
+    st.divider()
+    st.markdown(
+        "### استاد AI میں کیا شامل ہے؟ (مکمل فیچرز)"
+        if locale == Locale.UR
+        else "### Everything Included in Ustaad AI"
+    )
+    features = (
+        [
+            ("دو لسانی تعلیم (اردو اور انگریزی)", "ہر سبق، مشق اور رہنمائی اردو (RTL) اور انگریزی دونوں میں دستیاب ہے، تاکہ آپ اپنی پسندیدہ زبان میں سیکھ سکیں۔"),
+            ("تشخیصی جائزہ اور ذاتی رہنمائی", "9 اصل سوالات کے مختصر جائزے سے اپنی مناسب ابتدائی سطح (ابتدائی، درمیانی، اعلیٰ بنیادی) معلوم کریں۔"),
+            ("تعلیمی سیمولیشن اسٹوڈیو (2D / 2.5D / 3D)", "ہر سبق کا 6 مراحل پر مشتمل اینیمیٹڈ مظاہرہ، آواز (Browser TTS)، ہم آہنگ سب ٹائٹلز اور آف لائن HTML ڈاؤن لوڈ کے ساتھ۔"),
+            ("ریاضی سوال حل کنندہ اور انٹرایکٹو گراف", "مساوات، فیصد، کسور، رقبہ اور گراف کے مرحلہ وار تصدیق شدہ حل اور لائیو انٹرایکٹو سلائیڈرز۔"),
+            ("درست مشقی اسکورنگ اور پیش رفت", "فوری وضاحت، دوبارہ مشق، مہارت کے چارٹس (Plotly) اور بک مارکس کے ساتھ مستقل محفوظ ریکارڈ۔"),
+            ("محفوظ AI استاد اور بچوں کا تحفظ", "ذاتی معلومات کے بغیر اشاروں پر مبنی رہنمائی، مشاورتی فیڈبیک اور محفوظ تعلیمی ماحول۔"),
+        ]
+        if locale == Locale.UR
+        else [
+            ("Bilingual English & Urdu (RTL)", "Switch seamlessly between English and right-to-left Urdu across every lesson, simulation, and quiz while keeping your progress."),
+            ("Starting-Level Diagnostic & Adaptive Path", "Take a 9-question original diagnostic to discover your suggested starting level (Beginner, Developing, or Advancing) — independent of age."),
+            ("Educational Simulation Studio (2D / 2.5D / 3D)", "Watch 6-scene animated walkthroughs for every Math, English, and Urdu lesson with voice narration, synchronized subtitles, WebM export, and offline HTML download."),
+            ("Mathematics Question Solver & Interactive Graphs", "Enter, upload, or scan math questions for independently verified step-by-step solutions and interactive Plotly simulations."),
+            ("Deterministic Practice & Progress Tracking", "Practice with MCQ, True/False, Numeric (including Urdu digits), and Short Text questions with instant explanations, mastery charts, and bookmarks."),
+            ("Safe Bounded AI Tutor & Child Privacy", "Get hints-first bilingual tutoring and advisory open-response feedback with zero age/address collection and full privacy safeguards."),
+        ]
+    )
+    f_row1 = st.columns(2)
+    for idx, (ftitle, fdesc) in enumerate(features):
+        with f_row1[idx % 2]:
+            st.markdown(
+                f'<div class="ustaad-card"><h4 style="margin:0 0 0.35rem 0;">{ftitle}</h4>'
+                f'<p style="margin:0;opacity:0.9;">{fdesc}</p></div>',
+                unsafe_allow_html=True,
+            )
 
     render_privacy_banner(locale)
 

@@ -135,9 +135,11 @@ def get_logo_data_uri() -> str | None:
 
 
 @st.dialog("Sign In / Create Free Account")
-def open_auth_dialog(locale: Locale) -> None:
+def open_auth_dialog(locale: Locale, notice: str | None = None) -> None:
     """Native Streamlit modal popup for Sign In, Sign Up, and Password Reset."""
     services = get_services()
+    if notice:
+        st.info(notice)
     if not services.auth.is_live_supabase:
         st.info(
             "Local demo auth mode active (Supabase secrets not configured). "
@@ -307,7 +309,15 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
                 icon=icon_name,
                 use_container_width=True,
             ):
-                navigate_to(page_key)
+                if user.is_guest and page_key != "welcome":
+                    prompt_msg = (
+                        "اس فیچر کو استعمال کرنے کے لیے براہِ کرم لاگ ان کریں یا مفت طالب علم اکاؤنٹ بنائیں۔"
+                        if locale == Locale.UR
+                        else "Please sign in or create a free student account to access this feature."
+                    )
+                    open_auth_dialog(locale, notice=prompt_msg)
+                else:
+                    navigate_to(page_key)
 
         st.divider()
         ai_status = services.ai.get_status(user)

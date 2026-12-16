@@ -72,6 +72,11 @@ def test_clicking_urdu_radio_switches_welcome_to_urdu() -> None:
     assert not at.exception
     assert at.session_state["ui_theme"] == "warm_sand"
 
+    # Guest clicking a sidebar feature button prompts login dialog instead of navigating away
+    at.sidebar.button(key="nav_btn_dashboard").click().run()
+    assert not at.exception
+    assert at.session_state.get("current_page") != "dashboard"
+
 
 def test_math_solver_renders_only_in_mathematics_section() -> None:
     # Math lesson -> solver IS rendered

@@ -254,7 +254,7 @@ def inject_accessible_css(
         }}
         .block-container {{
             max-width: 980px;
-            padding: 0.9rem 0.9rem 2.5rem 0.9rem;
+            padding: 3.4rem 0.9rem 2.5rem 0.9rem;
         }}
         input, textarea, select {{
             unicode-bidi: plaintext;
@@ -327,7 +327,7 @@ def inject_accessible_css(
         }}
         @media (max-width: 480px) {{
             .block-container {{
-                padding: 0.6rem 0.55rem 2rem 0.55rem;
+                padding: 3.0rem 0.55rem 2rem 0.55rem;
             }}
             .stButton > button {{
                 width: 100%;
