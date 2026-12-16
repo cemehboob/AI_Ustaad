@@ -2,9 +2,22 @@
 
 from __future__ import annotations
 
+import base64
+from pathlib import Path
+
 import streamlit as st
 
 from models.schemas import AccessibilityPrefs, Locale
+
+LANG_ICON_PATH = Path(__file__).resolve().parent.parent / "assets" / "lang_switch.png"
+
+
+@st.cache_data
+def get_lang_icon_data_uri() -> str | None:
+    if not LANG_ICON_PATH.exists():
+        return None
+    b64 = base64.b64encode(LANG_ICON_PATH.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
 
 TRANSLATIONS: dict[str, dict[str, str]] = {
     "app_name": {"en": "Ustaad AI", "ur": "استاد AI"},
@@ -106,29 +119,27 @@ def t(key: str, locale: Locale | None = None) -> str:
     return entry.get(loc.value, entry["en"])
 
 
-def _on_language_change(widget_key: str) -> None:
-    chosen = st.session_state.get(widget_key, Locale.EN.value)
-    new_locale = Locale.UR if chosen == Locale.UR.value else Locale.EN
-    set_locale(new_locale)
-
-
-def render_language_toggle(key_prefix: str = "lang") -> Locale:
+def _toggle_language_callback() -> None:
     current = get_locale()
-    widget_key = f"{key_prefix}_toggle"
-    # Keep every language toggle synchronized with the canonical session locale
-    st.session_state[widget_key] = current.value
+    set_locale(Locale.UR if current == Locale.EN else Locale.EN)
 
-    options = [Locale.EN.value, Locale.UR.value]
-    labels = {"en": "English", "ur": "اردو (Urdu)"}
-    st.radio(
-        "Language / زبان",
-        options=options,
-        format_func=lambda code: labels[code],
-        horizontal=True,
-        key=widget_key,
-        on_change=_on_language_change,
-        args=(widget_key,),
-        label_visibility="collapsed",
+
+def render_language_toggle(key_prefix: str = "topbar_lang") -> Locale:
+    """Render a compact single-click language switch button with the custom A <-> ا icon."""
+    current = get_locale()
+    btn_key = f"{key_prefix}_toggle_btn"
+    label = "اردو" if current == Locale.EN else "English"
+    tooltip = (
+        "Switch to Urdu (اردو)"
+        if current == Locale.EN
+        else "Switch to English (انگریزی)"
+    )
+    st.button(
+        label,
+        key=btn_key,
+        on_click=_toggle_language_callback,
+        help=tooltip,
+        use_container_width=True,
     )
     return get_locale()
 
@@ -265,6 +276,21 @@ def inject_accessible_css(
         else "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }"
     )
 
+    lang_icon_uri = get_lang_icon_data_uri()
+    lang_icon_css = (
+        f"""
+        .st-key-topbar_lang_toggle_btn button {{
+            background-image: url("{lang_icon_uri}") !important;
+            background-repeat: no-repeat !important;
+            background-size: 22px 21px !important;
+            background-position: {'calc(100% - 8px) center' if is_rtl else '8px center'} !important;
+            {'padding-right: 34px !important; padding-left: 10px !important;' if is_rtl else 'padding-left: 34px !important; padding-right: 10px !important;'}
+        }}
+        """
+        if lang_icon_uri
+        else ""
+    )
+
     is_dark = prefs.high_contrast or (theme_key or get_theme()) == "midnight_slate"
     btn_hover_bg = "#273549" if is_dark else "#F1F5F9"
     dark_overrides_css = (
@@ -393,6 +419,7 @@ def inject_accessible_css(
             color: #FFFFFF !important;
         }}
         {dark_overrides_css}
+        {lang_icon_css}
         .stButton > button:focus-visible, input:focus-visible, textarea:focus-visible {{
             outline: 3px solid #D97706 !important;
             outline-offset: 2px !important;

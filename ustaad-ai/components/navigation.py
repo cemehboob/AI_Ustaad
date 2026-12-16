@@ -234,9 +234,9 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
     locale = get_locale()
     inject_accessible_css(locale, user.accessibility, theme_key=get_theme())
 
-    # Single global top-right utility bar: Language (once in whole app) + equal-width Theme & Sign In/Out
+    # Compact top-right utility bar: tight widths matching text, minimal gap
     top_spacer, top_lang, top_theme, top_auth = st.columns(
-        [2.0, 1.5, 1.2, 1.2], vertical_alignment="center"
+        [3.6, 1.0, 1.4, 1.05], gap="small", vertical_alignment="center"
     )
     with top_spacer:
         st.empty()

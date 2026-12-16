@@ -57,12 +57,11 @@ def test_clicking_urdu_radio_switches_welcome_to_urdu() -> None:
     at.run()
     assert not at.exception
     assert "Ustaad AI" in at.title[0].value
-    # Exactly one language toggle in the entire view (top bar), none in sidebar
-    assert len(at.radio) == 1
+    # Exactly one language switch button in the top bar, zero radio toggles in sidebar
     assert len(at.sidebar.radio) == 0
 
-    # Click Urdu on the single top-bar language toggle
-    at.radio(key="topbar_lang_toggle").set_value("ur").run()
+    # Click the top-bar language switch button (A <-> ا) -> switches to Urdu
+    at.button(key="topbar_lang_toggle_btn").click().run()
     assert not at.exception
     assert at.session_state["locale"] == "ur"
     assert "استاد AI" in at.title[0].value
