@@ -49,6 +49,12 @@ class AIService:
         self._daily_user_quota = max(0, int(daily_user_quota))
         self._daily_global_quota = max(0, int(daily_global_quota))
 
+    def update_model(self, actor: UserContext, model_name: str) -> None:
+        require_permission(actor.role, Permission.CONFIGURE_AI_BUDGET)
+        cleaned = model_name.strip()
+        if cleaned and not isinstance(self._provider, DisabledAIProvider):
+            self._provider.model_name = cleaned
+
     def get_status(self, actor: UserContext) -> AIStatus:
         uid = actor.user_id or "guest"
         user_used, global_used = self._attempts_repo.get_ai_usage_counts(uid)
