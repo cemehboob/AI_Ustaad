@@ -328,4 +328,34 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
         status_label = t("ai_available", locale) if ai_status.enabled else t("ai_unavailable", locale)
         st.caption(status_label)
 
+    # Hard authentication gate: block direct URL calls or browser-refresh access to any
+    # protected page when not signed in (only 'welcome' is publicly viewable).
+    if active_page != "welcome" and user.is_guest:
+        page_map = st.session_state.get("_page_objects", {})
+        if "welcome" in page_map:
+            st.session_state["_auth_gate_redirect"] = True
+            st.switch_page(page_map["welcome"])
+        gate_msg = (
+            "اس صفحے تک رسائی کے لیے لاگ ان ضروری ہے۔ براہِ کرم اپنا اکاؤنٹ لاگ ان کریں۔"
+            if locale == Locale.UR
+            else "Sign in required: direct access or refresh on this page is restricted until you log in."
+        )
+        st.warning(gate_msg)
+        if st.button(
+            t("sign_in", locale),
+            key=f"auth_gate_signin_{active_page}",
+            type="primary",
+            icon=":material/login:",
+        ):
+            open_auth_dialog(locale, notice=gate_msg)
+        st.stop()
+
+    if active_page == "welcome" and st.session_state.pop("_auth_gate_redirect", False):
+        redirect_msg = (
+            "جاری رکھنے کے لیے براہِ کرم لاگ ان کریں یا مفت طالب علم اکاؤنٹ بنائیں۔"
+            if locale == Locale.UR
+            else "Please sign in to access learning pages."
+        )
+        open_auth_dialog(locale, notice=redirect_msg)
+
     return services, user, locale
