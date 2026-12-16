@@ -5,11 +5,10 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_privacy_banner
-from components.language import render_language_toggle, t
+from components.language import t
 from components.navigation import (
     get_logo_data_uri,
     navigate_to,
-    open_auth_dialog,
     render_shell,
 )
 from models.schemas import Locale
@@ -32,7 +31,6 @@ def render() -> None:
     else:
         st.title(t("app_name", locale))
     st.subheader(t("tagline", locale))
-    render_language_toggle(key_prefix="welcome_top_lang")
 
     mission_text = (
         "استاد AI پاکستان میں اسکول سے باہر اور کم وسائل والے سیکھنے والوں کے لیے ایک مفت، محفوظ، "
@@ -45,45 +43,18 @@ def render() -> None:
     )
     st.markdown(f'<div class="ustaad-card">{mission_text}</div>', unsafe_allow_html=True)
 
-    if not user.is_authenticated:
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            if st.button(
-                t("start_learning", locale),
-                type="primary",
-                key="welcome_start_btn",
-                icon=":material/rocket_launch:",
-                use_container_width=True,
-            ):
-                navigate_to("onboarding")
-        with col2:
-            if st.button(
-                t("sign_in", locale),
-                key="welcome_signin_modal_btn",
-                icon=":material/login:",
-                use_container_width=True,
-            ):
-                open_auth_dialog(locale)
-        with col3:
-            if st.button(
-                t("nav_subjects", locale),
-                key="welcome_browse_btn",
-                icon=":material/library_books:",
-                use_container_width=True,
-            ):
-                navigate_to("subjects")
-    else:
-        col1, col2 = st.columns(2)
-        with col1:
-            if st.button(
-                t("start_learning", locale),
-                type="primary",
-                key="welcome_start_btn",
-                icon=":material/rocket_launch:",
-                use_container_width=True,
-            ):
-                navigate_to("onboarding")
-        with col2:
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button(
+            t("start_learning", locale),
+            type="primary",
+            key="welcome_start_btn",
+            icon=":material/rocket_launch:",
+            use_container_width=True,
+        ):
+            navigate_to("onboarding")
+    with col2:
+        if user.is_authenticated:
             if st.button(
                 t("nav_dashboard", locale),
                 key="welcome_go_dashboard",
@@ -91,6 +62,14 @@ def render() -> None:
                 use_container_width=True,
             ):
                 navigate_to("dashboard")
+        else:
+            if st.button(
+                t("nav_subjects", locale),
+                key="welcome_browse_btn",
+                icon=":material/library_books:",
+                use_container_width=True,
+            ):
+                navigate_to("subjects")
 
     st.divider()
     st.markdown(

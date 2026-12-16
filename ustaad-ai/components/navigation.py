@@ -9,7 +9,14 @@ from pathlib import Path
 import streamlit as st
 
 from components.feedback import render_error_state, render_success_state
-from components.language import get_locale, inject_accessible_css, render_language_toggle, t
+from components.language import (
+    get_locale,
+    get_theme,
+    inject_accessible_css,
+    render_language_toggle,
+    render_theme_selector,
+    t,
+)
 from models.permissions import Role
 from models.schemas import Locale, UserContext
 from repositories.attempts import AttemptsRepository
@@ -215,11 +222,42 @@ def open_auth_dialog(locale: Locale) -> None:
 
 
 def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Locale]:
-    """Render shared bilingual RTL CSS, sidebar navigation, role status, and language toggle."""
+    """Render shared bilingual RTL CSS, single top header bar (Language + Theme + Sign In), and sidebar."""
     services = get_services()
     user = get_current_user()
     locale = get_locale()
-    inject_accessible_css(locale, user.accessibility)
+    inject_accessible_css(locale, user.accessibility, theme_key=get_theme())
+
+    # Single global top-right utility bar: Language (once in whole app) + Sober Theme + Sign In/Out
+    top_spacer, top_lang, top_theme, top_auth = st.columns(
+        [1.1, 1.8, 1.5, 1.2], vertical_alignment="center"
+    )
+    with top_spacer:
+        st.empty()
+    with top_lang:
+        locale = render_language_toggle(key_prefix="topbar_lang")
+    with top_theme:
+        render_theme_selector(locale, key_prefix="topbar_theme")
+    with top_auth:
+        if user.is_authenticated:
+            if st.button(
+                t("sign_out", locale),
+                key="topbar_signout",
+                icon=":material/logout:",
+                use_container_width=True,
+            ):
+                guest = services.auth.sign_out(user)
+                set_current_user(guest)
+                navigate_to("welcome")
+        else:
+            if st.button(
+                t("sign_in", locale),
+                key="topbar_signin",
+                type="primary",
+                icon=":material/login:",
+                use_container_width=True,
+            ):
+                open_auth_dialog(locale)
 
     with st.sidebar:
         logo_uri = get_logo_data_uri()
@@ -234,7 +272,6 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
             )
         else:
             st.markdown(f"### {t('app_name', locale)}")
-        render_language_toggle(key_prefix="sidebar_lang")
 
         if user.is_admin:
             st.success(f"{t('admin_badge', locale)}: {user.display_name}")
@@ -273,25 +310,6 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
                 navigate_to(page_key)
 
         st.divider()
-        if user.is_authenticated:
-            if st.button(
-                t("sign_out", locale),
-                key="sidebar_signout",
-                icon=":material/logout:",
-                use_container_width=True,
-            ):
-                guest = services.auth.sign_out(user)
-                set_current_user(guest)
-                navigate_to("welcome")
-        else:
-            if st.button(
-                t("sign_in", locale),
-                key="sidebar_signin",
-                icon=":material/login:",
-                use_container_width=True,
-            ):
-                open_auth_dialog(locale)
-
         ai_status = services.ai.get_status(user)
         status_label = t("ai_available", locale) if ai_status.enabled else t("ai_unavailable", locale)
         st.caption(status_label)

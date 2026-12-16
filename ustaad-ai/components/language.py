@@ -94,11 +94,110 @@ def render_language_toggle(key_prefix: str = "lang") -> Locale:
     return get_locale()
 
 
+THEMES: dict[str, dict[str, str]] = {
+    "emerald_slate": {
+        "label_en": "Emerald Slate",
+        "label_ur": "زمردی سلیٹ",
+        "bg": "#F8FAFC",
+        "sidebar_bg": "#F1F5F9",
+        "card_bg": "#FFFFFF",
+        "fg": "#0F172A",
+        "border": "#E2E8F0",
+        "accent": "#0F766E",
+        "badge_bg": "#CCFBF1",
+        "badge_fg": "#115E59",
+        "notice_bg": "#FEF3C7",
+        "notice_fg": "#78350F",
+        "notice_border": "#D97706",
+    },
+    "warm_sand": {
+        "label_en": "Warm Sand",
+        "label_ur": "نرم ریتلا",
+        "bg": "#FAF7F2",
+        "sidebar_bg": "#F3EDE2",
+        "card_bg": "#FFFFFF",
+        "fg": "#1C1917",
+        "border": "#E7DEC8",
+        "accent": "#9A3412",
+        "badge_bg": "#FFEDD5",
+        "badge_fg": "#9A3412",
+        "notice_bg": "#FEF3C7",
+        "notice_fg": "#78350F",
+        "notice_border": "#B45309",
+    },
+    "classic_navy": {
+        "label_en": "Classic Navy",
+        "label_ur": "کلاسک نیوی",
+        "bg": "#F4F6FA",
+        "sidebar_bg": "#EAEFF7",
+        "card_bg": "#FFFFFF",
+        "fg": "#0F172A",
+        "border": "#CBD5E1",
+        "accent": "#1E3A8A",
+        "badge_bg": "#DBEAFE",
+        "badge_fg": "#1E3A8A",
+        "notice_bg": "#FEF3C7",
+        "notice_fg": "#78350F",
+        "notice_border": "#D97706",
+    },
+    "midnight_slate": {
+        "label_en": "Midnight Slate",
+        "label_ur": "شبِ سلیٹ (ڈارک)",
+        "bg": "#0F172A",
+        "sidebar_bg": "#111C33",
+        "card_bg": "#1E293B",
+        "fg": "#F1F5F9",
+        "border": "#334155",
+        "accent": "#14B8A6",
+        "badge_bg": "#134E4A",
+        "badge_fg": "#CCFBF1",
+        "notice_bg": "#3B2F13",
+        "notice_fg": "#FDE68A",
+        "notice_border": "#F59E0B",
+    },
+}
+
+
+def get_theme() -> str:
+    raw = st.session_state.get("ui_theme", "emerald_slate")
+    return raw if raw in THEMES else "emerald_slate"
+
+
+def set_theme(theme_key: str) -> None:
+    if theme_key in THEMES:
+        st.session_state["ui_theme"] = theme_key
+
+
+def _on_theme_change(widget_key: str) -> None:
+    chosen = st.session_state.get(widget_key, "emerald_slate")
+    set_theme(str(chosen))
+
+
+def render_theme_selector(locale: Locale, key_prefix: str = "topbar_theme") -> str:
+    current = get_theme()
+    widget_key = f"{key_prefix}_select"
+    st.session_state[widget_key] = current
+    label_field = "label_ur" if locale == Locale.UR else "label_en"
+    st.selectbox(
+        "Theme",
+        options=list(THEMES.keys()),
+        format_func=lambda k: THEMES[k][label_field],
+        key=widget_key,
+        on_change=_on_theme_change,
+        args=(widget_key,),
+        label_visibility="collapsed",
+    )
+    return get_theme()
+
+
 def inject_accessible_css(
-    locale: Locale, prefs: AccessibilityPrefs | None = None
+    locale: Locale,
+    prefs: AccessibilityPrefs | None = None,
+    theme_key: str | None = None,
 ) -> None:
-    """Inject mobile-first (320px+), RTL-aware, high-contrast, reduced-motion CSS."""
+    """Inject mobile-first (320px+), RTL-aware, themed, high-contrast, reduced-motion CSS."""
     prefs = prefs or AccessibilityPrefs()
+    theme = THEMES.get(theme_key or get_theme(), THEMES["emerald_slate"])
     is_rtl = locale == Locale.UR
     direction = "rtl" if is_rtl else "ltr"
     text_align = "right" if is_rtl else "left"
@@ -110,11 +209,17 @@ def inject_accessible_css(
         else "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
     )
 
-    bg_color = "#000000" if prefs.high_contrast else "#F8FAFC"
-    card_bg = "#111827" if prefs.high_contrast else "#FFFFFF"
-    fg_color = "#FFFFFF" if prefs.high_contrast else "#0F172A"
-    border_color = "#FACC15" if prefs.high_contrast else "#E2E8F0"
-    accent_color = "#FACC15" if prefs.high_contrast else "#0F766E"
+    bg_color = "#000000" if prefs.high_contrast else theme["bg"]
+    sidebar_bg = "#0A0A0A" if prefs.high_contrast else theme["sidebar_bg"]
+    card_bg = "#111827" if prefs.high_contrast else theme["card_bg"]
+    fg_color = "#FFFFFF" if prefs.high_contrast else theme["fg"]
+    border_color = "#FACC15" if prefs.high_contrast else theme["border"]
+    accent_color = "#FACC15" if prefs.high_contrast else theme["accent"]
+    badge_bg = "#374151" if prefs.high_contrast else theme["badge_bg"]
+    badge_fg = "#FACC15" if prefs.high_contrast else theme["badge_fg"]
+    notice_bg = "#1F2937" if prefs.high_contrast else theme["notice_bg"]
+    notice_fg = "#FEF08A" if prefs.high_contrast else theme["notice_fg"]
+    notice_border = "#FACC15" if prefs.high_contrast else theme["notice_border"]
     motion_css = (
         "*, *::before, *::after { transition: none !important; animation: none !important; }"
         if prefs.reduced_motion
@@ -133,20 +238,38 @@ def inject_accessible_css(
             background-color: {bg_color};
             color: {fg_color};
         }}
+        [data-testid="stSidebar"] {{
+            background-color: {sidebar_bg};
+            color: {fg_color};
+        }}
+        [data-testid="stAppViewContainer"] h1,
+        [data-testid="stAppViewContainer"] h2,
+        [data-testid="stAppViewContainer"] h3,
+        [data-testid="stAppViewContainer"] h4,
+        [data-testid="stAppViewContainer"] p,
+        [data-testid="stAppViewContainer"] label,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] span {{
+            color: {fg_color};
+        }}
         .block-container {{
-            max-width: 960px;
-            padding: 1rem 0.9rem 2.5rem 0.9rem;
+            max-width: 980px;
+            padding: 0.9rem 0.9rem 2.5rem 0.9rem;
         }}
         input, textarea, select {{
             unicode-bidi: plaintext;
             min-height: 44px;
         }}
         .stButton > button {{
-            min-height: 44px;
-            padding: 0.55rem 1rem;
+            min-height: 42px;
+            padding: 0.45rem 0.9rem;
             border-radius: 10px;
             font-weight: 600;
-            border: 2px solid {accent_color};
+            border: 1.5px solid {accent_color};
+        }}
+        .stButton > button[kind="primary"] {{
+            background-color: {accent_color};
+            color: #FFFFFF;
         }}
         .stButton > button:focus-visible, input:focus-visible, textarea:focus-visible {{
             outline: 3px solid #D97706 !important;
@@ -189,14 +312,14 @@ def inject_accessible_css(
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 600;
-            background: #CCFBF1;
-            color: #115E59;
+            background: {badge_bg};
+            color: {badge_fg};
             margin-inline-end: 0.4rem;
         }}
         .ustaad-notice {{
-            background: #FEF3C7;
-            color: #78350F;
-            border-inline-start: 4px solid #D97706;
+            background: {notice_bg};
+            color: {notice_fg};
+            border-inline-start: 4px solid {notice_border};
             padding: 0.75rem 1rem;
             border-radius: 8px;
             margin: 0.75rem 0;

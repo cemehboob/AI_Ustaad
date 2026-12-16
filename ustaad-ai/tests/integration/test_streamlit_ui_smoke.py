@@ -57,13 +57,20 @@ def test_clicking_urdu_radio_switches_welcome_to_urdu() -> None:
     at.run()
     assert not at.exception
     assert "Ustaad AI" in at.title[0].value
+    # Exactly one language toggle in the entire view (top bar), none in sidebar
+    assert len(at.radio) == 1
+    assert len(at.sidebar.radio) == 0
 
-    # Click Urdu on the sidebar radio toggle — must stay Urdu even with a second toggle on Welcome
-    at.sidebar.radio(key="sidebar_lang_toggle").set_value("ur").run()
+    # Click Urdu on the single top-bar language toggle
+    at.radio(key="topbar_lang_toggle").set_value("ur").run()
     assert not at.exception
     assert at.session_state["locale"] == "ur"
     assert "استاد AI" in at.title[0].value
-    assert at.radio(key="welcome_top_lang_toggle").value == "ur"
+
+    # Switch sober theme in the top bar
+    at.selectbox(key="topbar_theme_select").set_value("warm_sand").run()
+    assert not at.exception
+    assert at.session_state["ui_theme"] == "warm_sand"
 
 
 def test_math_solver_renders_only_in_mathematics_section() -> None:

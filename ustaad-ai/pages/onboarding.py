@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_privacy_banner, render_success_state
-from components.language import render_language_toggle, t
+from components.language import t
 from components.navigation import navigate_to, render_shell
 from models.schemas import Locale, QuestionResponseInput, QuestionType
 
@@ -14,7 +14,6 @@ def render() -> None:
     services, user, locale = render_shell("onboarding")
 
     st.title(t("nav_onboarding", locale))
-    render_language_toggle(key_prefix="onboarding_lang")
 
     mode_info = (
         "آپ بطور مہمان تمام شائع شدہ اسباق اور مشقیں کر سکتے ہیں، لیکن پیش رفت صرف لاگ ان کرنے پر محفوظ ہوتی ہے۔ "

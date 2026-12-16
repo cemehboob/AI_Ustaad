@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_empty_state, render_success_state
-from components.language import render_language_toggle, t
+from components.language import t
 from components.math_solver_ui import render_math_solver_section
 from components.navigation import navigate_to, render_shell
 from components.simulation_studio import render_simulation_studio
@@ -25,9 +25,6 @@ def render() -> None:
     if lesson is None:
         lesson = published[0]
         st.session_state["active_lesson_id"] = lesson.id
-
-    # Language toggle preserves active_lesson_id
-    render_language_toggle(key_prefix="lesson_lang")
 
     st.caption(
         f"{lesson.subject_slug.upper()} • {t(f'level_{lesson.level_slug}', locale)} • v{lesson.version}"
