@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass
+from pathlib import Path
 
 import streamlit as st
 
@@ -113,6 +115,17 @@ def navigate_to(page_key: str, *, lesson_id: str | None = None, subject_slug: st
         st.rerun()
 
 
+LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "ustaad_logo.png"
+
+
+@st.cache_data
+def get_logo_data_uri() -> str | None:
+    if not LOGO_PATH.exists():
+        return None
+    b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
 def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Locale]:
     """Render shared bilingual RTL CSS, sidebar navigation, role status, and language toggle."""
     services = get_services()
@@ -121,7 +134,18 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
     inject_accessible_css(locale, user.accessibility)
 
     with st.sidebar:
-        st.markdown(f"### {t('app_name', locale)}")
+        logo_uri = get_logo_data_uri()
+        if logo_uri:
+            st.markdown(
+                f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">'
+                f'<img src="{logo_uri}" alt="Ustaad AI logo" width="44" height="44" '
+                f'style="border-radius:50%;object-fit:cover;flex-shrink:0;" />'
+                f'<span style="font-size:1.35rem;font-weight:800;line-height:1.1;">{t("app_name", locale)}</span>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(f"### {t('app_name', locale)}")
         render_language_toggle(key_prefix="sidebar_lang")
 
         if user.is_admin:

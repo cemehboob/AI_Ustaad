@@ -6,14 +6,26 @@ import streamlit as st
 
 from components.feedback import render_error_state, render_privacy_banner, render_success_state
 from components.language import render_language_toggle, t
-from components.navigation import navigate_to, render_shell, set_current_user
+from components.navigation import get_logo_data_uri, navigate_to, render_shell, set_current_user
 from models.schemas import Locale
 
 
 def render() -> None:
     services, user, locale = render_shell("welcome")
 
-    st.title(t("app_name", locale))
+    logo_uri = get_logo_data_uri()
+    if logo_uri:
+        c_logo, c_title = st.columns([1, 6], vertical_alignment="center")
+        with c_logo:
+            st.markdown(
+                f'<img src="{logo_uri}" alt="Ustaad AI logo" width="76" height="76" '
+                f'style="border-radius:50%;object-fit:cover;display:block;" />',
+                unsafe_allow_html=True,
+            )
+        with c_title:
+            st.title(t("app_name", locale))
+    else:
+        st.title(t("app_name", locale))
     st.subheader(t("tagline", locale))
     render_language_toggle(key_prefix="welcome_top_lang")
 

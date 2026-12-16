@@ -21,6 +21,12 @@
     "data/ur/english.json",
     "data/ur/urdu.json"
   ],
-  "media_assets": [],
+  "media_assets": [
+    {
+      "path": "assets/ustaad_logo.png",
+      "type": "image/png",
+      "origin": "User-provided Ustaad AI project brand logo"
+    }
+  ],
   "safeguarding_note": "Curriculum uses inclusive, everyday Pakistani contexts without stereotypes and avoids soliciting personal learner data."
 }
