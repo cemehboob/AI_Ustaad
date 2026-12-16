@@ -97,8 +97,9 @@ def render() -> None:
                 )
                 for h in reply.hints:
                     st.markdown(f"- {h}")
+            answer_html = reply.answer.replace("\n", "<br>")
             st.markdown(
-                f'<div class="ustaad-card">{reply.answer}</div>',
+                f'<div class="ustaad-card">{answer_html}</div>',
                 unsafe_allow_html=True,
             )
             st.caption(f"Source: `{reply.provider}` • {reply.disclaimer}")

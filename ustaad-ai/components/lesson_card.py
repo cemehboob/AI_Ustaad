@@ -30,20 +30,19 @@ def render_lesson_card(
     if mastery is not None:
         mastery_html = f'<span class="ustaad-badge">{mastery.average_recent_score:.0f}% • {mastery.action.value}</span>'
 
-    st.markdown(
-        f"""
-        <div class="ustaad-card">
-            <div>
-                <span class="ustaad-badge">{html.escape(level_label)}</span>
-                <span class="ustaad-badge">{html.escape(minutes_text)}</span>
-                {mastery_html}
-            </div>
-            <h4 style="margin: 0.45rem 0 0.3rem 0;">{title_safe}</h4>
-            <p style="margin: 0; opacity: 0.9;">{summary_safe}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    badges_html = (
+        f'<span class="ustaad-badge">{html.escape(level_label)}</span>'
+        f'<span class="ustaad-badge">{html.escape(minutes_text)}</span>'
+        f"{mastery_html}"
     )
+    card_html = (
+        f'<div class="ustaad-card">'
+        f"<div>{badges_html}</div>"
+        f'<h4 style="margin: 0.45rem 0 0.3rem 0;">{title_safe}</h4>'
+        f'<p style="margin: 0; opacity: 0.9;">{summary_safe}</p>'
+        f"</div>"
+    )
+    st.markdown(card_html, unsafe_allow_html=True)
     return st.button(
         t("open_lesson", locale),
         key=f"{key_prefix}_open_{lesson.id}",
