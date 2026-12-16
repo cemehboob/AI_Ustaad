@@ -67,24 +67,31 @@ def t(key: str, locale: Locale | None = None) -> str:
     return entry.get(loc.value, entry["en"])
 
 
+def _on_language_change(widget_key: str) -> None:
+    chosen = st.session_state.get(widget_key, Locale.EN.value)
+    new_locale = Locale.UR if chosen == Locale.UR.value else Locale.EN
+    set_locale(new_locale)
+
+
 def render_language_toggle(key_prefix: str = "lang") -> Locale:
     current = get_locale()
+    widget_key = f"{key_prefix}_toggle"
+    # Keep every language toggle synchronized with the canonical session locale
+    st.session_state[widget_key] = current.value
+
     options = [Locale.EN.value, Locale.UR.value]
     labels = {"en": "English", "ur": "اردو (Urdu)"}
-    chosen = st.radio(
+    st.radio(
         "Language / زبان",
         options=options,
-        index=0 if current == Locale.EN else 1,
         format_func=lambda code: labels[code],
         horizontal=True,
-        key=f"{key_prefix}_toggle",
+        key=widget_key,
+        on_change=_on_language_change,
+        args=(widget_key,),
         label_visibility="collapsed",
     )
-    new_locale = Locale.UR if chosen == "ur" else Locale.EN
-    if new_locale != current:
-        set_locale(new_locale)
-        st.rerun()
-    return new_locale
+    return get_locale()
 
 
 def inject_accessible_css(

@@ -50,3 +50,17 @@ def test_urdu_locale_preserves_lesson_and_renders_rtl() -> None:
     assert not at.exception
     assert any("اردو حروف" in t.value for t in at.title)
     assert at.session_state["active_lesson_id"] == "urdu-l1-huruf-alfaz"
+
+
+def test_clicking_urdu_radio_switches_welcome_to_urdu() -> None:
+    at = AppTest.from_file(str(ROOT / "pages/welcome.py"), default_timeout=15)
+    at.run()
+    assert not at.exception
+    assert "Ustaad AI" in at.title[0].value
+
+    # Click Urdu on the sidebar radio toggle — must stay Urdu even with a second toggle on Welcome
+    at.sidebar.radio(key="sidebar_lang_toggle").set_value("ur").run()
+    assert not at.exception
+    assert at.session_state["locale"] == "ur"
+    assert "استاد AI" in at.title[0].value
+    assert at.radio(key="welcome_top_lang_toggle").value == "ur"
