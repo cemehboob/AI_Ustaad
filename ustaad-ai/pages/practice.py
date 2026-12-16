@@ -68,7 +68,7 @@ def render() -> None:
                 st.markdown(f"**{idx}. {q.prompt.get(locale)}** `({q.points} pts)`")
                 if q.hint and q.hint.get(locale):
                     with st.expander("اشارہ دیکھیں" if locale == Locale.UR else "Show Hint"):
-                        st.caption(q.hint.get(locale))
+                        st.info(q.hint.get(locale))
 
                 if q.question_type == QuestionType.MCQ:
                     opt_ids = [o.id for o in q.options]
