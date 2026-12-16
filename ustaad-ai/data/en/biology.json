@@ -1,0 +1,459 @@
+{
+  "subject": {
+    "slug": "biology",
+    "title": "Biology",
+    "description": "Life sciences: cells, plants & photosynthesis, human body systems, nutrition, and hygiene.",
+    "sort_order": 5
+  },
+  "lessons": [
+    {
+      "id": "biology-l1-cells-life",
+      "subject_slug": "biology",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "cells-building-blocks",
+      "slug": "biology-l1-cells-life",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Cells: The Building Blocks of Life",
+      "objective": "Understand that all living organisms are made of cells and identify the nucleus, cytoplasm, and cell membrane.",
+      "summary": "Compare animal and plant cells and learn how each cell part performs a vital job.",
+      "explanation": [
+        "Just as a house is built from bricks, every living plant, animal, and human is built from microscopic units called cells.",
+        "Inside most cells, the nucleus acts as the control center, the cell membrane controls what enters and leaves, and cytoplasm holds the internal parts.",
+        "Plant cells also have a rigid cell wall for support and green chloroplasts that capture sunlight to make food."
+      ],
+      "worked_example": {
+        "problem": "A scientist looks through a microscope and sees a rigid rectangular box with green chloroplasts. Is it a plant or animal cell?",
+        "steps": [
+          "Animal cells lack cell walls and chloroplasts.",
+          "Plant cells have a rigid cell wall and green chloroplasts.",
+          "Therefore it is a plant cell."
+        ],
+        "solution": "It is a plant cell."
+      },
+      "key_takeaways": [
+        "All living organisms are made of cells.",
+        "The nucleus controls cell activities.",
+        "Plant cells have a cell wall and chloroplasts; animal cells do not."
+      ],
+      "audio_note": "Read the key takeaways of 'Cells: The Building Blocks of Life' aloud.",
+      "questions": [
+        {
+          "id": "biology-l1-cells-life-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which part acts as the control center of a cell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cell wall"
+            },
+            {
+              "id": "b",
+              "text": "Nucleus"
+            },
+            {
+              "id": "c",
+              "text": "Vacuole"
+            },
+            {
+              "id": "d",
+              "text": "Leaf"
+            }
+          ],
+          "hint": "Contains genetic instructions.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "The nucleus controls cell growth and activities."
+        },
+        {
+          "id": "biology-l1-cells-life-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Plant cells contain chloroplasts, while animal cells do not.",
+          "options": [],
+          "hint": "Plants make their own food using sunlight.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Chloroplasts allow plants to perform photosynthesis."
+        },
+        {
+          "id": "biology-l1-cells-life-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What instrument is used to view tiny cells?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Telescope"
+            },
+            {
+              "id": "b",
+              "text": "Microscope"
+            },
+            {
+              "id": "c",
+              "text": "Thermometer"
+            },
+            {
+              "id": "d",
+              "text": "Compass"
+            }
+          ],
+          "hint": "Magnifies microscopic objects.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "A microscope magnifies tiny cells so we can observe them."
+        },
+        {
+          "id": "biology-l1-cells-life-q4",
+          "order_index": 4,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the basic structural unit of all living organisms? (4 letters)",
+          "options": [],
+          "hint": "Starts with 'c'.",
+          "answer_spec": {
+            "accepted_texts": [
+              "cell",
+              "cells",
+              "خلیہ"
+            ]
+          },
+          "explanation": "The cell is the basic unit of life."
+        },
+        {
+          "id": "biology-l1-cells-life-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: The cell membrane controls what enters and exits the cell.",
+          "options": [],
+          "hint": "Acts like a selective gate.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "The cell membrane regulates substances moving in and out."
+        }
+      ]
+    },
+    {
+      "id": "biology-l2-photosynthesis",
+      "subject_slug": "biology",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "plants-and-photosynthesis",
+      "slug": "biology-l2-photosynthesis",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "biology-l1-cells-life"
+      ],
+      "estimated_minutes": 12,
+      "title": "Plants & Photosynthesis",
+      "objective": "Explain how green plants use sunlight, water, and carbon dioxide to produce food and oxygen.",
+      "summary": "Discover why crops and trees are essential for both food and the oxygen we breathe.",
+      "explanation": [
+        "Photosynthesis is the process by which green plants make their own food (glucose) inside their leaves.",
+        "Plants absorb water through their roots, carbon dioxide (CO₂) from the air through tiny leaf pores (stomata), and sunlight using green chlorophyll.",
+        "As a result, plants produce glucose for growth and release oxygen (O₂) into the air — which humans and animals need to breathe."
+      ],
+      "worked_example": {
+        "problem": "Why does a wheat plant placed in a completely dark room turn yellow and stop growing?",
+        "steps": [
+          "Photosynthesis requires sunlight.",
+          "Without light, chlorophyll cannot make glucose.",
+          "Without food, the plant weakens and loses its green color."
+        ],
+        "solution": "Plants need sunlight for photosynthesis."
+      },
+      "key_takeaways": [
+        "Inputs: Sunlight + Water + Carbon Dioxide.",
+        "Outputs: Glucose (food) + Oxygen.",
+        "Chlorophyll makes leaves green and captures light."
+      ],
+      "audio_note": "Read the key takeaways of 'Plants & Photosynthesis' aloud.",
+      "questions": [
+        {
+          "id": "biology-l2-photosynthesis-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which gas do green plants release during photosynthesis?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Oxygen"
+            },
+            {
+              "id": "b",
+              "text": "Carbon monoxide"
+            },
+            {
+              "id": "c",
+              "text": "Nitrogen"
+            },
+            {
+              "id": "d",
+              "text": "Helium"
+            }
+          ],
+          "hint": "The gas humans need to breathe.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Plants release oxygen as a vital byproduct of photosynthesis."
+        },
+        {
+          "id": "biology-l2-photosynthesis-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Where does most photosynthesis happen in a plant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Roots"
+            },
+            {
+              "id": "b",
+              "text": "Leaves"
+            },
+            {
+              "id": "c",
+              "text": "Seeds"
+            },
+            {
+              "id": "d",
+              "text": "Bark"
+            }
+          ],
+          "hint": "The green flat parts facing the Sun.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Leaves contain chlorophyll and capture sunlight efficiently."
+        },
+        {
+          "id": "biology-l2-photosynthesis-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Roots absorb water and minerals from the soil.",
+          "options": [],
+          "hint": "Think of how we water plants.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Roots anchor the plant and absorb water and dissolved minerals."
+        },
+        {
+          "id": "biology-l2-photosynthesis-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which green pigment captures sunlight in leaves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hemoglobin"
+            },
+            {
+              "id": "b",
+              "text": "Chlorophyll"
+            },
+            {
+              "id": "c",
+              "text": "Calcium"
+            },
+            {
+              "id": "d",
+              "text": "Starch"
+            }
+          ],
+          "hint": "Starts with 'Chloro-'.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Chlorophyll absorbs light energy for photosynthesis."
+        },
+        {
+          "id": "biology-l2-photosynthesis-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Plants need carbon dioxide from the air to make food.",
+          "options": [],
+          "hint": "It enters through leaf stomata.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Carbon dioxide is a core ingredient of photosynthesis."
+        }
+      ]
+    },
+    {
+      "id": "biology-l3-human-body-nutrition",
+      "subject_slug": "biology",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "human-body-and-nutrition",
+      "slug": "biology-l3-human-body-nutrition",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "biology-l2-photosynthesis"
+      ],
+      "estimated_minutes": 14,
+      "title": "Human Body Systems & Balanced Nutrition",
+      "objective": "Describe how the circulatory and respiratory systems work together and identify key nutrient groups in everyday meals.",
+      "summary": "Learn how the heart, lungs, and nutritious everyday foods (lentils, vegetables, grains) keep the body strong.",
+      "explanation": [
+        "The respiratory system (lungs) brings oxygen into the blood and removes carbon dioxide when we breathe.",
+        "The circulatory system (heart and blood vessels) pumps oxygen-rich blood and nutrients to every cell in the body.",
+        "A balanced diet does not require expensive foods: whole-wheat roti gives energy (carbohydrates), daal/eggs give protein for growth, and seasonal vegetables provide vitamins and iron."
+      ],
+      "worked_example": {
+        "problem": "Why does your heartbeat and breathing speed up when you run?",
+        "steps": [
+          "Active muscles need more oxygen and energy.",
+          "Lungs breathe faster to take in more oxygen.",
+          "The heart pumps faster to deliver oxygen to muscles."
+        ],
+        "solution": "Heart and lungs work faster to supply oxygen to muscles."
+      },
+      "key_takeaways": [
+        "Lungs exchange oxygen and carbon dioxide.",
+        "Heart pumps blood continuously through vessels.",
+        "Balanced local meals combine grains, lentils/proteins, and vegetables."
+      ],
+      "audio_note": "Read the key takeaways of 'Human Body Systems & Balanced Nutrition' aloud.",
+      "questions": [
+        {
+          "id": "biology-l3-human-body-nutrition-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which organ pumps blood throughout the human body?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stomach"
+            },
+            {
+              "id": "b",
+              "text": "Heart"
+            },
+            {
+              "id": "c",
+              "text": "Skin"
+            },
+            {
+              "id": "d",
+              "text": "Ear"
+            }
+          ],
+          "hint": "Located in the chest.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "The heart is a muscular organ that pumps blood continuously."
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Lentils (daal) and eggs are rich sources of which nutrient for body growth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Protein"
+            },
+            {
+              "id": "b",
+              "text": "Salt"
+            },
+            {
+              "id": "c",
+              "text": "Chalk"
+            },
+            {
+              "id": "d",
+              "text": "Sand"
+            }
+          ],
+          "hint": "Builds and repairs muscles.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Proteins build and repair body tissues."
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Lungs are the main organs of the respiratory system.",
+          "options": [],
+          "hint": "Used for breathing.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Lungs take in oxygen and expel carbon dioxide."
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many chambers does the human heart have?",
+          "options": [],
+          "hint": "Two upper atria and two lower ventricles.",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "The human heart has 4 chambers."
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Washing hands with soap before eating helps prevent infections.",
+          "options": [],
+          "hint": "Basic hygiene removes germs.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Soap removes germs from hands before they enter the body."
+        }
+      ]
+    }
+  ]
+}

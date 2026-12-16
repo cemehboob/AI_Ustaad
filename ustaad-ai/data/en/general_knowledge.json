@@ -1,0 +1,444 @@
+{
+  "subject": {
+    "slug": "general_knowledge",
+    "title": "General Knowledge",
+    "description": "Our solar system, world continents & oceans, everyday digital literacy, and practical life facts.",
+    "sort_order": 10
+  },
+  "lessons": [
+    {
+      "id": "gk-l1-solar-system",
+      "subject_slug": "general_knowledge",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "earth-and-solar-system",
+      "slug": "gk-l1-solar-system",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Earth & Our Solar System",
+      "objective": "Learn the 8 planets of our solar system, why day and night occur, and how Earth orbits the Sun.",
+      "summary": "Explore the Sun, Moon, Earth, and our neighboring planets in space.",
+      "explanation": [
+        "Our solar system has 8 planets orbiting the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+        "Earth spins on its axis once every 24 hours, creating day and night. It takes about 365 days (1 year) to orbit the Sun.",
+        "Jupiter is the largest planet, while Earth is the third planet from the Sun and the only known planet with liquid water and life."
+      ],
+      "worked_example": {
+        "problem": "Why is it daytime in Pakistan while it is nighttime on the opposite side of Earth?",
+        "steps": [
+          "Earth is a sphere spinning on its axis.",
+          "The side facing the Sun has day; the opposite side faces away and has night."
+        ],
+        "solution": "Earth's rotation causes day and night."
+      },
+      "key_takeaways": [
+        "8 planets orbit the Sun.",
+        "Earth rotates in 24 hours (day/night) and orbits in ~365 days (1 year).",
+        "Jupiter is the largest planet."
+      ],
+      "audio_note": "Read the key takeaways of 'Earth & Our Solar System' aloud.",
+      "questions": [
+        {
+          "id": "gk-l1-solar-system-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many planets are in our solar system?",
+          "options": [],
+          "hint": "Mercury through Neptune.",
+          "answer_spec": {
+            "correct_number": "8",
+            "tolerance": "0"
+          },
+          "explanation": "There are 8 planets in our solar system."
+        },
+        {
+          "id": "gk-l1-solar-system-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many hours does Earth take to complete one rotation (1 day)?",
+          "options": [],
+          "hint": "Hours in a full day and night.",
+          "answer_spec": {
+            "correct_number": "24",
+            "tolerance": "0"
+          },
+          "explanation": "Earth rotates once every 24 hours."
+        },
+        {
+          "id": "gk-l1-solar-system-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which is the largest planet in our solar system?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jupiter"
+            },
+            {
+              "id": "b",
+              "text": "Mars"
+            },
+            {
+              "id": "c",
+              "text": "Mercury"
+            },
+            {
+              "id": "d",
+              "text": "Venus"
+            }
+          ],
+          "hint": "A giant gas planet.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Jupiter is the largest planet in our solar system."
+        },
+        {
+          "id": "gk-l1-solar-system-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Earth is the third planet from the Sun.",
+          "options": [],
+          "hint": "Mercury (1), Venus (2), Earth (3).",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Earth is the 3rd planet from the Sun."
+        },
+        {
+          "id": "gk-l1-solar-system-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which planet is known as the 'Red Planet'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mars"
+            },
+            {
+              "id": "b",
+              "text": "Neptune"
+            },
+            {
+              "id": "c",
+              "text": "Saturn"
+            },
+            {
+              "id": "d",
+              "text": "Mercury"
+            }
+          ],
+          "hint": "Its dusty surface looks reddish.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Mars is called the Red Planet because of iron-rich dust."
+        }
+      ]
+    },
+    {
+      "id": "gk-l2-world-continents",
+      "subject_slug": "general_knowledge",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "continents-and-oceans",
+      "slug": "gk-l2-world-continents",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "gk-l1-solar-system"
+      ],
+      "estimated_minutes": 12,
+      "title": "World Continents & Oceans",
+      "objective": "Identify the 7 continents and 5 major oceans, and locate Pakistan in South Asia.",
+      "summary": "Get a big-picture view of Earth's continents, oceans, and neighboring regions.",
+      "explanation": [
+        "Earth's land is divided into 7 continents: Asia, Africa, North America, South America, Antarctica, Europe, and Australia.",
+        "Asia is the largest continent by both area and population, and Pakistan is located in South Asia.",
+        "About 71% of Earth's surface is covered by water, divided into 5 oceans: Pacific (largest), Atlantic, Indian, Southern, and Arctic."
+      ],
+      "worked_example": {
+        "problem": "Which continent is Pakistan located in, and which major ocean is closest to Pakistan?",
+        "steps": [
+          "Pakistan is in South Asia.",
+          "The Arabian Sea is part of the Indian Ocean."
+        ],
+        "solution": "Asia (South Asia), near the Indian Ocean."
+      },
+      "key_takeaways": [
+        "7 continents; Asia is the largest.",
+        "5 oceans; Pacific is the largest.",
+        "Pakistan is in South Asia."
+      ],
+      "audio_note": "Read the key takeaways of 'World Continents & Oceans' aloud.",
+      "questions": [
+        {
+          "id": "gk-l2-world-continents-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many continents are there on Earth?",
+          "options": [],
+          "hint": "Asia, Africa, Europe, N. America, S. America, Antarctica, Australia.",
+          "answer_spec": {
+            "correct_number": "7",
+            "tolerance": "0"
+          },
+          "explanation": "There are 7 continents on Earth."
+        },
+        {
+          "id": "gk-l2-world-continents-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which is the largest continent in the world?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Asia"
+            },
+            {
+              "id": "b",
+              "text": "Europe"
+            },
+            {
+              "id": "c",
+              "text": "Australia"
+            },
+            {
+              "id": "d",
+              "text": "Antarctica"
+            }
+          ],
+          "hint": "Pakistan is located here.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Asia is the largest continent by both land and population."
+        },
+        {
+          "id": "gk-l2-world-continents-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which is the largest ocean on Earth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pacific Ocean"
+            },
+            {
+              "id": "b",
+              "text": "Arctic Ocean"
+            },
+            {
+              "id": "c",
+              "text": "Indian Ocean"
+            },
+            {
+              "id": "d",
+              "text": "Atlantic Ocean"
+            }
+          ],
+          "hint": "Starts with 'P'.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "The Pacific Ocean is the largest and deepest ocean."
+        },
+        {
+          "id": "gk-l2-world-continents-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Most of Earth's surface is covered by water.",
+          "options": [],
+          "hint": "About 71% is water.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Roughly 71% of Earth's surface is covered by water."
+        },
+        {
+          "id": "gk-l2-world-continents-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which continent is Pakistan located?",
+          "options": [],
+          "hint": "4 letters in English.",
+          "answer_spec": {
+            "accepted_texts": [
+              "asia",
+              "south asia",
+              "ایشیا",
+              "جنوبی ایشیا"
+            ]
+          },
+          "explanation": "Pakistan is located in Asia (South Asia)."
+        }
+      ]
+    },
+    {
+      "id": "gk-l3-digital-safety-literacy",
+      "subject_slug": "general_knowledge",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "digital-safety-and-everyday-facts",
+      "slug": "gk-l3-digital-safety-literacy",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "gk-l2-world-continents"
+      ],
+      "estimated_minutes": 14,
+      "title": "Digital Literacy, Online Safety & First Aid Basics",
+      "objective": "Practice safe password and OTP habits, spot fake messages, and know essential emergency numbers in Pakistan.",
+      "summary": "Protect yourself online and know practical everyday safety facts for family well-being.",
+      "explanation": [
+        "Never share your bank PIN, mobile wallet password, or SMS One-Time Password (OTP) with anyone — legitimate banks and government offices never ask for your OTP over the phone.",
+        "Before forwarding alarming news or prize-winning SMS messages, verify them from official sources.",
+        "Know key emergency helplines in Pakistan: Rescue 1122 (ambulance/fire/emergency in major provinces) and Police 15."
+      ],
+      "worked_example": {
+        "problem": "You receive a call saying 'You won 500,000 rupees! Tell me the 4-digit code sent to your SMS.' What should you do?",
+        "steps": [
+          "This is a classic OTP scam.",
+          "Hang up immediately and never share the SMS code."
+        ],
+        "solution": "Hang up and never share any OTP code."
+      },
+      "key_takeaways": [
+        "Never share OTPs, PINs, or passwords.",
+        "Verify news before forwarding.",
+        "Emergency numbers: Rescue 1122 and Police 15."
+      ],
+      "audio_note": "Read the key takeaways of 'Digital Literacy, Online Safety & First Aid Basics' aloud.",
+      "questions": [
+        {
+          "id": "gk-l3-digital-safety-literacy-q1",
+          "order_index": 1,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: You should NEVER share your SMS OTP code with a caller.",
+          "options": [],
+          "hint": "OTPs protect your money and accounts.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Sharing an OTP allows scammers to steal accounts or money."
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the main Rescue emergency helpline number in Pakistan?",
+          "options": [],
+          "hint": "4 digits starting with 11.",
+          "answer_spec": {
+            "correct_number": "1122",
+            "tolerance": "0"
+          },
+          "explanation": "Rescue 1122 provides emergency medical and fire response."
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q3",
+          "order_index": 3,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the Police emergency helpline number in Pakistan?",
+          "options": [],
+          "hint": "2 digits.",
+          "answer_spec": {
+            "correct_number": "15",
+            "tolerance": "0"
+          },
+          "explanation": "Dial 15 for Police emergency assistance in Pakistan."
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which password is the strongest and safest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "123456"
+            },
+            {
+              "id": "b",
+              "text": "password"
+            },
+            {
+              "id": "c",
+              "text": "K2#River!89"
+            },
+            {
+              "id": "d",
+              "text": "000000"
+            }
+          ],
+          "hint": "Mixes uppercase, lowercase, numbers, and symbols.",
+          "answer_spec": {
+            "correct_option_id": "c"
+          },
+          "explanation": "Long passwords mixing letters, numbers, and symbols are hardest to guess."
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What should you do if someone gets a minor kitchen burn on their hand?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hold under cool running water for 10–15 minutes"
+            },
+            {
+              "id": "b",
+              "text": "Put toothpaste or oil on it"
+            },
+            {
+              "id": "c",
+              "text": "Rub ice hard on it"
+            },
+            {
+              "id": "d",
+              "text": "Ignore severe blisters"
+            }
+          ],
+          "hint": "Cool running water soothes the burn safely.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Cool (not icy) running water is the recommended first aid for minor burns."
+        }
+      ]
+    }
+  ]
+}

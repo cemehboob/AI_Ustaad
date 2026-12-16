@@ -4,22 +4,50 @@
   "content_origin": "Original educational content authored specifically for Ustaad AI.",
   "license": "CC-BY-4.0 (curriculum text) / MIT (application code)",
   "copyright_compliance": "Zero third-party copyrighted question banks, IELTS exams, or scraped textbooks included.",
-  "subjects": ["math", "english", "urdu"],
-  "locales": ["en", "ur"],
+  "subjects": [
+    "math",
+    "english",
+    "urdu",
+    "science",
+    "biology",
+    "physics",
+    "islamiat",
+    "social_science",
+    "pakistan_studies",
+    "general_knowledge"
+  ],
+  "locales": [
+    "en",
+    "ur"
+  ],
   "counts": {
-    "subjects": 3,
+    "subjects": 10,
     "levels_per_subject": 3,
-    "lessons": 9,
-    "questions": 45,
+    "lessons": 30,
+    "questions": 150,
     "diagnostic_questions": 9
   },
   "files": [
     "data/en/math.json",
     "data/en/english.json",
     "data/en/urdu.json",
+    "data/en/science.json",
+    "data/en/biology.json",
+    "data/en/physics.json",
+    "data/en/islamiat.json",
+    "data/en/social_science.json",
+    "data/en/pakistan_studies.json",
+    "data/en/general_knowledge.json",
     "data/ur/math.json",
     "data/ur/english.json",
-    "data/ur/urdu.json"
+    "data/ur/urdu.json",
+    "data/ur/science.json",
+    "data/ur/biology.json",
+    "data/ur/physics.json",
+    "data/ur/islamiat.json",
+    "data/ur/social_science.json",
+    "data/ur/pakistan_studies.json",
+    "data/ur/general_knowledge.json"
   ],
   "media_assets": [
     {

@@ -1,0 +1,461 @@
+{
+  "subject": {
+    "slug": "pakistan_studies",
+    "title": "Pakistan Studies",
+    "description": "Pakistan's independence, provinces & geography, Indus River, cultural heritage, and national symbols.",
+    "sort_order": 9
+  },
+  "lessons": [
+    {
+      "id": "pak-l1-independence-founders",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "independence-and-symbols",
+      "slug": "pak-l1-independence-founders",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Independence of Pakistan & National Symbols",
+      "objective": "Know key facts about August 14, 1947, Quaid-e-Azam, Allama Iqbal, and Pakistan's national symbols.",
+      "summary": "Learn the story of Pakistan's founding and the meaning of the green-and-white national flag.",
+      "explanation": [
+        "Pakistan became an independent country on 14 August 1947 under the leadership of Quaid-e-Azam Muhammad Ali Jinnah, its founder and first Governor-General.",
+        "Allama Muhammad Iqbal is remembered as the national poet who envisioned a homeland for Muslims of the subcontinent.",
+        "Pakistan's flag has a green field representing the Muslim majority and a white vertical stripe representing religious minorities and peace, with a crescent (progress) and star (light and knowledge)."
+      ],
+      "worked_example": {
+        "problem": "What does the white stripe on Pakistan's national flag represent?",
+        "steps": [
+          "The green part represents the Muslim majority.",
+          "The white stripe honors religious minorities and peaceful coexistence."
+        ],
+        "solution": "Religious minorities and peace."
+      },
+      "key_takeaways": [
+        "Independence Day: 14 August 1947.",
+        "Founder: Quaid-e-Azam Muhammad Ali Jinnah.",
+        "Capital city: Islamabad; National language: Urdu."
+      ],
+      "audio_note": "Read the key takeaways of 'Independence of Pakistan & National Symbols' aloud.",
+      "questions": [
+        {
+          "id": "pak-l1-independence-founders-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which year did Pakistan gain independence?",
+          "options": [],
+          "hint": "14 August ____.",
+          "answer_spec": {
+            "correct_number": "1947",
+            "tolerance": "0"
+          },
+          "explanation": "Pakistan gained independence on 14 August 1947."
+        },
+        {
+          "id": "pak-l1-independence-founders-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Who is the founder and first Governor-General of Pakistan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Quaid-e-Azam Muhammad Ali Jinnah"
+            },
+            {
+              "id": "b",
+              "text": "Sir Syed Ahmad Khan"
+            },
+            {
+              "id": "c",
+              "text": "Liaquat Ali Khan"
+            },
+            {
+              "id": "d",
+              "text": "Hafeez Jalandhari"
+            }
+          ],
+          "hint": "Known as Quaid-e-Azam.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Quaid-e-Azam Muhammad Ali Jinnah founded Pakistan."
+        },
+        {
+          "id": "pak-l1-independence-founders-q3",
+          "order_index": 3,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the capital city of Pakistan?",
+          "options": [],
+          "hint": "Starts with 'I'.",
+          "answer_spec": {
+            "accepted_texts": [
+              "islamabad",
+              "اسلام آباد"
+            ]
+          },
+          "explanation": "Islamabad is the capital of Pakistan."
+        },
+        {
+          "id": "pak-l1-independence-founders-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the national flower of Pakistan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jasmine (Chambeli)"
+            },
+            {
+              "id": "b",
+              "text": "Sunflower"
+            },
+            {
+              "id": "c",
+              "text": "Tulip"
+            },
+            {
+              "id": "d",
+              "text": "Lotus"
+            }
+          ],
+          "hint": "Fragrant white flower.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Jasmine (Chambeli) is Pakistan's national flower."
+        },
+        {
+          "id": "pak-l1-independence-founders-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Urdu is the national language of Pakistan.",
+          "options": [],
+          "hint": "Spoken across all provinces.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Urdu is the national language of Pakistan."
+        }
+      ]
+    },
+    {
+      "id": "pak-l2-geography-provinces",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "provinces-rivers-mountains",
+      "slug": "pak-l2-geography-provinces",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "pak-l1-independence-founders"
+      ],
+      "estimated_minutes": 12,
+      "title": "Provinces, Rivers & Geography of Pakistan",
+      "objective": "Identify Pakistan's provinces, administrative regions, the Indus River, K2, and the Arabian Sea.",
+      "summary": "Explore Pakistan's rich geography from northern glaciers and K2 to the Indus plains and Karachi/Gwadar coast.",
+      "explanation": [
+        "Pakistan has four provinces — Punjab, Sindh, Khyber Pakhtunkhwa (KP), and Balochistan — along with Islamabad Capital Territory, Gilgit-Baltistan, and Azad Jammu & Kashmir.",
+        "The Indus River (Darya-e-Sindh) is Pakistan's longest river, feeding one of the world's largest irrigation networks.",
+        "In the north lies K2 (8,611 m), the world's second-highest mountain, while the Arabian Sea borders Pakistan in the south."
+      ],
+      "worked_example": {
+        "problem": "Which province of Pakistan is the largest by land area?",
+        "steps": [
+          "Compare the 4 provinces.",
+          "Balochistan covers roughly 44% of Pakistan's land area."
+        ],
+        "solution": "Balochistan."
+      },
+      "key_takeaways": [
+        "4 provinces: Punjab, Sindh, KP, Balochistan.",
+        "Indus is Pakistan's longest river.",
+        "K2 is the highest peak in Pakistan (2nd in the world)."
+      ],
+      "audio_note": "Read the key takeaways of 'Provinces, Rivers & Geography of Pakistan' aloud.",
+      "questions": [
+        {
+          "id": "pak-l2-geography-provinces-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many provinces does Pakistan have?",
+          "options": [],
+          "hint": "Punjab, Sindh, KP, Balochistan.",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "Pakistan has 4 provinces."
+        },
+        {
+          "id": "pak-l2-geography-provinces-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which is the longest river of Pakistan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Indus River"
+            },
+            {
+              "id": "b",
+              "text": "Ravi"
+            },
+            {
+              "id": "c",
+              "text": "Sutlej"
+            },
+            {
+              "id": "d",
+              "text": "Hingol"
+            }
+          ],
+          "hint": "Also called Darya-e-Sindh.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "The Indus River is Pakistan's longest and main river."
+        },
+        {
+          "id": "pak-l2-geography-provinces-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which province is the largest by land area?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Balochistan"
+            },
+            {
+              "id": "b",
+              "text": "Punjab"
+            },
+            {
+              "id": "c",
+              "text": "Sindh"
+            },
+            {
+              "id": "d",
+              "text": "Khyber Pakhtunkhwa"
+            }
+          ],
+          "hint": "Located in the southwest.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Balochistan is Pakistan's largest province by area."
+        },
+        {
+          "id": "pak-l2-geography-provinces-q4",
+          "order_index": 4,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the name of the highest mountain peak in Pakistan?",
+          "options": [],
+          "hint": "A letter and a number (2 characters).",
+          "answer_spec": {
+            "accepted_texts": [
+              "k2",
+              "k-2",
+              "کے ٹو"
+            ]
+          },
+          "explanation": "K2 (8,611 m) is Pakistan's highest peak."
+        },
+        {
+          "id": "pak-l2-geography-provinces-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which sea lies to the south of Pakistan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Arabian Sea"
+            },
+            {
+              "id": "b",
+              "text": "Red Sea"
+            },
+            {
+              "id": "c",
+              "text": "Black Sea"
+            },
+            {
+              "id": "d",
+              "text": "Baltic Sea"
+            }
+          ],
+          "hint": "Karachi and Gwadar ports are on this sea.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "The Arabian Sea borders Pakistan's southern coast."
+        }
+      ]
+    },
+    {
+      "id": "pak-l3-heritage-constitution",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "heritage-and-constitution",
+      "slug": "pak-l3-heritage-constitution",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "pak-l2-geography-provinces"
+      ],
+      "estimated_minutes": 14,
+      "title": "Cultural Heritage & the 1973 Constitution",
+      "objective": "Appreciate Pakistan's ancient heritage (Mohenjo-daro, Taxila) and know basic facts about the 1973 Constitution.",
+      "summary": "Connect Pakistan's diverse regional languages, crafts, and historical sites with constitutional rights.",
+      "explanation": [
+        "Pakistan is home to ancient civilizations such as Mohenjo-daro (Indus Valley Civilization in Sindh) and Taxila (Gandhara heritage near Islamabad).",
+        "Regional languages — Punjabi, Sindhi, Pashto, Balochi, Saraiki, Hindko, Balti, Shina, Brahui, and Kashmiri — enrich Pakistan's shared culture.",
+        "The Constitution of 1973 is Pakistan's supreme law, establishing a parliamentary system and fundamental citizen rights including equality and education."
+      ],
+      "worked_example": {
+        "problem": "Why is Mohenjo-daro famous around the world?",
+        "steps": [
+          "It is over 4,500 years old.",
+          "It had planned brick streets, wells, and covered drainage systems."
+        ],
+        "solution": "It was a remarkably well-planned ancient Indus Valley city."
+      },
+      "key_takeaways": [
+        "Mohenjo-daro & Taxila are UNESCO World Heritage sites.",
+        "Regional languages and crafts unite Pakistan's heritage.",
+        "The 1973 Constitution protects fundamental rights."
+      ],
+      "audio_note": "Read the key takeaways of 'Cultural Heritage & the 1973 Constitution' aloud.",
+      "questions": [
+        {
+          "id": "pak-l3-heritage-constitution-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which year was Pakistan's current Constitution enacted?",
+          "options": [],
+          "hint": "14 August 19__.",
+          "answer_spec": {
+            "correct_number": "1973",
+            "tolerance": "0"
+          },
+          "explanation": "The Constitution of Pakistan was enacted in 1973."
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which province is the ancient city of Mohenjo-daro located?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sindh"
+            },
+            {
+              "id": "b",
+              "text": "Punjab"
+            },
+            {
+              "id": "c",
+              "text": "Balochistan"
+            },
+            {
+              "id": "d",
+              "text": "Khyber Pakhtunkhwa"
+            }
+          ],
+          "hint": "Near Larkana along the Indus.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Mohenjo-daro is located in Sindh."
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Taxila is famous for its ancient Gandhara archaeological heritage.",
+          "options": [],
+          "hint": "Located near Rawalpindi/Islamabad.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Taxila was a renowned ancient center of learning in Gandhara."
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which document is the supreme law of Pakistan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Constitution of 1973"
+            },
+            {
+              "id": "b",
+              "text": "A newspaper"
+            },
+            {
+              "id": "c",
+              "text": "A bus ticket"
+            },
+            {
+              "id": "d",
+              "text": "A novel"
+            }
+          ],
+          "hint": "Defines parliament and fundamental rights.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "The 1973 Constitution is the supreme law of Pakistan."
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Pakistan has many rich regional languages alongside Urdu.",
+          "options": [],
+          "hint": "Punjabi, Sindhi, Pashto, Balochi, Saraiki, etc.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Pakistan's cultural richness includes many vibrant regional languages."
+        }
+      ]
+    }
+  ]
+}

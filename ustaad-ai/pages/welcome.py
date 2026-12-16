@@ -83,31 +83,51 @@ def render() -> None:
 
     st.divider()
     st.markdown(
-        "### بنیادی مضامین" if locale == Locale.UR else "### Foundational Subjects"
+        "### مضامین کی فہرست (تفصیل دیکھنے کے لیے مضمون منتخب کریں)"
+        if locale == Locale.UR
+        else "### Explore Subjects (Select from List for Complete Details)"
     )
     subjects = services.content.list_subjects(user)
-    cols = st.columns(max(1, len(subjects)))
-    for idx, subj in enumerate(subjects):
-        with cols[idx]:
-            st.markdown(
-                f"""
-                <div class="ustaad-card ustaad-subject-card">
-                    <h4>{subj['title'].get(locale)}</h4>
-                    <p>{subj['description'].get(locale)}</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            if st.button(
-                t("open_lesson", locale),
-                key=f"welcome_subj_{subj['slug']}",
-                icon=":material/menu_book:",
-                use_container_width=True,
-            ):
-                if user.is_guest:
-                    open_auth_dialog(locale, notice=login_prompt)
-                else:
-                    navigate_to("subjects", subject_slug=subj["slug"])
+    if subjects:
+        subj_by_slug = {s["slug"]: s for s in subjects}
+        selected_slug = st.selectbox(
+            "مضمون منتخب کریں" if locale == Locale.UR else "Choose a Subject",
+            options=[s["slug"] for s in subjects],
+            format_func=lambda slug: subj_by_slug[slug]["title"].get(locale),
+            key="welcome_subject_selector",
+        )
+        sel_subj = subj_by_slug[selected_slug]
+        subj_lessons = services.content.list_lessons(
+            user, subject_slug=selected_slug, include_unpublished=False
+        )
+        topics_html = "".join(
+            f"<li><strong>{t(f'level_{l.level_slug}', locale)}:</strong> {l.title.get(locale)} — {l.summary.get(locale)}</li>"
+            for l in subj_lessons
+        )
+        topics_heading = (
+            "اس مضمون کے شامل موضوعات:"
+            if locale == Locale.UR
+            else "Included Topics & Levels:"
+        )
+        st.markdown(
+            f'<div class="ustaad-card">'
+            f'<h4 style="margin:0 0 0.4rem 0;">{sel_subj["title"].get(locale)}</h4>'
+            f'<p style="margin:0 0 0.65rem 0;">{sel_subj["description"].get(locale)}</p>'
+            f'<p style="margin:0 0 0.35rem 0;"><strong>{topics_heading}</strong></p>'
+            f'<ul style="margin:0;padding-inline-start:1.25rem;">{topics_html}</ul>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+        if st.button(
+            f"{t('open_lesson', locale)} — {sel_subj['title'].get(locale)}",
+            key="welcome_open_selected_subject",
+            icon=":material/menu_book:",
+            use_container_width=True,
+        ):
+            if user.is_guest:
+                open_auth_dialog(locale, notice=login_prompt)
+            else:
+                navigate_to("subjects", subject_slug=selected_slug)
 
     st.divider()
     st.markdown(

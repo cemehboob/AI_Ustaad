@@ -1,0 +1,456 @@
+{
+  "subject": {
+    "slug": "social_science",
+    "title": "معاشرتی علوم",
+    "description": "معاشرتی زندگی، شہری حقوق و فرائض، نقشے و جغرافیہ اور روزمرہ معاشیات۔",
+    "sort_order": 8
+  },
+  "lessons": [
+    {
+      "id": "social-l1-community-citizenship",
+      "subject_slug": "social_science",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "community-and-citizenship",
+      "slug": "social-l1-community-citizenship",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "معاشرتی زندگی اور ذمہ دار شہریت",
+      "objective": "خاندان، محلے اور عوامی سہولیات کا کردار اور روزمرہ شہری ذمہ داریاں سمجھنا۔",
+      "summary": "صفائی، ٹریفک قوانین کے احترام اور باہمی تعاون سے بہتر معاشرہ کیسے بنتا ہے۔",
+      "explanation": [
+        "معاشرہ مل جل کر رہنے والے لوگوں سے بنتا ہے، جس میں ڈاکٹر، اساتذہ، کسان، صفائی کارکن اور ہنرمند سب اہم کردار ادا کرتے ہیں۔",
+        "ہر شہری کے حقوق (تعلیم، تحفظ، صاف پانی) کے ساتھ فرائض بھی ہیں (صفائی رکھنا، ٹریفک قوانین پر عمل کرنا، دوسروں کا احترام)۔",
+        "محلے میں باہمی تعاون سے مشترکہ مسائل آسانی سے حل ہو جاتے ہیں۔"
+      ],
+      "worked_example": {
+        "problem": "پارک میں کھانے کا ریپر خالی ہونے پر کیا کرنا چاہیے؟",
+        "steps": [
+          "عوامی پارک سب کی مشترکہ امانت ہیں۔",
+          "ریپر زمین پر پھینکنے کے بجائے کوڑے دان میں ڈالیں۔"
+        ],
+        "solution": "ریپر کوڑے دان میں ڈالنا۔"
+      },
+      "key_takeaways": [
+        "معاشرے کا ہر محنت کش احترام کا مستحق ہے۔",
+        "حقوق اور فرائض ساتھ ساتھ چلتے ہیں۔",
+        "صفائی بیماریوں سے بچاتی ہے۔"
+      ],
+      "audio_note": "سبق 'معاشرتی زندگی اور ذمہ دار شہریت' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "social-l1-community-citizenship-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کون سا ہر شہری کا فرض ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "گلیوں میں کچرا پھینکنا"
+            },
+            {
+              "id": "b",
+              "text": "عوامی مقامات صاف رکھنا"
+            },
+            {
+              "id": "c",
+              "text": "ٹریفک قوانین توڑنا"
+            },
+            {
+              "id": "d",
+              "text": "پانی ضائع کرنا"
+            }
+          ],
+          "hint": "پورے محلے کو فائدہ ہوتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "عوامی مقامات صاف رکھنا ہر شہری کا فرض ہے۔"
+        },
+        {
+          "id": "social-l1-community-citizenship-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: سرخ ٹریفک اشارے پر رکنا پیدل چلنے والوں اور ڈرائیوروں کی حفاظت کرتا ہے۔",
+          "options": [],
+          "hint": "سرخ اشارے کا مطلب رکنا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "ٹریفک قوانین پر عمل حادثات سے بچاتا ہے۔"
+        },
+        {
+          "id": "social-l1-community-citizenship-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ہمارے شہروں اور دیہات کے لیے گندم، چاول اور سبزیاں کون اگاتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "کسان"
+            },
+            {
+              "id": "b",
+              "text": "پائلٹ"
+            },
+            {
+              "id": "c",
+              "text": "خلا باز"
+            },
+            {
+              "id": "d",
+              "text": "اداکار"
+            }
+          ],
+          "hint": "زراعت سے وابستہ ہیں۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "کسان ہماری خوراک کی فراہمی میں بنیادی کردار ادا کرتے ہیں۔"
+        },
+        {
+          "id": "social-l1-community-citizenship-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: تعلیم ہر بچے کا بنیادی حق ہے۔",
+          "options": [],
+          "hint": "پاکستان کے آئین میں تعلیم کو حق تسلیم کیا گیا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "تعلیم ہر بچے کا بنیادی حق ہے۔"
+        },
+        {
+          "id": "social-l1-community-citizenship-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پڑوسی سے اختلاف رائے حل کرنے کا بہترین طریقہ کیا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "پرسکون اور شائستہ گفتگو"
+            },
+            {
+              "id": "b",
+              "text": "چیخنا چلانا"
+            },
+            {
+              "id": "c",
+              "text": "افواہیں پھیلانا"
+            },
+            {
+              "id": "d",
+              "text": "توڑ پھوڑ"
+            }
+          ],
+          "hint": "شائستہ بات چیت مسائل حل کرتی ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "شائستہ گفتگو سے مسائل پرامن طریقے سے حل ہوتے ہیں۔"
+        }
+      ]
+    },
+    {
+      "id": "social-l2-maps-geography",
+      "subject_slug": "social_science",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "maps-and-directions",
+      "slug": "social-l2-maps-geography",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "social-l1-community-citizenship"
+      ],
+      "estimated_minutes": 12,
+      "title": "نقشے، سمتیں اور زمینی اشکال",
+      "objective": "چار بنیادی سمتوں (شمال، جنوب، مشرق، مغرب) اور پہاڑوں، میدانوں، صحراؤں اور دریاؤں کی پہچان کرنا۔",
+      "summary": "سادہ نقشے پڑھنا اور جغرافیائی خطوں کا موسم اور زراعت سے تعلق سمجھنا۔",
+      "explanation": [
+        "نقشے میں چار بنیادی سمتیں ہوتی ہیں: شمال (اوپر)، جنوب (نیچے)، مشرق (دائیں، جہاں سورج طلوع ہوتا ہے) اور مغرب (بائیں، جہاں سورج غروب ہوتا ہے)۔",
+        "زمین کی سطح پر پہاڑ، زرخیز دریائی میدان، صحرا اور ساحلی علاقے پائے جاتے ہیں۔",
+        "نقشے کی کلید (Legend) سڑکوں، دریاؤں اور شہروں کی علامات سمجھاتی ہے۔"
+      ],
+      "worked_example": {
+        "problem": "صبح طلوع ہوتے سورج (مشرق) کی طرف منہ کر کے کھڑے ہوں تو آپ کے پیچھے کون سی سمت ہوگی؟",
+        "steps": [
+          "سورج مشرق سے نکلتا ہے۔",
+          "مشرق کے بالکل مخالف مغرب ہے۔"
+        ],
+        "solution": "مغرب آپ کے پیچھے ہے۔"
+      },
+      "key_takeaways": [
+        "سورج مشرق سے طلوع اور مغرب میں غروب ہوتا ہے۔",
+        "دریائی میدان زراعت کے لیے زرخیز ہوتے ہیں۔",
+        "نقشے کی کلید علامات بتاتی ہے۔"
+      ],
+      "audio_note": "سبق 'نقشے، سمتیں اور زمینی اشکال' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "social-l2-maps-geography-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "سورج کس سمت سے طلوع ہوتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مشرق"
+            },
+            {
+              "id": "b",
+              "text": "مغرب"
+            },
+            {
+              "id": "c",
+              "text": "شمال"
+            },
+            {
+              "id": "d",
+              "text": "جنوب"
+            }
+          ],
+          "hint": "مغرب کے مخالف۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "سورج مشرق سے طلوع ہوتا ہے۔"
+        },
+        {
+          "id": "social-l2-maps-geography-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "بنیادی سمتیں کتنی ہیں؟",
+          "options": [],
+          "hint": "شمال، جنوب، مشرق، مغرب۔",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "چار بنیادی سمتیں ہیں۔"
+        },
+        {
+          "id": "social-l2-maps-geography-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "فصلیں اگانے کے لیے کون سا علاقہ سب سے زیادہ زرخیز ہوتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "دریائی میدان"
+            },
+            {
+              "id": "b",
+              "text": "گلیشیئر"
+            },
+            {
+              "id": "c",
+              "text": "آتش فشاں"
+            },
+            {
+              "id": "d",
+              "text": "چٹانی چوٹی"
+            }
+          ],
+          "hint": "دریا کے قریب ہموار زمین۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "دریائی میدان زرخیز مٹی اور پانی کی وجہ سے زراعت کے لیے بہترین ہیں۔"
+        },
+        {
+          "id": "social-l2-maps-geography-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: زیادہ تر معیاری نقشوں میں شمال اوپر کی طرف ہوتا ہے۔",
+          "options": [],
+          "hint": "نقشے کے اوپر N لکھا ہوتا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "معیاری نقشوں میں شمال اوپر ہوتا ہے۔"
+        },
+        {
+          "id": "social-l2-maps-geography-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "شمال (North) کی مخالف سمت کون سی ہے؟",
+          "options": [],
+          "hint": "جنوب۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "south",
+              "جنوب"
+            ]
+          },
+          "explanation": "شمال کے مخالف جنوب (South) ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "social-l3-needs-wants-economics",
+      "subject_slug": "social_science",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "everyday-economics",
+      "slug": "social-l3-needs-wants-economics",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "social-l2-maps-geography"
+      ],
+      "estimated_minutes": 14,
+      "title": "ضروریات، خواہشات، تجارت اور بچت",
+      "objective": "بنیادی ضروریات اور خواہشات میں فرق سمجھنا اور گھریلو بچت و تجارت کے اصول جاننا۔",
+      "summary": "بنیادی ضروریات کو ترجیح دے کر اور بچت کر کے بہتر گھریلو معیشت بنانا۔",
+      "explanation": [
+        "ضروریات (Needs) وہ بنیادی چیزیں ہیں جن کے بغیر گزارا مشکل ہے: صاف پانی، خوراک، رہائش، علاج اور تعلیم۔",
+        "خواہشات (Wants) اضافی چیزیں ہیں جنہیں کم بجٹ میں مؤخر کیا جا سکتا ہے۔",
+        "اشیاء (Goods) مادی چیزیں ہیں (جیسے آٹا، جوتے) جبکہ خدمات (Services) لوگوں کا کام ہیں (جیسے سلائی، علاج، تدریس)۔"
+      ],
+      "worked_example": {
+        "problem": "ایک خاندان کے پاس 3000 روپے ہیں۔ دوائی (1200) اور آٹا (1500) خریدنا ضروری ہے یا 2800 روپے کا کھلونا؟",
+        "steps": [
+          "دوائی اور آٹا بنیادی ضروریات ہیں (کل 2700 روپے)۔",
+          "باقی 300 روپے بچت میں رکھے جا سکتے ہیں۔"
+        ],
+        "solution": "پہلے دوائی اور آٹا خریدیں اور 300 روپے بچائیں۔"
+      },
+      "key_takeaways": [
+        "خواہشات سے پہلے ضروریات پوری کریں۔",
+        "اشیاء مادی چیزیں اور خدمات ہنر/کام ہیں۔",
+        "تھوڑی تھوڑی باقاعدہ بچت مشکل وقت میں کام آتی ہے۔"
+      ],
+      "audio_note": "سبق 'ضروریات، خواہشات، تجارت اور بچت' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "social-l3-needs-wants-economics-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کون سی بنیادی ضرورت (Need) ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "پینے کا صاف پانی"
+            },
+            {
+              "id": "b",
+              "text": "ویڈیو گیم"
+            },
+            {
+              "id": "c",
+              "text": "مہنگی گھڑی"
+            },
+            {
+              "id": "d",
+              "text": "آتش بازی"
+            }
+          ],
+          "hint": "زندگی کے لیے ناگزیر۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "صاف پانی بنیادی انسانی ضرورت ہے۔"
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "مریض کا علاج کرنے والا ڈاکٹر کیا فراہم کرتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "خدمت (Service)"
+            },
+            {
+              "id": "b",
+              "text": "فصل"
+            },
+            {
+              "id": "c",
+              "text": "معدنیات"
+            },
+            {
+              "id": "d",
+              "text": "عمارت"
+            }
+          ],
+          "hint": "یہ ہنر اور خدمت ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "طبی علاج ایک خدمت (Service) ہے۔"
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: ماہانہ بجٹ بنانا خاندانوں کو غیر ضروری قرض سے بچاتا ہے۔",
+          "options": [],
+          "hint": "آمدنی اور خرچ کا حساب مدد دیتا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "بجٹ بنانے سے اخراجات کنٹرول میں رہتے ہیں۔"
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اگر آپ ہر ہفتے 150 روپے بچائیں تو 4 ہفتوں میں کتنے روپے جمع ہوں گے؟",
+          "options": [],
+          "hint": "150 کو 4 سے ضرب دیں۔",
+          "answer_spec": {
+            "correct_number": "600",
+            "tolerance": "0"
+          },
+          "explanation": "150 × 4 = 600 روپے۔"
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: آٹے کا تھیلا ایک مادی شے (Good) کی مثال ہے۔",
+          "options": [],
+          "hint": "یہ مادی چیز ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "آٹا ایک مادی شے (Good) ہے۔"
+        }
+      ]
+    }
+  ]
+}

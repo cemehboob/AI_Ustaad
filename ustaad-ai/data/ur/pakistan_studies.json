@@ -1,0 +1,461 @@
+{
+  "subject": {
+    "slug": "pakistan_studies",
+    "title": "مطالعہ پاکستان",
+    "description": "قیامِ پاکستان، صوبے اور جغرافیہ، دریائے سندھ، ثقافتی ورثہ اور قومی علامات۔",
+    "sort_order": 9
+  },
+  "lessons": [
+    {
+      "id": "pak-l1-independence-founders",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "independence-and-symbols",
+      "slug": "pak-l1-independence-founders",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "قیامِ پاکستان اور قومی علامات",
+      "objective": "14 اگست 1947، قائداعظم، علامہ اقبال اور پاکستان کی قومی علامات کے بارے میں جاننا۔",
+      "summary": "قیامِ پاکستان کا پس منظر اور قومی پرچم کے سبز و سفید رنگ کا مطلب۔",
+      "explanation": [
+        "پاکستان 14 اگست 1947 کو قائداعظم محمد علی جناح کی قیادت میں آزاد ہوا، جو پاکستان کے بانی اور پہلے گورنر جنرل تھے۔",
+        "علامہ محمد اقبال ہمارے قومی شاعر ہیں جنہوں نے الگ وطن کا تصور پیش کیا۔",
+        "پاکستانی پرچم کا سبز رنگ مسلم اکثریت، سفید پٹی اقلیتوں اور امن، ہلال ترقی اور ستارہ علم و روشنی کی علامت ہے۔"
+      ],
+      "worked_example": {
+        "problem": "پاکستانی پرچم میں سفید پٹی کس کی نمائندگی کرتی ہے؟",
+        "steps": [
+          "سبز حصہ مسلم اکثریت کو ظاہر کرتا ہے۔",
+          "سفید پٹی پاکستان میں بسنے والی اقلیتوں اور امن کی علامت ہے۔"
+        ],
+        "solution": "اقلیتوں اور امن کی نمائندگی کرتی ہے۔"
+      },
+      "key_takeaways": [
+        "یومِ آزادی: 14 اگست 1947۔",
+        "بانیٔ پاکستان: قائداعظم محمد علی جناح۔",
+        "دارالحکومت: اسلام آباد؛ قومی زبان: اردو۔"
+      ],
+      "audio_note": "سبق 'قیامِ پاکستان اور قومی علامات' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "pak-l1-independence-founders-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کس سال آزاد ہوا؟",
+          "options": [],
+          "hint": "14 اگست ____۔",
+          "answer_spec": {
+            "correct_number": "1947",
+            "tolerance": "0"
+          },
+          "explanation": "پاکستان 14 اگست 1947 کو آزاد ہوا۔"
+        },
+        {
+          "id": "pak-l1-independence-founders-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کے بانی اور پہلے گورنر جنرل کون تھے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "قائداعظم محمد علی جناح"
+            },
+            {
+              "id": "b",
+              "text": "سر سید احمد خان"
+            },
+            {
+              "id": "c",
+              "text": "لیاقت علی خان"
+            },
+            {
+              "id": "d",
+              "text": "حفیظ جالندھری"
+            }
+          ],
+          "hint": "قائداعظم۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "قائداعظم محمد علی جناح بانیٔ پاکستان ہیں۔"
+        },
+        {
+          "id": "pak-l1-independence-founders-q3",
+          "order_index": 3,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کا دارالحکومت کون سا شہر ہے؟",
+          "options": [],
+          "hint": "اسلام آباد۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "islamabad",
+              "اسلام آباد"
+            ]
+          },
+          "explanation": "اسلام آباد پاکستان کا دارالحکومت ہے۔"
+        },
+        {
+          "id": "pak-l1-independence-founders-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کا قومی پھول کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "چنبیلی (Jasmine)"
+            },
+            {
+              "id": "b",
+              "text": "سورج مکھی"
+            },
+            {
+              "id": "c",
+              "text": "ٹیولپ"
+            },
+            {
+              "id": "d",
+              "text": "کنول"
+            }
+          ],
+          "hint": "خوشبودار سفید پھول۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "چنبیلی پاکستان کا قومی پھول ہے۔"
+        },
+        {
+          "id": "pak-l1-independence-founders-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: اردو پاکستان کی قومی زبان ہے۔",
+          "options": [],
+          "hint": "تمام صوبوں میں رابطے کی زبان ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "اردو پاکستان کی قومی زبان ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "pak-l2-geography-provinces",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "provinces-rivers-mountains",
+      "slug": "pak-l2-geography-provinces",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "pak-l1-independence-founders"
+      ],
+      "estimated_minutes": 12,
+      "title": "پاکستان کے صوبے، دریا اور جغرافیہ",
+      "objective": "پاکستان کے صوبوں، انتظامی خطوں، دریائے سندھ، کے ٹو اور بحیرہ عرب کے بارے میں جاننا۔",
+      "summary": "شمالی پہاڑوں اور کے ٹو سے دریائے سندھ کے میدانوں اور ساحلِ سمندر تک پاکستان کا جغرافیہ۔",
+      "explanation": [
+        "پاکستان کے چار صوبے ہیں: پنجاب، سندھ، خیبر پختونخوا اور بلوچستان؛ جبکہ اسلام آباد، گلگت بلتستان اور آزاد جموں و کشمیر بھی شامل ہیں۔",
+        "دریائے سندھ پاکستان کا سب سے بڑا دریا ہے جو زراعت اور آبپاشی کی شہ رگ ہے۔",
+        "شمال میں دنیا کی دوسری بلند ترین چوٹی کے ٹو (K2) واقع ہے اور جنوب میں بحیرہ عرب ہے۔"
+      ],
+      "worked_example": {
+        "problem": "رقبے کے لحاظ سے پاکستان کا سب سے بڑا صوبہ کون سا ہے؟",
+        "steps": [
+          "چاروں صوبوں کا موازنہ کریں۔",
+          "بلوچستان پاکستان کے تقریباً 44 فیصد رقبے پر پھیلا ہوا ہے۔"
+        ],
+        "solution": "بلوچستان۔"
+      },
+      "key_takeaways": [
+        "چار صوبے: پنجاب، سندھ، خیبر پختونخوا، بلوچستان۔",
+        "دریائے سندھ پاکستان کا سب سے لمبا دریا ہے۔",
+        "کے ٹو پاکستان کی بلند ترین چوٹی ہے۔"
+      ],
+      "audio_note": "سبق 'پاکستان کے صوبے، دریا اور جغرافیہ' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "pak-l2-geography-provinces-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کے کتنے صوبے ہیں؟",
+          "options": [],
+          "hint": "پنجاب، سندھ، خیبر پختونخوا، بلوچستان۔",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "پاکستان کے 4 صوبے ہیں۔"
+        },
+        {
+          "id": "pak-l2-geography-provinces-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کا سب سے لمبا دریا کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "دریائے سندھ"
+            },
+            {
+              "id": "b",
+              "text": "راوی"
+            },
+            {
+              "id": "c",
+              "text": "ستلج"
+            },
+            {
+              "id": "d",
+              "text": "ہنگول"
+            }
+          ],
+          "hint": "آبپاشی کی شہ رگ۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "دریائے سندھ پاکستان کا سب سے لمبا دریا ہے۔"
+        },
+        {
+          "id": "pak-l2-geography-provinces-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "رقبے کے لحاظ سے سب سے بڑا صوبہ کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بلوچستان"
+            },
+            {
+              "id": "b",
+              "text": "پنجاب"
+            },
+            {
+              "id": "c",
+              "text": "سندھ"
+            },
+            {
+              "id": "d",
+              "text": "خیبر پختونخوا"
+            }
+          ],
+          "hint": "جنوب مغرب میں واقع ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "بلوچستان رقبے کے لحاظ سے سب سے بڑا صوبہ ہے۔"
+        },
+        {
+          "id": "pak-l2-geography-provinces-q4",
+          "order_index": 4,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کی بلند ترین پہاڑی چوٹی کا نام کیا ہے؟",
+          "options": [],
+          "hint": "دو حروف: K اور 2۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "k2",
+              "k-2",
+              "کے ٹو"
+            ]
+          },
+          "explanation": "کے ٹو (K2) پاکستان کی بلند ترین چوٹی ہے۔"
+        },
+        {
+          "id": "pak-l2-geography-provinces-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کے جنوب میں کون سا سمندر واقع ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بحیرہ عرب"
+            },
+            {
+              "id": "b",
+              "text": "بحیرہ احمر"
+            },
+            {
+              "id": "c",
+              "text": "بحیرہ اسود"
+            },
+            {
+              "id": "d",
+              "text": "بحیرہ بالٹک"
+            }
+          ],
+          "hint": "کراچی اور گوادر کی بندرگاہیں اس پر ہیں۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "بحیرہ عرب پاکستان کے جنوب میں ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "pak-l3-heritage-constitution",
+      "subject_slug": "pakistan_studies",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "heritage-and-constitution",
+      "slug": "pak-l3-heritage-constitution",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "pak-l2-geography-provinces"
+      ],
+      "estimated_minutes": 14,
+      "title": "ثقافتی ورثہ اور 1973 کا آئین",
+      "objective": "پاکستان کے قدیم ورثے (موہنجوداڑو، ٹیکسلا) اور 1973 کے آئین کے بنیادی نکات جاننا۔",
+      "summary": "پاکستان کی علاقائی زبانوں، تہذیبوں اور آئینی حقوق کا تعارف۔",
+      "explanation": [
+        "پاکستان قدیم تہذیبوں کا مسکن ہے، جن میں سندھ کا موہنجوداڑو (وادیٔ سندھ کی تہذیب) اور ٹیکسلا (گندھارا ورثہ) عالمی شہرت رکھتے ہیں۔",
+        "پنجابی، سندھی، پشتو، بلوچی، سرائیکی، ہندکو، بلتی، شینا، براہوی اور کشمیری ہماری ثقافت کا خوبصورت رنگ ہیں۔",
+        "1973 کا آئین پاکستان کا بنیادی قانون ہے جو پارلیمانی نظام اور شہریوں کے بنیادی حقوق (بشمول تعلیم اور مساوات) کا تحفظ کرتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "موہنجوداڑو دنیا بھر میں کیوں مشہور ہے؟",
+        "steps": [
+          "یہ 4500 سال سے زیادہ پرانا شہر ہے۔",
+          "اس میں پکی اینٹوں کی گلیاں اور نکاسیٔ آب کا منظم نظام تھا۔"
+        ],
+        "solution": "یہ وادیٔ سندھ کی نہایت منظم قدیم تہذیب تھی۔"
+      },
+      "key_takeaways": [
+        "موہنجوداڑو اور ٹیکسلا عالمی ثقافتی ورثہ ہیں۔",
+        "علاقائی زبانیں ہماری مشترکہ دولت ہیں۔",
+        "1973 کا آئین شہریوں کے بنیادی حقوق کی ضمانت دیتا ہے۔"
+      ],
+      "audio_note": "سبق 'ثقافتی ورثہ اور 1973 کا آئین' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "pak-l3-heritage-constitution-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کا موجودہ آئین کس سال نافذ ہوا؟",
+          "options": [],
+          "hint": "197_۔",
+          "answer_spec": {
+            "correct_number": "1973",
+            "tolerance": "0"
+          },
+          "explanation": "پاکستان کا آئین 1973 میں نافذ ہوا۔"
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "قدیم شہر موہنجوداڑو کس صوبے میں واقع ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "سندھ"
+            },
+            {
+              "id": "b",
+              "text": "پنجاب"
+            },
+            {
+              "id": "c",
+              "text": "بلوچستان"
+            },
+            {
+              "id": "d",
+              "text": "خیبر پختونخوا"
+            }
+          ],
+          "hint": "لاڑکانہ کے قریب۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "موہنجوداڑو صوبہ سندھ میں واقع ہے۔"
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: ٹیکسلا اپنے قدیم گندھارا آثارِ قدیمہ کے لیے مشہور ہے۔",
+          "options": [],
+          "hint": "اسلام آباد کے قریب واقع ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "ٹیکسلا قدیم گندھارا تہذیب اور تعلیم کا عظیم مرکز تھا۔"
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کا سب سے بڑا بنیادی قانون کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "1973 کا آئین"
+            },
+            {
+              "id": "b",
+              "text": "اخبار"
+            },
+            {
+              "id": "c",
+              "text": "بس کا ٹکٹ"
+            },
+            {
+              "id": "d",
+              "text": "ناول"
+            }
+          ],
+          "hint": "بنیادی حقوق اور حکومت کا ڈھانچہ طے کرتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "1973 کا آئین ملک کا اعلیٰ ترین قانون ہے۔"
+        },
+        {
+          "id": "pak-l3-heritage-constitution-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: اردو کے ساتھ پاکستان میں کئی خوبصورت علاقائی زبانیں بولی جاتی ہیں۔",
+          "options": [],
+          "hint": "پنجابی، سندھی، پشتو، بلوچی، سرائیکی وغیرہ۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "علاقائی زبانیں پاکستان کی ثقافتی خوبصورتی ہیں۔"
+        }
+      ]
+    }
+  ]
+}

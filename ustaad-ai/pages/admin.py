@@ -86,9 +86,11 @@ def render() -> None:
 
     with tab_editor:
         st.subheader("Create New Bilingual Lesson Draft")
+        all_subjects = services.content.list_subjects(user)
+        subject_slug_options = [s["slug"] for s in all_subjects] or ["math", "english", "urdu"]
         with st.form("admin_create_lesson_form"):
-            lesson_id = st.text_input("Lesson ID (e.g. math-l1-addition)")
-            subject_slug = st.selectbox("Subject", ["math", "english", "urdu"])
+            lesson_id = st.text_input("Lesson ID (e.g. science-l1-energy)")
+            subject_slug = st.selectbox("Subject", subject_slug_options)
             level_slug = st.selectbox("Level", ["beginner", "developing", "advancing"])
             title_en = st.text_input("Title (English)")
             title_ur = st.text_input("Title (Urdu)")

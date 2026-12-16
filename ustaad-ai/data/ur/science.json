@@ -1,0 +1,463 @@
+{
+  "subject": {
+    "slug": "science",
+    "title": "سائنس",
+    "description": "روزمرہ عمومی سائنس: صاف پانی، مادے کی حالتیں، توانائی، موسم اور صحت مند زندگی۔",
+    "sort_order": 4
+  },
+  "lessons": [
+    {
+      "id": "science-l1-states-of-matter",
+      "subject_slug": "science",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "states-of-matter",
+      "slug": "science-l1-states-of-matter",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "مادے کی حالتیں: ٹھوس، مائع اور گیس",
+      "objective": "روزمرہ اشیاء میں ٹھوس، مائع اور گیس کی پہچان کرنا اور گرمی سے پانی کی حالتوں کی تبدیلی سمجھنا۔",
+      "summary": "جانیں کہ برف، پانی اور بھاپ ایک ہی مادے کی تین طبعی حالتیں ہیں۔",
+      "explanation": [
+        "ہمارے اردگرد ہر وہ چیز جو وزن رکھتی ہے اور جگہ گھیرتی ہے مادہ کہلاتی ہے۔ مادے کی تین عام حالتیں ٹھوس، مائع اور گیس ہیں۔",
+        "ٹھوس اشیاء (جیسے اینٹ یا برف) اپنی شکل برقرار رکھتی ہیں۔ مائع (جیسے پانی یا دودھ) بہتے ہیں اور برتن کی شکل اختیار کر لیتے ہیں۔",
+        "گیسیں (جیسے ہوا یا چائے کی بھاپ) پوری جگہ میں پھیل جاتی ہیں۔ حرارت سے برف پگھل کر پانی اور پانی ابل کر بھاپ بنتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "گرمی کی دوپہر میں کپ میں برف کا ٹکڑا رکھنے پر کیا تبدیلی آتی ہے؟",
+        "steps": [
+          "برف ابتدا میں ٹھوس حالت میں ہوتی ہے۔",
+          "گرم ہوا کی حرارت برف کو پگھلا کر مائع پانی بنا دیتی ہے۔",
+          "100 ڈگری سینٹی گریڈ پر گرم کرنے سے یہ بھاپ (گیس) بن جاتی ہے۔"
+        ],
+        "solution": "ٹھوس برف پگھل کر مائع پانی بن جاتی ہے۔"
+      },
+      "key_takeaways": [
+        "ٹھوس اشیاء کی شکل اور حجم مقرر ہوتا ہے۔",
+        "مائع برتن کی شکل اختیار کر لیتے ہیں۔",
+        "حرارت سے ٹھوس مائع میں اور مائع گیس میں بدلتا ہے۔"
+      ],
+      "audio_note": "سبق 'مادے کی حالتیں: ٹھوس، مائع اور گیس' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "science-l1-states-of-matter-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کون سی چیز مائع (Liquid) ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اینٹ"
+            },
+            {
+              "id": "b",
+              "text": "دودھ"
+            },
+            {
+              "id": "c",
+              "text": "بھاپ"
+            },
+            {
+              "id": "d",
+              "text": "لکڑی"
+            }
+          ],
+          "hint": "یہ بہتی ہے اور کپ کی شکل اختیار کرتی ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "دودھ بہتا ہے اور برتن کی شکل اختیار کرتا ہے، اس لیے یہ مائع ہے۔"
+        },
+        {
+          "id": "science-l1-states-of-matter-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: پانی ابالنے سے مائع پانی گیس (بھاپ) میں بدل جاتا ہے۔",
+          "options": [],
+          "hint": "کیتلی سے اٹھتی بھاپ کے بارے میں سوچیں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "پانی کو ابالنے سے وہ بھاپ (گیس) میں تبدیل ہو جاتا ہے۔"
+        },
+        {
+          "id": "science-l1-states-of-matter-q3",
+          "order_index": 3,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "سطحِ سمندر پر خالص پانی کتنے ڈگری سینٹی گریڈ (°C) پر ابلتا ہے؟",
+          "options": [],
+          "hint": "یہ تین ہندسوں کا گول عدد ہے۔",
+          "answer_spec": {
+            "correct_number": "100",
+            "tolerance": "0"
+          },
+          "explanation": "خالص پانی 100 ڈگری سینٹی گریڈ پر ابلتا ہے۔"
+        },
+        {
+          "id": "science-l1-states-of-matter-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "مادے کی کون سی حالت اپنی مقرر شکل برقرار رکھتی ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ٹھوس"
+            },
+            {
+              "id": "b",
+              "text": "مائع"
+            },
+            {
+              "id": "c",
+              "text": "گیس"
+            },
+            {
+              "id": "d",
+              "text": "دھواں"
+            }
+          ],
+          "hint": "پتھر یا کتاب کے بارے میں سوچیں۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "ٹھوس اشیاء کے ذرات مضبوطی سے جڑے ہوتے ہیں اس لیے شکل مقرر رہتی ہے۔"
+        },
+        {
+          "id": "science-l1-states-of-matter-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پانی کی جمی ہوئی ٹھوس شکل کو انگریزی میں کیا کہتے ہیں؟",
+          "options": [],
+          "hint": "تین حروف کا لفظ جو 'i' سے شروع ہوتا ہے۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "ice",
+              "برف"
+            ]
+          },
+          "explanation": "جمے ہوئے پانی کو برف (ice) کہتے ہیں۔"
+        }
+      ]
+    },
+    {
+      "id": "science-l2-water-cycle-health",
+      "subject_slug": "science",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "water-cycle-clean-water",
+      "slug": "science-l2-water-cycle-health",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "science-l1-states-of-matter"
+      ],
+      "estimated_minutes": 12,
+      "title": "آبی چکر اور پینے کا صاف پانی",
+      "objective": "تبخیر، تکثیف اور بارش کے عمل کو سمجھنا اور پینے کے پانی کو صاف کرنے کے آسان طریقے جاننا۔",
+      "summary": "دریاؤں سے بادلوں اور بارش تک پانی کا سفر اور گھر میں پانی کو جراثیم سے پاک کرنے کے طریقے۔",
+      "explanation": [
+        "سورج کی گرمی دریاؤں، جھیلوں اور سمندروں کے پانی کو بخارات بنا کر اوپر اٹھاتی ہے؛ اس عمل کو تبخیر (Evaporation) کہتے ہیں۔",
+        "اوپر ٹھنڈی ہوا میں بخارات ننھے قطروں میں بدل کر بادل بناتے ہیں (تکثیف / Condensation)، اور پھر بارش یا برف بن کر زمین پر برستے ہیں۔",
+        "کھلے ذرائع کے پانی میں جراثیم ہو سکتے ہیں۔ پانی کو ابال کر پینا بیماریوں سے بچاؤ کا سستا اور مؤثر طریقہ ہے۔"
+      ],
+      "worked_example": {
+        "problem": "گرمی میں ٹھنڈے گلاس کے باہر پانی کے قطرے کیوں جم جاتے ہیں؟",
+        "steps": [
+          "گلاس کے اردگرد گرم ہوا میں آبی بخارات موجود ہوتے ہیں۔",
+          "ٹھنڈے گلاس سے ٹکرا کر یہ بخارات ٹھنڈے ہو جاتے ہیں۔",
+          "ٹھنڈا ہونے پر بخارات مائع قطروں میں بدل جاتے ہیں (تکثیف)۔"
+        ],
+        "solution": "ہوا کے بخارات کی تکثیف (Condensation) کی وجہ سے۔"
+      },
+      "key_takeaways": [
+        "تبخیر: گرمی سے پانی کا بخارات بننا۔",
+        "تکثیف: ٹھنڈک سے بخارات کا بادل بننا۔",
+        "پانی ابالنا جراثیم ختم کرتا ہے۔"
+      ],
+      "audio_note": "سبق 'آبی چکر اور پینے کا صاف پانی' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "science-l2-water-cycle-health-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "سورج کی گرمی سے پانی کے بخارات بننے کے عمل کو کیا کہتے ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "انجماد"
+            },
+            {
+              "id": "b",
+              "text": "تبخیر (Evaporation)"
+            },
+            {
+              "id": "c",
+              "text": "پگھلنا"
+            },
+            {
+              "id": "d",
+              "text": "فلٹر کرنا"
+            }
+          ],
+          "hint": "مائع بخارات میں بدلتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "تبخیر (Evaporation) میں پانی بخارات بن کر اوپر اٹھتا ہے۔"
+        },
+        {
+          "id": "science-l2-water-cycle-health-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "آسمان میں بخارات کے ٹھنڈا ہو کر بادل بننے کا عمل کیا کہلاتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تکثیف (Condensation)"
+            },
+            {
+              "id": "b",
+              "text": "زنگ لگنا"
+            },
+            {
+              "id": "c",
+              "text": "کٹاؤ"
+            },
+            {
+              "id": "d",
+              "text": "ہاضمہ"
+            }
+          ],
+          "hint": "بخارات ننھے قطروں میں بدلتے ہیں۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "تکثیف (Condensation) سے بادل بنتے ہیں۔"
+        },
+        {
+          "id": "science-l2-water-cycle-health-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: پینے کا پانی ابالنے سے نقصان دہ جراثیم ختم ہو جاتے ہیں۔",
+          "options": [],
+          "hint": "حرارت جراثیم کو ختم کرتی ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "پانی ابالنا جراثیم ختم کرنے کا مؤثر طریقہ ہے۔"
+        },
+        {
+          "id": "science-l2-water-cycle-health-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "بارش، اولے اور برف باری کس کی مثالیں ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "برسات / ترسیب (Precipitation)"
+            },
+            {
+              "id": "b",
+              "text": "تبخیر"
+            },
+            {
+              "id": "c",
+              "text": "مقناطیسیت"
+            },
+            {
+              "id": "d",
+              "text": "رگڑ"
+            }
+          ],
+          "hint": "پانی کا دوبارہ زمین پر گرنا۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "بادلوں سے زمین پر گرنے والا پانی Precipitation کہلاتا ہے۔"
+        },
+        {
+          "id": "science-l2-water-cycle-health-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "آبی چکر کو چلانے والی توانائی کا سب سے بڑا ذریعہ کیا ہے؟",
+          "options": [],
+          "hint": "دن کے وقت آسمان پر چمکتا ہے۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "sun",
+              "the sun",
+              "سورج"
+            ]
+          },
+          "explanation": "سورج کی حرارت آبی چکر کو چلاتی ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "science-l3-renewable-energy",
+      "subject_slug": "science",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "energy-and-environment",
+      "slug": "science-l3-renewable-energy",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "science-l2-water-cycle-health"
+      ],
+      "estimated_minutes": 14,
+      "title": "توانائی کے ذرائع اور ماحول کا تحفظ",
+      "objective": "قابلِ تجدید اور ناقابلِ تجدید توانائی میں فرق سمجھنا اور توانائی بچانے کے عملی طریقے جاننا۔",
+      "summary": "شمسی، ہوائی، آبی توانائی اور فوسل فیول کا موازنہ اور ماحولیاتی آلودگی کم کرنے کے طریقے۔",
+      "explanation": [
+        "قابلِ تجدید توانائی (Renewable Energy) ایسے ذرائع سے ملتی ہے جو ختم نہیں ہوتے، جیسے سورج کی روشنی (سولر پینل)، بہتا پانی (تربیلا و منگلا ڈیم) اور ہوا۔",
+        "ناقابلِ تجدید ذرائع (کوئلہ، تیل، قدرتی گیس) محدود ہیں اور جلنے پر دھواں اور اسموگ پیدا کرتے ہیں۔",
+        "ایل ای ڈی بلب استعمال کرنا، غیر ضروری پنکھے بند رکھنا اور درخت لگانا بجلی اور ماحول دونوں کو بچاتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "ایک گھر میں پانچ 60 واٹ کے پرانے بلب بدل کر پانچ 10 واٹ کے LED بلب لگائے گئے۔ کتنے واٹ بچت ہوئی؟",
+        "steps": [
+          "پرانے بلب: 5 × 60 = 300 واٹ۔",
+          "LED بلب: 5 × 10 = 50 واٹ۔",
+          "بچت: 300 - 50 = 250 واٹ۔"
+        ],
+        "solution": "250 واٹ بجلی کی بچت ہوئی۔"
+      },
+      "key_takeaways": [
+        "شمسی، ہوائی اور آبی توانائی قابلِ تجدید ہیں۔",
+        "کوئلہ، تیل اور گیس ناقابلِ تجدید ہیں۔",
+        "بجلی کی بچت بل اور آلودگی دونوں کم کرتی ہے۔"
+      ],
+      "audio_note": "سبق 'توانائی کے ذرائع اور ماحول کا تحفظ' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "science-l3-renewable-energy-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کون سا قابلِ تجدید (Renewable) توانائی کا ذریعہ ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "کوئلہ"
+            },
+            {
+              "id": "b",
+              "text": "شمسی توانائی (سورج)"
+            },
+            {
+              "id": "c",
+              "text": "ڈیزل"
+            },
+            {
+              "id": "d",
+              "text": "قدرتی گیس"
+            }
+          ],
+          "hint": "یہ قدرتی طور پر روزانہ میسر ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "شمسی توانائی قابلِ تجدید اور صاف ہے۔"
+        },
+        {
+          "id": "science-l3-renewable-energy-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: ہائیڈرو پاور بہتے پانی سے بجلی پیدا کرتی ہے۔",
+          "options": [],
+          "hint": "تربیلا ڈیم کے بارے میں سوچیں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "بہتا پانی ٹربائن چلا کر بجلی بناتا ہے۔"
+        },
+        {
+          "id": "science-l3-renewable-energy-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "یکساں روشنی کے لیے کون سا بلب سب سے کم بجلی خرچ کرتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "پرانا فلامنٹ بلب"
+            },
+            {
+              "id": "b",
+              "text": "ایل ای ڈی (LED) بلب"
+            },
+            {
+              "id": "c",
+              "text": "ہیلوجن لیمپ"
+            },
+            {
+              "id": "d",
+              "text": "تیل کی لالٹین"
+            }
+          ],
+          "hint": "جدید کم بجلی والا بلب۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "LED بلب بہت کم بجلی خرچ کرتے ہیں۔"
+        },
+        {
+          "id": "science-l3-renewable-energy-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اگر 1 سولر پینل 300 واٹ بجلی بناتا ہے تو 4 پینل کتنے واٹ بنائیں گے؟",
+          "options": [],
+          "hint": "300 کو 4 سے ضرب دیں۔",
+          "answer_spec": {
+            "correct_number": "1200",
+            "tolerance": "0"
+          },
+          "explanation": "4 × 300 = 1200 واٹ۔"
+        },
+        {
+          "id": "science-l3-renewable-energy-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: درخت لگانا گرمی کم کرنے اور ہوا صاف رکھنے میں مدد دیتا ہے۔",
+          "options": [],
+          "hint": "درخت سایہ دیتے ہیں اور ہوا صاف کرتے ہیں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "درخت کاربن ڈائی آکسائیڈ جذب کرتے ہیں اور سایہ دیتے ہیں۔"
+        }
+      ]
+    }
+  ]
+}

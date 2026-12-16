@@ -76,27 +76,41 @@ def render() -> None:
         )
 
     st.divider()
-    st.subheader("مضامین" if locale == Locale.UR else "Explore Subjects")
+    st.subheader(
+        "مضامین کی فہرست" if locale == Locale.UR else "Explore Subjects"
+    )
     subjects = services.content.list_subjects(user)
-    cols = st.columns(max(1, len(subjects)))
-    for idx, subj in enumerate(subjects):
-        with cols[idx]:
-            st.markdown(
-                f"""
-                <div class="ustaad-card ustaad-subject-card">
-                    <h4>{subj['title'].get(locale)}</h4>
-                    <p>{subj['description'].get(locale)}</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            if st.button(
-                t("nav_subjects", locale),
-                key=f"dash_subj_{subj['slug']}",
-                icon=":material/library_books:",
-                use_container_width=True,
-            ):
-                navigate_to("subjects", subject_slug=subj["slug"])
+    if subjects:
+        subj_by_slug = {s["slug"]: s for s in subjects}
+        selected_slug = st.selectbox(
+            "مضمون منتخب کریں" if locale == Locale.UR else "Select a Subject to View Complete Description & Topics",
+            options=[s["slug"] for s in subjects],
+            format_func=lambda slug: subj_by_slug[slug]["title"].get(locale),
+            key="dash_subject_selector",
+        )
+        sel_subj = subj_by_slug[selected_slug]
+        subj_lessons = services.content.list_lessons(
+            user, subject_slug=selected_slug, include_unpublished=False
+        )
+        topics_html = "".join(
+            f"<li><strong>{t(f'level_{l.level_slug}', locale)}:</strong> {l.title.get(locale)}</li>"
+            for l in subj_lessons
+        )
+        st.markdown(
+            f'<div class="ustaad-card">'
+            f'<h4 style="margin:0 0 0.4rem 0;">{sel_subj["title"].get(locale)}</h4>'
+            f'<p style="margin:0 0 0.55rem 0;">{sel_subj["description"].get(locale)}</p>'
+            f'<ul style="margin:0;padding-inline-start:1.25rem;">{topics_html}</ul>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+        if st.button(
+            f"{t('nav_subjects', locale)} — {sel_subj['title'].get(locale)}",
+            key="dash_open_selected_subject",
+            icon=":material/library_books:",
+            use_container_width=True,
+        ):
+            navigate_to("subjects", subject_slug=selected_slug)
 
 
 if __name__ == "__main__":

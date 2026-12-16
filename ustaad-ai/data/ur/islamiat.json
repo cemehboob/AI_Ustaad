@@ -1,0 +1,458 @@
+{
+  "subject": {
+    "slug": "islamiat",
+    "title": "اسلامیات",
+    "description": "بنیادی اسلامی تعلیمات: ارکانِ اسلام، سچائی، اخلاق، والدین کا احترام اور علم کی اہمیت۔",
+    "sort_order": 7
+  },
+  "lessons": [
+    {
+      "id": "islamiat-l1-five-pillars",
+      "subject_slug": "islamiat",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "five-pillars-of-islam",
+      "slug": "islamiat-l1-five-pillars",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "ارکانِ اسلام",
+      "objective": "اسلام کے پانچ ارکان کے نام اور عبادت و ہمدردی میں ان کی اہمیت جاننا۔",
+      "summary": "توحید و رسالت، نماز، زکوٰۃ، روزہ اور حج کا بنیادی تعارف۔",
+      "explanation": [
+        "اسلام کی عمارت پانچ ارکان پر قائم ہے: کلمہ شہادت، نماز (روزانہ پانچ وقت)، زکوٰۃ (مستحقین کی مدد)، روزہ (ماہِ رمضان) اور حج (استطاعت رکھنے والوں پر زندگی میں ایک بار)۔",
+        "یہ ارکان اللہ کی عبادت کے ساتھ معاشرے کے غریب اور ضرورت مند افراد کی مدد کا درس دیتے ہیں۔"
+      ],
+      "worked_example": {
+        "problem": "اسلام کا کون سا رکن خاص طور پر غریب اور مستحق خاندانوں کی مالی مدد کے لیے ہے؟",
+        "steps": [
+          "پانچ ارکان کو یاد کریں۔",
+          "زکوٰۃ صاحبِ نصاب مسلمانوں پر مستحقین کی مدد کے لیے فرض ہے۔"
+        ],
+        "solution": "زکوٰۃ۔"
+      },
+      "key_takeaways": [
+        "ارکانِ اسلام کی تعداد 5 ہے۔",
+        "روزانہ 5 وقت کی نماز فرض ہے۔",
+        "زکوٰۃ معاشرے میں ہمدردی اور مساوات پیدا کرتی ہے۔"
+      ],
+      "audio_note": "سبق 'ارکانِ اسلام' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "islamiat-l1-five-pillars-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ارکانِ اسلام کی کل تعداد کتنی ہے؟",
+          "options": [],
+          "hint": "کلمہ، نماز، زکوٰۃ، روزہ، حج گنیں۔",
+          "answer_spec": {
+            "correct_number": "5",
+            "tolerance": "0"
+          },
+          "explanation": "ارکانِ اسلام 5 ہیں۔"
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "مسلمان کس اسلامی مہینے میں روزے رکھتے ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "رمضان المبارک"
+            },
+            {
+              "id": "b",
+              "text": "محرم"
+            },
+            {
+              "id": "c",
+              "text": "صفر"
+            },
+            {
+              "id": "d",
+              "text": "شوال"
+            }
+          ],
+          "hint": "نواں اسلامی مہینہ۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "روزے ماہِ رمضان المبارک میں رکھے جاتے ہیں۔"
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "مستحقین کی مالی مدد سے متعلق رکن کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "زکوٰۃ"
+            },
+            {
+              "id": "b",
+              "text": "حج"
+            },
+            {
+              "id": "c",
+              "text": "روزہ"
+            },
+            {
+              "id": "d",
+              "text": "وضو"
+            }
+          ],
+          "hint": "فرض صدقہ و خیرات۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "زکوٰۃ مستحق افراد کی مدد کا فرض رکن ہے۔"
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "روزانہ کتنی فرض نمازیں ہیں؟",
+          "options": [],
+          "hint": "فجر، ظہر، عصر، مغرب، عشاء۔",
+          "answer_spec": {
+            "correct_number": "5",
+            "tolerance": "0"
+          },
+          "explanation": "روزانہ 5 فرض نمازیں ہیں۔"
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: حج صرف ان لوگوں پر فرض ہے جو جسمانی اور مالی استطاعت رکھتے ہوں۔",
+          "options": [],
+          "hint": "اسلام میں استطاعت کی شرط ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "حج صرف صاحبِ استطاعت مسلمانوں پر زندگی میں ایک بار فرض ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "islamiat-l2-honesty-character",
+      "subject_slug": "islamiat",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "truthfulness-and-good-character",
+      "slug": "islamiat-l2-honesty-character",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "islamiat-l1-five-pillars"
+      ],
+      "estimated_minutes": 12,
+      "title": "سچائی، امانت داری اور حسنِ اخلاق",
+      "objective": "روزمرہ زندگی میں سچائی (صدق)، امانت داری اور اچھے اخلاق کی اہمیت سمجھنا۔",
+      "summary": "گفتگو میں سچائی، کاروبار میں ایمانداری اور پڑوسیوں سے حسنِ سلوک کی تعلیمات۔",
+      "explanation": [
+        "حضور نبی کریم ﷺ نبوت سے پہلے بھی صادق (سچا) اور امین (امانت دار) کے القاب سے مشہور تھے۔",
+        "اسلام ہر معاملے میں ایمانداری سکھاتا ہے: وعدہ پورا کرنا، امانت کی حفاظت کرنا اور ناپ تول میں کمی نہ کرنا۔",
+        "والدین، بزرگوں، پڑوسیوں اور جانوروں کے ساتھ نرمی اور حسنِ سلوک اچھے اخلاق کی پہچان ہے۔"
+      ],
+      "worked_example": {
+        "problem": "دکاندار کو احساس ہو کہ اس نے گاہک کو غلطی سے 50 روپے کم واپس کیے ہیں۔ امانت داری کا تقاضا کیا ہے؟",
+        "steps": [
+          "اپنی غلطی ایمانداری سے تسلیم کرے۔",
+          "فوراً 50 روپے گاہک کو واپس کر دے۔"
+        ],
+        "solution": "ایمانداری سے 50 روپے واپس کرنا۔"
+      },
+      "key_takeaways": [
+        "صدق کا مطلب سچائی اور امانت کا مطلب دیانت داری ہے۔",
+        "ایمانداری سے معاشرے میں اعتماد بڑھتا ہے۔",
+        "والدین اور پڑوسیوں کا احترام حسنِ اخلاق کا حصہ ہے۔"
+      ],
+      "audio_note": "سبق 'سچائی، امانت داری اور حسنِ اخلاق' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "islamiat-l2-honesty-character-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "لقب 'الامین' کا کیا مطلب ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "امانت دار"
+            },
+            {
+              "id": "b",
+              "text": "مسافر"
+            },
+            {
+              "id": "c",
+              "text": "معمار"
+            },
+            {
+              "id": "d",
+              "text": "دولتمند"
+            }
+          ],
+          "hint": "امانت سے متعلق۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "الامین کا مطلب امانت دار ہے۔"
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: وعدہ پورا کرنا اسلام میں اچھے اخلاق کا اہم حصہ ہے۔",
+          "options": [],
+          "hint": "وعدہ ایک امانت ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "وعدہ پورا کرنا اسلامی اخلاقیات کی بنیادی تعلیم ہے۔"
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اسلامی تعلیمات کے مطابق پڑوسیوں کے ساتھ کیسا سلوک کرنا چاہیے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "حسنِ سلوک اور احترام سے"
+            },
+            {
+              "id": "b",
+              "text": "ہمیشہ نظر انداز کریں"
+            },
+            {
+              "id": "c",
+              "text": "ان سے جھگڑا کریں"
+            },
+            {
+              "id": "d",
+              "text": "انہیں تنگ کریں"
+            }
+          ],
+          "hint": "نرمی اور ہمدردی سے امن قائم ہوتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "اسلام پڑوسیوں کے حقوق اور حسنِ سلوک پر بہت زور دیتا ہے۔"
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: تجارت میں پورا اور درست ناپ تول کرنا اسلام کی تعلیم ہے۔",
+          "options": [],
+          "hint": "کاروبار میں انصاف ضروری ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "پورا ناپ تول ایمانداری کا بنیادی اصول ہے۔"
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "'صدق' کا انگریزی معنی کیا ہے؟",
+          "options": [],
+          "hint": "سچ بولنا۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "truth",
+              "truthfulness",
+              "honesty",
+              "سچائی",
+              "سچ"
+            ]
+          },
+          "explanation": "صدق کا مطلب سچائی ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "islamiat-l3-seeking-knowledge",
+      "subject_slug": "islamiat",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "importance-of-knowledge",
+      "slug": "islamiat-l3-seeking-knowledge",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "islamiat-l2-honesty-character"
+      ],
+      "estimated_minutes": 14,
+      "title": "حصولِ علم کی اہمیت",
+      "objective": "ہر مرد اور عورت کے لیے علم کی فضیلت اور انسانیت کی خدمت میں نفع بخش علم کا کردار سمجھنا۔",
+      "summary": "جانیں کہ پہلی وحی کا پہلا لفظ 'اقرا' (پڑھ!) کیوں تھا اور علم انسان کو کیسے باوقار بناتا ہے۔",
+      "explanation": [
+        "قرآنِ مجید کی پہلی وحی کا پہلا لفظ 'اقرا' (پڑھ!) ہے، جو پڑھنے اور سیکھنے کی عظمت کو ظاہر کرتا ہے۔",
+        "نفع بخش علم حاصل کرنا ہر مرد اور عورت، لڑکے اور لڑکی کے لیے یکساں اہم ہے۔",
+        "مفید علم انسان کو باعزت روزگار کمانے اور اپنے خاندان و معاشرے کی خدمت کے قابل بناتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "اپنا سیکھا ہوا علم چھوٹے بہن بھائیوں یا دوستوں کو سکھانا کیوں قیمتی ہے؟",
+        "steps": [
+          "علم بانٹنے سے بڑھتا ہے۔",
+          "دوسروں کو سکھانے سے اپنی سمجھ بھی مضبوط ہوتی ہے اور معاشرے کو فائدہ ہوتا ہے۔"
+        ],
+        "solution": "نفع بخش علم پھیلانا صدقہ جاریہ اور خدمتِ خلق ہے۔"
+      },
+      "key_takeaways": [
+        "'اقرا' کا مطلب 'پڑھ!' ہے۔",
+        "علم کا حصول مرد اور عورت دونوں کے لیے اہم ہے۔",
+        "مفید علم معاشرے کی ترقی کا ذریعہ ہے۔"
+      ],
+      "audio_note": "سبق 'حصولِ علم کی اہمیت' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "islamiat-l3-seeking-knowledge-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پہلی وحی کے پہلے لفظ 'اقرا' کا کیا مطلب ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "پڑھ"
+            },
+            {
+              "id": "b",
+              "text": "سو جاؤ"
+            },
+            {
+              "id": "c",
+              "text": "دوڑو"
+            },
+            {
+              "id": "d",
+              "text": "انتظار کرو"
+            }
+          ],
+          "hint": "پڑھنے کا حکم۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "'اقرا' کا مطلب 'پڑھ' ہے۔"
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: حصولِ علم لڑکوں اور لڑکیوں دونوں کے لیے یکساں اہم ہے۔",
+          "options": [],
+          "hint": "علم سب کے لیے ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "علم حاصل کرنا مرد اور عورت دونوں کے لیے ضروری ہے۔"
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "عربی اور اردو میں کس لفظ کا مطلب 'Knowledge' ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "علم"
+            },
+            {
+              "id": "b",
+              "text": "سفر"
+            },
+            {
+              "id": "c",
+              "text": "قلم"
+            },
+            {
+              "id": "d",
+              "text": "وقت"
+            }
+          ],
+          "hint": "ع + ل + م۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "'علم' کا مطلب Knowledge ہے۔"
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: دوسروں کو مفید علم سکھانے سے اپنا علم کم ہو جاتا ہے۔",
+          "options": [],
+          "hint": "سکھانے سے علم بڑھتا ہے۔",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "علم بانٹنے سے کم نہیں ہوتا بلکہ مزید بڑھتا ہے۔"
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "طالب علم کو اساتذہ اور کتابوں کے ساتھ کیسا رویہ رکھنا چاہیے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "احترام اور توجہ سے"
+            },
+            {
+              "id": "b",
+              "text": "لاپرواہی سے"
+            },
+            {
+              "id": "c",
+              "text": "غصے سے"
+            },
+            {
+              "id": "d",
+              "text": "نظر انداز کر کے"
+            }
+          ],
+          "hint": "ادب سیکھنے میں مدد دیتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "اساتذہ اور کتابوں کا احترام علم کی قدر ہے۔"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "subject": {
+    "slug": "islamiat",
+    "title": "Islamiat",
+    "description": "Foundational Islamic values: Pillars of Islam, honesty, kindness, respect for parents, and seeking knowledge.",
+    "sort_order": 7
+  },
+  "lessons": [
+    {
+      "id": "islamiat-l1-five-pillars",
+      "subject_slug": "islamiat",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "five-pillars-of-islam",
+      "slug": "islamiat-l1-five-pillars",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "The Five Pillars of Islam",
+      "objective": "Name and explain the Five Pillars of Islam and how they guide worship and charity.",
+      "summary": "Learn Shahadah, Salah, Zakat, Sawm, and Hajj in clear, accessible language.",
+      "explanation": [
+        "Islam is built upon Five Pillars: Shahadah (declaration of faith), Salah (five daily prayers), Zakat (charity to those in need), Sawm (fasting in Ramadan), and Hajj (pilgrimage to Makkah once in a lifetime for those able).",
+        "These pillars combine devotion to Allah with care for the community — especially Zakat, which supports financially underserved families."
+      ],
+      "worked_example": {
+        "problem": "Which pillar specifically helps redistribute wealth to support needy neighbors and families?",
+        "steps": [
+          "Review the Five Pillars.",
+          "Zakat is the obligatory annual charity given by those with savings above nisab to help those in need."
+        ],
+        "solution": "Zakat."
+      },
+      "key_takeaways": [
+        "There are 5 Pillars of Islam.",
+        "Salah is offered 5 times daily.",
+        "Zakat promotes social compassion and charity."
+      ],
+      "audio_note": "Read the key takeaways of 'The Five Pillars of Islam' aloud.",
+      "questions": [
+        {
+          "id": "islamiat-l1-five-pillars-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many Pillars of Islam are there?",
+          "options": [],
+          "hint": "Count: Shahadah, Salah, Zakat, Sawm, Hajj.",
+          "answer_spec": {
+            "correct_number": "5",
+            "tolerance": "0"
+          },
+          "explanation": "There are 5 Pillars of Islam."
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which Islamic month do Muslims fast (Sawm)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ramadan"
+            },
+            {
+              "id": "b",
+              "text": "Muharram"
+            },
+            {
+              "id": "c",
+              "text": "Safar"
+            },
+            {
+              "id": "d",
+              "text": "Shawwal"
+            }
+          ],
+          "hint": "The 9th Islamic month.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Fasting (Sawm) is observed during the month of Ramadan."
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which pillar refers to giving charity to those in need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zakat"
+            },
+            {
+              "id": "b",
+              "text": "Hajj"
+            },
+            {
+              "id": "c",
+              "text": "Sawm"
+            },
+            {
+              "id": "d",
+              "text": "Wudu"
+            }
+          ],
+          "hint": "Obligatory charity.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Zakat is obligatory charity for those who meet the threshold."
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many daily obligatory prayers (Salah) are there?",
+          "options": [],
+          "hint": "Fajr, Zuhr, Asr, Maghrib, Isha.",
+          "answer_spec": {
+            "correct_number": "5",
+            "tolerance": "0"
+          },
+          "explanation": "Muslims offer 5 obligatory daily prayers."
+        },
+        {
+          "id": "islamiat-l1-five-pillars-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Hajj is obligatory only for those who are physically and financially able.",
+          "options": [],
+          "hint": "Islam considers ease and ability.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Hajj is required once in a lifetime only for those who have the means and health."
+        }
+      ]
+    },
+    {
+      "id": "islamiat-l2-honesty-character",
+      "subject_slug": "islamiat",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "truthfulness-and-good-character",
+      "slug": "islamiat-l2-honesty-character",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "islamiat-l1-five-pillars"
+      ],
+      "estimated_minutes": 12,
+      "title": "Truthfulness, Trust & Good Character (Akhlaq)",
+      "objective": "Understand the importance of truthfulness (Sidq), trustworthiness (Amanah), and respectful conduct in daily life.",
+      "summary": "Learn how honesty in speech, fair weights in trade, and kindness to neighbors build a peaceful society.",
+      "explanation": [
+        "Prophet Muhammad (PBUH) was known even before Prophethood as Al-Sadiq (the Truthful) and Al-Amin (the Trustworthy).",
+        "Islam teaches honesty in every area: keeping promises, returning entrusted items safely, and giving fair measure in trade.",
+        "Kindness to parents, elders, neighbors, and animals is a hallmark of good character (Akhlaq)."
+      ],
+      "worked_example": {
+        "problem": "A shopkeeper notices he accidentally gave a customer 50 rupees too little change. What does Amanah (trustworthiness) guide him to do?",
+        "steps": [
+          "Recognize the mistake honestly.",
+          "Return the 50 rupees promptly and apologize politely."
+        ],
+        "solution": "Return the 50 rupees honestly."
+      },
+      "key_takeaways": [
+        "Sidq means truthfulness; Amanah means trustworthiness.",
+        "Honesty in work and trade builds community trust.",
+        "Respecting parents and neighbors is central to Akhlaq."
+      ],
+      "audio_note": "Read the key takeaways of 'Truthfulness, Trust & Good Character (Akhlaq)' aloud.",
+      "questions": [
+        {
+          "id": "islamiat-l2-honesty-character-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What does the title 'Al-Amin' mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Trustworthy"
+            },
+            {
+              "id": "b",
+              "text": "The Traveler"
+            },
+            {
+              "id": "c",
+              "text": "The Builder"
+            },
+            {
+              "id": "d",
+              "text": "The Wealthy"
+            }
+          ],
+          "hint": "Related to Amanah (trust).",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Al-Amin means 'The Trustworthy'."
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Keeping promises is an important part of good character in Islam.",
+          "options": [],
+          "hint": "Promises are a trust.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Fulfilling promises is strongly emphasized in Islamic ethics."
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How should we treat our neighbors according to Islamic teachings?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With kindness and respect"
+            },
+            {
+              "id": "b",
+              "text": "Ignore them always"
+            },
+            {
+              "id": "c",
+              "text": "Argue with them"
+            },
+            {
+              "id": "d",
+              "text": "Disturb their sleep"
+            }
+          ],
+          "hint": "Kindness builds peaceful neighborhoods.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Islam strongly emphasizes kindness and care toward neighbors."
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Giving full and fair weight in business is encouraged in Islam.",
+          "options": [],
+          "hint": "Fairness in trade protects everyone.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Honest weights and measures are an essential Islamic duty."
+        },
+        {
+          "id": "islamiat-l2-honesty-character-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What does 'Sidq' (صدق) mean in English?",
+          "options": [],
+          "hint": "Speaking the truth.",
+          "answer_spec": {
+            "accepted_texts": [
+              "truth",
+              "truthfulness",
+              "honesty",
+              "سچائی",
+              "سچ"
+            ]
+          },
+          "explanation": "Sidq means truthfulness."
+        }
+      ]
+    },
+    {
+      "id": "islamiat-l3-seeking-knowledge",
+      "subject_slug": "islamiat",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "importance-of-knowledge",
+      "slug": "islamiat-l3-seeking-knowledge",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "islamiat-l2-honesty-character"
+      ],
+      "estimated_minutes": 14,
+      "title": "The Importance of Seeking Knowledge (Ilm)",
+      "objective": "Reflect on the high status of learning (Ilm) for every woman and man and how useful knowledge serves humanity.",
+      "summary": "Explore why the very first revealed word was 'Iqra' (Read!) and how learning empowers lifelong dignity.",
+      "explanation": [
+        "The very first word revealed in the Holy Quran was 'Iqra' (Read!), highlighting the central place of reading and learning.",
+        "Seeking beneficial knowledge is encouraged for both girls and boys, women and men, throughout life.",
+        "Useful knowledge — whether literacy, numeracy, medicine, or crafts — helps learners earn with dignity and serve their families and communities."
+      ],
+      "worked_example": {
+        "problem": "Why is sharing what you learn with a younger sibling or friend considered valuable?",
+        "steps": [
+          "Knowledge grows when shared.",
+          "Teaching others reinforces your own understanding and benefits the community."
+        ],
+        "solution": "Sharing beneficial knowledge helps both the teacher and learner."
+      },
+      "key_takeaways": [
+        "'Iqra' means 'Read!' — the first revealed word.",
+        "Seeking knowledge is valued for both women and men.",
+        "Beneficial knowledge serves family and society."
+      ],
+      "audio_note": "Read the key takeaways of 'The Importance of Seeking Knowledge (Ilm)' aloud.",
+      "questions": [
+        {
+          "id": "islamiat-l3-seeking-knowledge-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What does the first revealed word 'Iqra' (اقرا) mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Read"
+            },
+            {
+              "id": "b",
+              "text": "Sleep"
+            },
+            {
+              "id": "c",
+              "text": "Run"
+            },
+            {
+              "id": "d",
+              "text": "Wait"
+            }
+          ],
+          "hint": "Encourages reading and learning.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "'Iqra' means 'Read!'."
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Seeking knowledge is encouraged for both girls and boys.",
+          "options": [],
+          "hint": "Knowledge is for all learners.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Seeking knowledge is a duty and honor for both women and men."
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which Arabic/Urdu word means 'knowledge'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ilm (علم)"
+            },
+            {
+              "id": "b",
+              "text": "Safar (سفر)"
+            },
+            {
+              "id": "c",
+              "text": "Qalam (قلم)"
+            },
+            {
+              "id": "d",
+              "text": "Waqt (وقت)"
+            }
+          ],
+          "hint": "Three letters: ع ل م.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "'Ilm' means knowledge."
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Sharing helpful knowledge with others decreases your own knowledge.",
+          "options": [],
+          "hint": "Teaching actually strengthens memory.",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "Sharing knowledge increases understanding rather than reducing it."
+        },
+        {
+          "id": "islamiat-l3-seeking-knowledge-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How should a learner treat teachers and books?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With respect and care"
+            },
+            {
+              "id": "b",
+              "text": "Carelessly"
+            },
+            {
+              "id": "c",
+              "text": "With anger"
+            },
+            {
+              "id": "d",
+              "text": "Ignore them"
+            }
+          ],
+          "hint": "Respect supports learning.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Respecting teachers and caring for books reflects gratitude for knowledge."
+        }
+      ]
+    }
+  ]
+}

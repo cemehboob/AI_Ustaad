@@ -1,0 +1,456 @@
+{
+  "subject": {
+    "slug": "biology",
+    "title": "حیاتیات",
+    "description": "علمِ حیات: خلیات، پودے اور ضیائی تالیف، انسانی جسم کے نظام، متوازن غذا اور حفظانِ صحت۔",
+    "sort_order": 5
+  },
+  "lessons": [
+    {
+      "id": "biology-l1-cells-life",
+      "subject_slug": "biology",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "cells-building-blocks",
+      "slug": "biology-l1-cells-life",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "خلیات: زندگی کی بنیادی اکائی",
+      "objective": "سمجھنا کہ تمام جاندار خلیات سے بنے ہیں اور نیوکلیس، سائٹوپلازم اور خلیاتی جھلی کی پہچان کرنا۔",
+      "summary": "حیوانی اور نباتاتی خلیے کا موازنہ اور خلیے کے اہم حصوں کے کام۔",
+      "explanation": [
+        "جس طرح عمارت اینٹوں سے بنتی ہے، اسی طرح ہر پودا، جانور اور انسان باریک اکائیوں سے بنا ہے جنہیں خلیات (Cells) کہتے ہیں۔",
+        "خلیے میں نیوکلیس (Nucleus) کنٹرول سینٹر کا کام کرتا ہے، خلیاتی جھلی مادوں کی آمد و رفت کنٹرول کرتی ہے اور سائٹوپلازم اندرونی حصوں کو سنبھالتا ہے۔",
+        "پودوں کے خلیوں میں مضبوط سیل وال (Cell Wall) اور سبز کلوروپلاسٹ بھی ہوتے ہیں جو دھوپ سے خوراک بناتے ہیں۔"
+      ],
+      "worked_example": {
+        "problem": "خوردبین میں ایک خلیے کے گرد سخت دیوار اور سبز کلوروپلاسٹ نظر آتے ہیں۔ یہ پودے کا خلیہ ہے یا جانور کا؟",
+        "steps": [
+          "جانوروں کے خلیے میں سیل وال اور کلوروپلاسٹ نہیں ہوتے۔",
+          "پودوں کے خلیے میں سیل وال اور کلوروپلاسٹ ہوتے ہیں۔"
+        ],
+        "solution": "یہ پودے (Plant) کا خلیہ ہے۔"
+      },
+      "key_takeaways": [
+        "تمام جاندار خلیات سے بنے ہیں۔",
+        "نیوکلیس خلیے کے افعال کنٹرول کرتا ہے۔",
+        "پودوں کے خلیے میں سیل وال اور کلوروپلاسٹ ہوتے ہیں۔"
+      ],
+      "audio_note": "سبق 'خلیات: زندگی کی بنیادی اکائی' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "biology-l1-cells-life-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "خلیے کا کون سا حصہ کنٹرول سینٹر کا کام کرتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "سیل وال"
+            },
+            {
+              "id": "b",
+              "text": "نیوکلیس (Nucleus)"
+            },
+            {
+              "id": "c",
+              "text": "ویکیول"
+            },
+            {
+              "id": "d",
+              "text": "پتہ"
+            }
+          ],
+          "hint": "یہ خلیے کو ہدایات دیتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "نیوکلیس خلیے کی سرگرمیوں کو کنٹرول کرتا ہے۔"
+        },
+        {
+          "id": "biology-l1-cells-life-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: پودوں کے خلیوں میں کلوروپلاسٹ ہوتے ہیں، جانوروں کے خلیوں میں نہیں۔",
+          "options": [],
+          "hint": "پودے سورج کی روشنی سے خوراک بناتے ہیں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "کلوروپلاسٹ پودوں کو خوراک بنانے میں مدد دیتے ہیں۔"
+        },
+        {
+          "id": "biology-l1-cells-life-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ننھے خلیات کو دیکھنے کے لیے کون سا آلہ استعمال ہوتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "دوربین"
+            },
+            {
+              "id": "b",
+              "text": "خوردبین (Microscope)"
+            },
+            {
+              "id": "c",
+              "text": "تھرمامیٹر"
+            },
+            {
+              "id": "d",
+              "text": "قطب نما"
+            }
+          ],
+          "hint": "باریک چیزوں کو بڑا کر کے دکھاتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "خوردبین (Microscope) خلیات کو بڑا کر کے دکھاتی ہے۔"
+        },
+        {
+          "id": "biology-l1-cells-life-q4",
+          "order_index": 4,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "تمام جانداروں کی بنیادی اکائی کو انگریزی میں کیا کہتے ہیں؟",
+          "options": [],
+          "hint": "'c' سے شروع ہوتا ہے۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "cell",
+              "cells",
+              "خلیہ"
+            ]
+          },
+          "explanation": "خلیہ (cell) زندگی کی بنیادی اکائی ہے۔"
+        },
+        {
+          "id": "biology-l1-cells-life-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: خلیاتی جھلی (Cell membrane) خلیے میں مادوں کی آمد و رفت کنٹرول کرتی ہے۔",
+          "options": [],
+          "hint": "یہ حفاظتی دروازے کی طرح کام کرتی ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "خلیاتی جھلی مادوں کے اندر اور باہر جانے کو کنٹرول کرتی ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "biology-l2-photosynthesis",
+      "subject_slug": "biology",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "plants-and-photosynthesis",
+      "slug": "biology-l2-photosynthesis",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "biology-l1-cells-life"
+      ],
+      "estimated_minutes": 12,
+      "title": "پودے اور ضیائی تالیف (Photosynthesis)",
+      "objective": "سمجھنا کہ سبز پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ سے خوراک اور آکسیجن کیسے بناتے ہیں۔",
+      "summary": "جانیں کہ فصلیں اور درخت ہماری خوراک اور سانس لینے کی آکسیجن کے لیے کیوں ضروری ہیں۔",
+      "explanation": [
+        "ضیائی تالیف (Photosynthesis) وہ عمل ہے جس کے ذریعے سبز پودے اپنے پتوں میں خود خوراک (گلوکوز) بناتے ہیں۔",
+        "پودے جڑوں سے پانی، ہوا سے کاربن ڈائی آکسائیڈ اور سبز کلوروفل کے ذریعے سورج کی روشنی جذب کرتے ہیں۔",
+        "اس عمل کے نتیجے میں خوراک بنتی ہے اور آکسیجن (O₂) ہوا میں خارج ہوتی ہے جو انسانوں اور جانوروں کے سانس لینے کے لیے ضروری ہے۔"
+      ],
+      "worked_example": {
+        "problem": "گندم کے پودے کو مکمل اندھیرے کمرے میں رکھنے پر وہ پیلا کیوں پڑ جاتا ہے؟",
+        "steps": [
+          "ضیائی تالیف کے لیے سورج کی روشنی ضروری ہے۔",
+          "روشنی کے بغیر پودا خوراک نہیں بنا سکتا۔"
+        ],
+        "solution": "پودوں کو خوراک بنانے کے لیے دھوپ چاہیے۔"
+      },
+      "key_takeaways": [
+        "ضروری اجزاء: سورج کی روشنی + پانی + کاربن ڈائی آکسائیڈ۔",
+        "نتیجہ: گلوکوز (خوراک) + آکسیجن۔",
+        "کلوروفل پتوں کو سبز رنگ دیتا ہے۔"
+      ],
+      "audio_note": "سبق 'پودے اور ضیائی تالیف (Photosynthesis)' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "biology-l2-photosynthesis-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ضیائی تالیف کے دوران سبز پودے کون سی گیس خارج کرتے ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "آکسیجن"
+            },
+            {
+              "id": "b",
+              "text": "کاربن مونو آکسائیڈ"
+            },
+            {
+              "id": "c",
+              "text": "نائٹروجن"
+            },
+            {
+              "id": "d",
+              "text": "ہیلیم"
+            }
+          ],
+          "hint": "وہ گیس جو ہم سانس میں لیتے ہیں۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "پودے آکسیجن خارج کرتے ہیں۔"
+        },
+        {
+          "id": "biology-l2-photosynthesis-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پودے کے کس حصے میں زیادہ تر ضیائی تالیف ہوتی ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "جڑیں"
+            },
+            {
+              "id": "b",
+              "text": "پتے"
+            },
+            {
+              "id": "c",
+              "text": "بیج"
+            },
+            {
+              "id": "d",
+              "text": "چھال"
+            }
+          ],
+          "hint": "سبز پتے جو سورج کی روشنی لیتے ہیں۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "پتوں میں کلوروفل ہوتا ہے جہاں خوراک بنتی ہے۔"
+        },
+        {
+          "id": "biology-l2-photosynthesis-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: جڑیں مٹی سے پانی اور معدنیات جذب کرتی ہیں۔",
+          "options": [],
+          "hint": "پودوں کو پانی جڑوں میں دیا جاتا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "جڑیں مٹی سے پانی اور نمکیات جذب کرتی ہیں۔"
+        },
+        {
+          "id": "biology-l2-photosynthesis-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پتوں میں کون سا سبز مادہ سورج کی روشنی جذب کرتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ہیموگلوبن"
+            },
+            {
+              "id": "b",
+              "text": "کلوروفل"
+            },
+            {
+              "id": "c",
+              "text": "کیلشیم"
+            },
+            {
+              "id": "d",
+              "text": "نشاستہ"
+            }
+          ],
+          "hint": "'کلورو' سے شروع ہوتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "کلوروفل سورج کی روشنی جذب کرتا ہے۔"
+        },
+        {
+          "id": "biology-l2-photosynthesis-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: پودوں کو خوراک بنانے کے لیے ہوا سے کاربن ڈائی آکسائیڈ چاہیے۔",
+          "options": [],
+          "hint": "یہ پتوں کے باریک مساموں سے داخل ہوتی ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "کاربن ڈائی آکسائیڈ ضیائی تالیف کا لازمی جزو ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "biology-l3-human-body-nutrition",
+      "subject_slug": "biology",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "human-body-and-nutrition",
+      "slug": "biology-l3-human-body-nutrition",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "biology-l2-photosynthesis"
+      ],
+      "estimated_minutes": 14,
+      "title": "انسانی جسم کے نظام اور متوازن غذا",
+      "objective": "دورانِ خون اور نظامِ تنفس کا تعلق سمجھنا اور روزمرہ کھانے میں غذائی اجزاء کی پہچان کرنا۔",
+      "summary": "دل، پھیپھڑے اور روزمرہ سادہ خوراک (دالیں، سبزیاں، روٹی) جسم کو کیسے صحت مند رکھتے ہیں۔",
+      "explanation": [
+        "نظامِ تنفس (پھیپھڑے) سانس کے ذریعے خون میں آکسیجن پہنچاتا ہے اور کاربن ڈائی آکسائیڈ باہر نکالتا ہے۔",
+        "نظامِ دورانِ خون (دل اور رگیں) آکسیجن اور غذائی اجزاء کو جسم کے ہر خلیے تک پمپ کرتا ہے۔",
+        "متوازن غذا مہنگی ہونا ضروری نہیں: گندم کی روٹی توانائی (کاربوہائیڈریٹس)، دالیں اور انڈے پروٹین، اور موسمی سبزیاں وٹامن اور آئرن فراہم کرتی ہیں۔"
+      ],
+      "worked_example": {
+        "problem": "دوڑتے وقت دل کی دھڑکن اور سانس کیوں تیز ہو جاتے ہیں؟",
+        "steps": [
+          "حرکت کرتے عضلات کو زیادہ آکسیجن اور توانائی چاہیے۔",
+          "پھیپھڑے تیز سانس لیتے ہیں اور دل تیزی سے خون پمپ کرتا ہے۔"
+        ],
+        "solution": "عضلات کو زیادہ آکسیجن پہنچانے کے لیے دل اور پھیپھڑے تیز کام کرتے ہیں۔"
+      },
+      "key_takeaways": [
+        "پھیپھڑے آکسیجن لیتے اور کاربن ڈائی آکسائیڈ خارج کرتے ہیں۔",
+        "دل پورے جسم میں خون پمپ کرتا ہے۔",
+        "دالیں، سبزیاں اور اناج سستی اور متوازن غذا ہیں۔"
+      ],
+      "audio_note": "سبق 'انسانی جسم کے نظام اور متوازن غذا' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "biology-l3-human-body-nutrition-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "انسانی جسم میں خون پمپ کرنے والا عضو کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "معدہ"
+            },
+            {
+              "id": "b",
+              "text": "دل"
+            },
+            {
+              "id": "c",
+              "text": "جلد"
+            },
+            {
+              "id": "d",
+              "text": "کان"
+            }
+          ],
+          "hint": "سینے میں واقع ہوتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "دل پورے جسم میں خون پمپ کرتا ہے۔"
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "دالیں اور انڈے جسم کی نشوونما کے لیے کس غذائی جزو سے بھرپور ہوتے ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "پروٹین"
+            },
+            {
+              "id": "b",
+              "text": "نمک"
+            },
+            {
+              "id": "c",
+              "text": "چاک"
+            },
+            {
+              "id": "d",
+              "text": "ریت"
+            }
+          ],
+          "hint": "عضلات اور جسم کی تعمیر کرتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "پروٹین جسم کے خلیات اور عضلات کی تعمیر کرتے ہیں۔"
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: پھیپھڑے نظامِ تنفس کے بنیادی اعضاء ہیں۔",
+          "options": [],
+          "hint": "سانس لینے میں مدد دیتے ہیں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "پھیپھڑے سانس کے عمل کے مرکزی اعضاء ہیں۔"
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "انسانی دل کے کتنے خانے (Chambers) ہوتے ہیں؟",
+          "options": [],
+          "hint": "دو اوپری اور دو نچلے خانے۔",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "انسانی دل کے 4 خانے ہوتے ہیں۔"
+        },
+        {
+          "id": "biology-l3-human-body-nutrition-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: کھانے سے پہلے صابن سے ہاتھ دھونا بیماریوں سے بچاتا ہے۔",
+          "options": [],
+          "hint": "صفائی جراثیم کو دور کرتی ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "صابن سے ہاتھ دھونا جراثیم ختم کرتا ہے۔"
+        }
+      ]
+    }
+  ]
+}

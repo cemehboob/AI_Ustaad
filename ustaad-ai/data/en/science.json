@@ -1,0 +1,463 @@
+{
+  "subject": {
+    "slug": "science",
+    "title": "Science",
+    "description": "Everyday general science: clean water, states of matter, energy, weather, and healthy living.",
+    "sort_order": 4
+  },
+  "lessons": [
+    {
+      "id": "science-l1-states-of-matter",
+      "subject_slug": "science",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "states-of-matter",
+      "slug": "science-l1-states-of-matter",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "States of Matter: Solid, Liquid & Gas",
+      "objective": "Identify solids, liquids, and gases in everyday objects and understand how heat changes water between states.",
+      "summary": "Explore how ice, liquid water, and steam are the same substance in three physical states.",
+      "explanation": [
+        "Everything around us that has mass and takes up space is matter. Matter commonly exists as a solid, liquid, or gas.",
+        "Solids (like a brick or ice) keep their own shape. Liquids (like water or milk) flow and take the shape of their container.",
+        "Gases (like air or steam from boiling tea) spread out to fill all available space. Heating melts ice to water and boils water into steam."
+      ],
+      "worked_example": {
+        "problem": "You leave an ice cube in a cup on a warm afternoon in Lahore. What state changes happen?",
+        "steps": [
+          "Ice starts as a solid.",
+          "Heat from the warm air melts the solid ice into liquid water.",
+          "If heated further to 100°C, it evaporates into steam (gas)."
+        ],
+        "solution": "Solid ice melts into liquid water."
+      },
+      "key_takeaways": [
+        "Solids keep fixed shape and volume.",
+        "Liquids flow and match container shape.",
+        "Heating adds energy and changes solid → liquid → gas."
+      ],
+      "audio_note": "Read the key takeaways of 'States of Matter: Solid, Liquid & Gas' aloud.",
+      "questions": [
+        {
+          "id": "science-l1-states-of-matter-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which of these is a liquid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brick"
+            },
+            {
+              "id": "b",
+              "text": "Milk"
+            },
+            {
+              "id": "c",
+              "text": "Steam"
+            },
+            {
+              "id": "d",
+              "text": "Wood"
+            }
+          ],
+          "hint": "It flows and takes the shape of a cup.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Milk flows and takes the shape of its container, so it is a liquid."
+        },
+        {
+          "id": "science-l1-states-of-matter-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Boiling water turns liquid water into a gas (steam).",
+          "options": [],
+          "hint": "Think about steam rising from a kettle.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Heating water to 100°C turns it into water vapor (gas)."
+        },
+        {
+          "id": "science-l1-states-of-matter-q3",
+          "order_index": 3,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "At what temperature (°C) does pure water boil at sea level?",
+          "options": [],
+          "hint": "It is a 3-digit round number.",
+          "answer_spec": {
+            "correct_number": "100",
+            "tolerance": "0"
+          },
+          "explanation": "Pure water boils at 100°C at standard sea-level pressure."
+        },
+        {
+          "id": "science-l1-states-of-matter-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which state of matter keeps its own fixed shape?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Solid"
+            },
+            {
+              "id": "b",
+              "text": "Liquid"
+            },
+            {
+              "id": "c",
+              "text": "Gas"
+            },
+            {
+              "id": "d",
+              "text": "Smoke"
+            }
+          ],
+          "hint": "Think of a stone or book.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Solids have tightly packed particles and keep a fixed shape."
+        },
+        {
+          "id": "science-l1-states-of-matter-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the frozen solid form of water called in English?",
+          "options": [],
+          "hint": "3 letters, starts with 'i'.",
+          "answer_spec": {
+            "accepted_texts": [
+              "ice",
+              "برف"
+            ]
+          },
+          "explanation": "Frozen solid water is called ice."
+        }
+      ]
+    },
+    {
+      "id": "science-l2-water-cycle-health",
+      "subject_slug": "science",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "water-cycle-clean-water",
+      "slug": "science-l2-water-cycle-health",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "science-l1-states-of-matter"
+      ],
+      "estimated_minutes": 12,
+      "title": "The Water Cycle & Safe Drinking Water",
+      "objective": "Explain evaporation, condensation, and precipitation, and describe simple ways to make drinking water safe.",
+      "summary": "Follow water from rivers and oceans to clouds and monsoon rain, and learn safe household water habits.",
+      "explanation": [
+        "The Sun heats water in rivers, lakes, and seas, causing evaporation (liquid water turning into vapor that rises).",
+        "High in the cool sky, water vapor cools into tiny droplets through condensation, forming clouds. When droplets grow heavy, they fall as rain or snow (precipitation).",
+        "Surface water can carry harmful germs. Boiling drinking water for at least 1–5 minutes or using a clean filter helps prevent waterborne illnesses."
+      ],
+      "worked_example": {
+        "problem": "Why do water droplets appear on the outside of a cold glass of lassi on a hot day?",
+        "steps": [
+          "Warm air around the glass contains invisible water vapor.",
+          "When that vapor touches the cold glass surface, it cools down.",
+          "Cooling turns gas vapor back into liquid droplets (condensation)."
+        ],
+        "solution": "Condensation of water vapor from the air."
+      },
+      "key_takeaways": [
+        "Evaporation: liquid → vapor by heat.",
+        "Condensation: vapor → clouds by cooling.",
+        "Boiling water kills most disease-causing germs."
+      ],
+      "audio_note": "Read the key takeaways of 'The Water Cycle & Safe Drinking Water' aloud.",
+      "questions": [
+        {
+          "id": "science-l2-water-cycle-health-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the process of liquid water turning into vapor by the Sun's heat?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Freezing"
+            },
+            {
+              "id": "b",
+              "text": "Evaporation"
+            },
+            {
+              "id": "c",
+              "text": "Melting"
+            },
+            {
+              "id": "d",
+              "text": "Filtering"
+            }
+          ],
+          "hint": "Liquid turns to vapor.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Evaporation turns liquid water into rising water vapor."
+        },
+        {
+          "id": "science-l2-water-cycle-health-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which process forms clouds when water vapor cools in the sky?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Condensation"
+            },
+            {
+              "id": "b",
+              "text": "Rusting"
+            },
+            {
+              "id": "c",
+              "text": "Erosion"
+            },
+            {
+              "id": "d",
+              "text": "Digestion"
+            }
+          ],
+          "hint": "Vapor condenses into droplets.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Condensation cools water vapor into cloud droplets."
+        },
+        {
+          "id": "science-l2-water-cycle-health-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Boiling drinking water helps kill harmful germs.",
+          "options": [],
+          "hint": "Heat destroys microbes.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Boiling water is a reliable way to kill harmful microbes."
+        },
+        {
+          "id": "science-l2-water-cycle-health-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Rain, hail, and snow falling to Earth are examples of:",
+          "options": [
+            {
+              "id": "a",
+              "text": "Precipitation"
+            },
+            {
+              "id": "b",
+              "text": "Evaporation"
+            },
+            {
+              "id": "c",
+              "text": "Magnetism"
+            },
+            {
+              "id": "d",
+              "text": "Friction"
+            }
+          ],
+          "hint": "Water falling back to Earth.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Precipitation is any form of water falling from clouds to Earth."
+        },
+        {
+          "id": "science-l2-water-cycle-health-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Name the main energy source that drives the water cycle (3 letters):",
+          "options": [],
+          "hint": "Shines brightly in the daytime sky.",
+          "answer_spec": {
+            "accepted_texts": [
+              "sun",
+              "the sun",
+              "سورج"
+            ]
+          },
+          "explanation": "Heat from the Sun drives evaporation in the water cycle."
+        }
+      ]
+    },
+    {
+      "id": "science-l3-renewable-energy",
+      "subject_slug": "science",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "energy-and-environment",
+      "slug": "science-l3-renewable-energy",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "science-l2-water-cycle-health"
+      ],
+      "estimated_minutes": 14,
+      "title": "Energy Sources & Protecting Our Environment",
+      "objective": "Distinguish renewable and non-renewable energy sources and understand practical energy conservation in Pakistan.",
+      "summary": "Compare solar, wind, hydro, and fossil fuels, and see how clean energy reduces smog and electricity bills.",
+      "explanation": [
+        "Renewable energy comes from sources that replenish naturally — such as sunlight (solar panels), flowing river water (hydropower like Tarbela/Mangla), and wind.",
+        "Non-renewable sources (coal, oil, natural gas) take millions of years to form, can run out, and release greenhouse gases and smog when burned.",
+        "Switching to LED bulbs, turning off unused fans, and planting shade trees save both money and the local environment."
+      ],
+      "worked_example": {
+        "problem": "A household replaces five 60-watt old bulbs with five 10-watt LED bulbs. How many watts are saved when all 5 are on?",
+        "steps": [
+          "Old bulbs: 5 × 60 = 300 watts.",
+          "LED bulbs: 5 × 10 = 50 watts.",
+          "Savings: 300 - 50 = 250 watts."
+        ],
+        "solution": "250 watts saved (over 80% less electricity)."
+      },
+      "key_takeaways": [
+        "Solar, wind, and hydro are renewable energy sources.",
+        "Coal, oil, and gas are non-renewable fossil fuels.",
+        "Energy efficiency lowers both bills and air pollution."
+      ],
+      "audio_note": "Read the key takeaways of 'Energy Sources & Protecting Our Environment' aloud.",
+      "questions": [
+        {
+          "id": "science-l3-renewable-energy-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which of the following is a renewable energy source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coal"
+            },
+            {
+              "id": "b",
+              "text": "Solar sunlight"
+            },
+            {
+              "id": "c",
+              "text": "Diesel oil"
+            },
+            {
+              "id": "d",
+              "text": "Natural gas"
+            }
+          ],
+          "hint": "It naturally renews every day.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Sunlight is renewable and produces no smoke."
+        },
+        {
+          "id": "science-l3-renewable-energy-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Hydropower generates electricity from moving water.",
+          "options": [],
+          "hint": "Think of dams like Tarbela.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Flowing water turns turbines to produce hydroelectricity."
+        },
+        {
+          "id": "science-l3-renewable-energy-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which bulb uses the least electricity for the same brightness?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Old filament bulb"
+            },
+            {
+              "id": "b",
+              "text": "LED bulb"
+            },
+            {
+              "id": "c",
+              "text": "Halogen lamp"
+            },
+            {
+              "id": "d",
+              "text": "Oil lantern"
+            }
+          ],
+          "hint": "Modern energy-saving bulb.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "LED bulbs use up to 80% less electricity than filament bulbs."
+        },
+        {
+          "id": "science-l3-renewable-energy-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "If 1 solar panel produces 300 watts, how many watts do 4 identical panels produce?",
+          "options": [],
+          "hint": "Multiply 300 by 4.",
+          "answer_spec": {
+            "correct_number": "1200",
+            "tolerance": "0"
+          },
+          "explanation": "4 × 300 = 1200 watts."
+        },
+        {
+          "id": "science-l3-renewable-energy-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Planting trees helps cool neighborhoods and improve air quality.",
+          "options": [],
+          "hint": "Trees provide shade and absorb CO₂.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Trees absorb carbon dioxide and provide cooling shade."
+        }
+      ]
+    }
+  ]
+}

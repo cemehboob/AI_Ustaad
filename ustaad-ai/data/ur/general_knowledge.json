@@ -1,0 +1,444 @@
+{
+  "subject": {
+    "slug": "general_knowledge",
+    "title": "معلوماتِ عامہ",
+    "description": "نظامِ شمسی، دنیا کے براعظم اور سمندر، روزمرہ ڈیجیٹل آگاہی اور مفید عملی معلومات۔",
+    "sort_order": 10
+  },
+  "lessons": [
+    {
+      "id": "gk-l1-solar-system",
+      "subject_slug": "general_knowledge",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "earth-and-solar-system",
+      "slug": "gk-l1-solar-system",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "زمین اور ہمارا نظامِ شمسی",
+      "objective": "نظامِ شمسی کے 8 سیاروں، دن اور رات کی تبدیلی اور زمین کی گردش کے بارے میں جاننا۔",
+      "summary": "سورج، چاند، زمین اور نظامِ شمسی کے سیاروں کا دلچسپ تعارف۔",
+      "explanation": [
+        "ہمارے نظامِ شمسی میں 8 سیارے سورج کے گرد گھومتے ہیں: عطارد، زہرہ، زمین، مریخ، مشتری، زحل، یورینس اور نیپچون۔",
+        "زمین اپنے محور پر 24 گھنٹے میں ایک چکر پورا کرتی ہے جس سے دن اور رات بنتے ہیں، اور تقریباً 365 دن (ایک سال) میں سورج کے گرد چکر مکمل کرتی ہے۔",
+        "مشتری (Jupiter) سب سے بڑا سیارہ ہے، اور زمین سورج سے تیسرا سیارہ ہے جہاں زندگی موجود ہے۔"
+      ],
+      "worked_example": {
+        "problem": "جب پاکستان میں دن ہوتا ہے تو زمین کے دوسری طرف رات کیوں ہوتی ہے؟",
+        "steps": [
+          "زمین گول ہے اور اپنے محور پر گھومتی ہے۔",
+          "جو حصہ سورج کے سامنے ہوتا ہے وہاں دن اور پچھلے حصے میں رات ہوتی ہے۔"
+        ],
+        "solution": "زمین کی محوری گردش سے دن اور رات بنتے ہیں۔"
+      },
+      "key_takeaways": [
+        "نظامِ شمسی میں 8 سیارے ہیں۔",
+        "زمین 24 گھنٹے میں دن رات اور 365 دن میں سال مکمل کرتی ہے۔",
+        "مشتری سب سے بڑا سیارہ ہے۔"
+      ],
+      "audio_note": "سبق 'زمین اور ہمارا نظامِ شمسی' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "gk-l1-solar-system-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ہمارے نظامِ شمسی میں کتنے سیارے ہیں؟",
+          "options": [],
+          "hint": "عطارد سے نیپچون تک گنیں۔",
+          "answer_spec": {
+            "correct_number": "8",
+            "tolerance": "0"
+          },
+          "explanation": "ہمارے نظامِ شمسی میں 8 سیارے ہیں۔"
+        },
+        {
+          "id": "gk-l1-solar-system-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "زمین اپنے محور پر ایک چکر (ایک دن) کتنے گھنٹوں میں مکمل کرتی ہے؟",
+          "options": [],
+          "hint": "ایک دن رات کے گھنٹے۔",
+          "answer_spec": {
+            "correct_number": "24",
+            "tolerance": "0"
+          },
+          "explanation": "زمین 24 گھنٹوں میں ایک چکر پورا کرتی ہے۔"
+        },
+        {
+          "id": "gk-l1-solar-system-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "نظامِ شمسی کا سب سے بڑا سیارہ کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مشتری (Jupiter)"
+            },
+            {
+              "id": "b",
+              "text": "مریخ"
+            },
+            {
+              "id": "c",
+              "text": "عطارد"
+            },
+            {
+              "id": "d",
+              "text": "زہرہ"
+            }
+          ],
+          "hint": "بہت بڑا گیسی سیارہ۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "مشتری نظامِ شمسی کا سب سے بڑا سیارہ ہے۔"
+        },
+        {
+          "id": "gk-l1-solar-system-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: زمین سورج سے تیسرا سیارہ ہے۔",
+          "options": [],
+          "hint": "عطارد، زہرہ، زمین۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "زمین سورج سے تیسرے نمبر پر ہے۔"
+        },
+        {
+          "id": "gk-l1-solar-system-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "کس سیارے کو 'سرخ سیارہ' (Red Planet) کہا جاتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مریخ (Mars)"
+            },
+            {
+              "id": "b",
+              "text": "نیپچون"
+            },
+            {
+              "id": "c",
+              "text": "زحل"
+            },
+            {
+              "id": "d",
+              "text": "عطارد"
+            }
+          ],
+          "hint": "اس کی مٹی سرخ دکھائی دیتی ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "مریخ کو سرخ سیارہ کہا جاتا ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "gk-l2-world-continents",
+      "subject_slug": "general_knowledge",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "continents-and-oceans",
+      "slug": "gk-l2-world-continents",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "gk-l1-solar-system"
+      ],
+      "estimated_minutes": 12,
+      "title": "دنیا کے براعظم اور بحر (سمندر)",
+      "objective": "دنیا کے 7 براعظموں اور 5 بڑے سمندروں کی پہچان کرنا اور جنوبی ایشیا میں پاکستان کا مقام جاننا۔",
+      "summary": "زمین کے براعظموں، سمندروں اور ایشیا کے بارے میں بنیادی عالمی معلومات۔",
+      "explanation": [
+        "زمین کا خشکی کا حصہ 7 براعظموں میں بٹا ہوا ہے: ایشیا، افریقہ، شمالی امریکہ، جنوبی امریکہ، انٹارکٹیکا، یورپ اور آسٹریلیا۔",
+        "ایشیا رقبے اور آبادی دونوں کے لحاظ سے سب سے بڑا براعظم ہے، اور پاکستان جنوبی ایشیا میں واقع ہے۔",
+        "زمین کا تقریباً 71 فیصد حصہ پانی پر مشتمل ہے، جس میں 5 بڑے بحر ہیں: بحرالکاہل (سب سے بڑا)، اوقیانوس، بحرِ ہند، جنوبی بحر اور آرکٹک۔"
+      ],
+      "worked_example": {
+        "problem": "پاکستان کس براعظم میں واقع ہے اور سب سے قریبی بڑا سمندر کون سا ہے؟",
+        "steps": [
+          "پاکستان جنوبی ایشیا میں ہے۔",
+          "بحیرہ عرب، بحرِ ہند (Indian Ocean) کا حصہ ہے۔"
+        ],
+        "solution": "براعظم ایشیا اور بحرِ ہند۔"
+      },
+      "key_takeaways": [
+        "7 براعظم؛ ایشیا سب سے بڑا ہے۔",
+        "5 بڑے سمندر؛ بحرالکاہل سب سے بڑا ہے۔",
+        "پاکستان جنوبی ایشیا میں واقع ہے۔"
+      ],
+      "audio_note": "سبق 'دنیا کے براعظم اور بحر (سمندر)' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "gk-l2-world-continents-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "زمین پر کل کتنے براعظم ہیں؟",
+          "options": [],
+          "hint": "ایشیا سے آسٹریلیا تک گنیں۔",
+          "answer_spec": {
+            "correct_number": "7",
+            "tolerance": "0"
+          },
+          "explanation": "دنیا میں 7 براعظم ہیں۔"
+        },
+        {
+          "id": "gk-l2-world-continents-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "دنیا کا سب سے بڑا براعظم کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ایشیا"
+            },
+            {
+              "id": "b",
+              "text": "یورپ"
+            },
+            {
+              "id": "c",
+              "text": "آسٹریلیا"
+            },
+            {
+              "id": "d",
+              "text": "انٹارکٹیکا"
+            }
+          ],
+          "hint": "پاکستان اسی براعظم میں ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "ایشیا دنیا کا سب سے بڑا براعظم ہے۔"
+        },
+        {
+          "id": "gk-l2-world-continents-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "دنیا کا سب سے بڑا سمندر (بحر) کون سا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بحرالکاہل (Pacific)"
+            },
+            {
+              "id": "b",
+              "text": "آرکٹک"
+            },
+            {
+              "id": "c",
+              "text": "بحرِ ہند"
+            },
+            {
+              "id": "d",
+              "text": "بحرِ اوقیانوس"
+            }
+          ],
+          "hint": "بحرالکاہل۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "بحرالکاہل دنیا کا سب سے بڑا سمندر ہے۔"
+        },
+        {
+          "id": "gk-l2-world-continents-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: زمین کی سطح کا زیادہ تر حصہ پانی سے ڈھکا ہوا ہے۔",
+          "options": [],
+          "hint": "تقریباً 71 فیصد پانی ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "زمین کا تقریباً 71 فیصد حصہ پانی پر مشتمل ہے۔"
+        },
+        {
+          "id": "gk-l2-world-continents-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان کس براعظم میں واقع ہے؟",
+          "options": [],
+          "hint": "ایشیا۔",
+          "answer_spec": {
+            "accepted_texts": [
+              "asia",
+              "south asia",
+              "ایشیا",
+              "جنوبی ایشیا"
+            ]
+          },
+          "explanation": "پاکستان براعظم ایشیا میں واقع ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "gk-l3-digital-safety-literacy",
+      "subject_slug": "general_knowledge",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "digital-safety-and-everyday-facts",
+      "slug": "gk-l3-digital-safety-literacy",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "gk-l2-world-continents"
+      ],
+      "estimated_minutes": 14,
+      "title": "ڈیجیٹل آگاہی، آن لائن تحفظ اور ابتدائی طبی امداد",
+      "objective": "محفوظ پاس ورڈ اور OTP کی حفاظت، جعلی پیغامات کی پہچان اور پاکستان کے ہنگامی نمبرز جاننا۔",
+      "summary": "آن لائن دھوکے سے بچاؤ اور ہنگامی حالات میں فوری مدد کے عملی اصول۔",
+      "explanation": [
+        "اپنا بینک پن، موبائل والٹ پاس ورڈ یا ایس ایم ایس OTP کبھی کسی کو نہ بتائیں — کوئی بھی اصل بینک یا سرکاری ادارہ فون پر OTP نہیں مانگتا۔",
+        "کسی بھی انعامی پیغام یا خوفناک خبر کو آگے فارورڈ کرنے سے پہلے مستند ذرائع سے تصدیق کریں۔",
+        "پاکستان کے اہم ہنگامی نمبرز یاد رکھیں: ریسکیو 1122 (ایمبولینس/آگ/ہنگامی امداد) اور پولیس 15۔"
+      ],
+      "worked_example": {
+        "problem": "اگر کوئی فون کر کے کہے 'آپ نے 5 لاکھ انعام جیتا ہے، اپنے SMS والا 4 ہندسوں کا کوڈ بتائیں' تو کیا کرنا چاہیے؟",
+        "steps": [
+          "یہ ایک عام آن لائن فراڈ ہے۔",
+          "فوراً کال کاٹ دیں اور کوڈ ہرگز نہ بتائیں۔"
+        ],
+        "solution": "کال بند کر دیں اور OTP کبھی شیئر نہ کریں۔"
+      },
+      "key_takeaways": [
+        "OTP اور پاس ورڈ کبھی شیئر نہ کریں۔",
+        "خبر کی تصدیق کیے بغیر فارورڈ نہ کریں۔",
+        "ہنگامی نمبرز: ریسکیو 1122 اور پولیس 15۔"
+      ],
+      "audio_note": "سبق 'ڈیجیٹل آگاہی، آن لائن تحفظ اور ابتدائی طبی امداد' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "gk-l3-digital-safety-literacy-q1",
+          "order_index": 1,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: اپنا SMS OTP کوڈ کبھی کسی کالر کو نہیں بتانا چاہیے۔",
+          "options": [],
+          "hint": "OTP آپ کے اکاؤنٹ کی حفاظت کرتا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "OTP بتانے سے دھوکہ دہی ہو سکتی ہے۔"
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان میں ریسکیو (ایمبولینس و ہنگامی امداد) کا ہیلپ لائن نمبر کیا ہے؟",
+          "options": [],
+          "hint": "11 سے شروع ہونے والا 4 ہندسوں کا نمبر۔",
+          "answer_spec": {
+            "correct_number": "1122",
+            "tolerance": "0"
+          },
+          "explanation": "ریسکیو 1122 ہنگامی مدد کا نمبر ہے۔"
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q3",
+          "order_index": 3,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پاکستان میں پولیس ایمرجنسی ہیلپ لائن نمبر کیا ہے؟",
+          "options": [],
+          "hint": "دو ہندسوں کا نمبر۔",
+          "answer_spec": {
+            "correct_number": "15",
+            "tolerance": "0"
+          },
+          "explanation": "پولیس ایمرجنسی کا نمبر 15 ہے۔"
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کون سا پاس ورڈ سب سے زیادہ مضبوط اور محفوظ ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "123456"
+            },
+            {
+              "id": "b",
+              "text": "password"
+            },
+            {
+              "id": "c",
+              "text": "K2#River!89"
+            },
+            {
+              "id": "d",
+              "text": "000000"
+            }
+          ],
+          "hint": "بڑے چھوٹے حروف، اعداد اور علامات کا مجموعہ۔",
+          "answer_spec": {
+            "correct_option_id": "c"
+          },
+          "explanation": "مخلوط حروف، اعداد اور علامات والا پاس ورڈ مضبوط ہوتا ہے۔"
+        },
+        {
+          "id": "gk-l3-digital-safety-literacy-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اگر ہاتھ معمولی جل جائے تو فوری ابتدائی امداد کیا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 سے 15 منٹ ٹھنڈے بہتے پانی کے نیچے رکھیں"
+            },
+            {
+              "id": "b",
+              "text": "ٹوتھ پیسٹ یا تیل لگائیں"
+            },
+            {
+              "id": "c",
+              "text": "سخت برف رگڑیں"
+            },
+            {
+              "id": "d",
+              "text": "نظر انداز کریں"
+            }
+          ],
+          "hint": "ٹھنڈا بہتا پانی محفوظ ابتدائی امداد ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "معمولی جلنے پر ٹھنڈے بہتے پانی سے دھونا بہترین ابتدائی امداد ہے۔"
+        }
+      ]
+    }
+  ]
+}

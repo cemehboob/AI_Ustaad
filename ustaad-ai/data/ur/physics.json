@@ -1,0 +1,471 @@
+{
+  "subject": {
+    "slug": "physics",
+    "title": "طبیعیات",
+    "description": "قوت، حرکت، رفتار، روشنی، آواز اور محفوظ گھریلو بجلی۔",
+    "sort_order": 6
+  },
+  "lessons": [
+    {
+      "id": "physics-l1-forces-motion",
+      "subject_slug": "physics",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "forces-and-motion",
+      "slug": "physics-l1-forces-motion",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "قوت، کششِ ثقل اور رگڑ",
+      "objective": "دھکیلنے اور کھینچنے کی قوت، کششِ ثقل اور رگڑ کو سمجھنا اور رفتار = فاصلہ ÷ وقت نکالنا۔",
+      "summary": "جانیں کہ قوتیں سائیکل، گاڑی اور گرنے والی چیزوں کی حرکت کو کیسے متاثر کرتی ہیں۔",
+      "explanation": [
+        "قوت (Force) کسی چیز کو دھکیلنے یا کھینچنے کا نام ہے۔ قوت حرکت شروع کر سکتی ہے، روک سکتی ہے یا سمت بدل سکتی ہے۔",
+        "کششِ ثقل (Gravity) ہر چیز کو زمین کی طرف کھینچتی ہے۔ رگڑ (Friction) حرکت کی مخالفت کرتی ہے اور سائیکل کے بریک لگانے میں مدد دیتی ہے۔",
+        "رفتار معلوم کرنے کا فارمولا ہے: رفتار = فاصلہ ÷ وقت۔"
+      ],
+      "worked_example": {
+        "problem": "ایک بس 2 گھنٹے میں 120 کلومیٹر فاصلہ طے کرتی ہے۔ اس کی اوسط رفتار کیا ہے؟",
+        "steps": [
+          "فارمولا: رفتار = فاصلہ ÷ وقت۔",
+          "120 ÷ 2 = 60۔"
+        ],
+        "solution": "60 کلومیٹر فی گھنٹہ۔"
+      },
+      "key_takeaways": [
+        "قوت کی اکائی نیوٹن (Newton) ہے۔",
+        "کششِ ثقل چیزوں کو زمین کی طرف کھینچتی ہے۔",
+        "رفتار = فاصلہ ÷ وقت۔"
+      ],
+      "audio_note": "سبق 'قوت، کششِ ثقل اور رگڑ' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "physics-l1-forces-motion-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ایک سائیکل سوار 2 گھنٹے میں 30 کلومیٹر چلتا ہے۔ اوسط رفتار (km/h) کیا ہوگی؟",
+          "options": [],
+          "hint": "30 کو 2 پر تقسیم کریں۔",
+          "answer_spec": {
+            "correct_number": "15",
+            "tolerance": "0"
+          },
+          "explanation": "رفتار = 30 ÷ 2 = 15 کلومیٹر فی گھنٹہ۔"
+        },
+        {
+          "id": "physics-l1-forces-motion-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "درخت سے ٹوٹا ہوا آم کس قوت کی وجہ سے زمین پر گرتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "کششِ ثقل (Gravity)"
+            },
+            {
+              "id": "b",
+              "text": "مقناطیسیت"
+            },
+            {
+              "id": "c",
+              "text": "آواز"
+            },
+            {
+              "id": "d",
+              "text": "روشنی"
+            }
+          ],
+          "hint": "زمین ہر چیز کو نیچے کھینچتی ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "کششِ ثقل چیزوں کو زمین کی طرف کھینچتی ہے۔"
+        },
+        {
+          "id": "physics-l1-forces-motion-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: جوتوں اور سڑک کے درمیان رگڑ پھسلنے سے بچاتی ہے۔",
+          "options": [],
+          "hint": "خشک سڑک پر چلنا آسان ہوتا ہے۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "رگڑ ہمیں زمین پر مضبوطی سے چلنے میں مدد دیتی ہے۔"
+        },
+        {
+          "id": "physics-l1-forces-motion-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "قوت (Force) کی بین الاقوامی اکائی کیا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "میٹر"
+            },
+            {
+              "id": "b",
+              "text": "نیوٹن (Newton)"
+            },
+            {
+              "id": "c",
+              "text": "لیٹر"
+            },
+            {
+              "id": "d",
+              "text": "سیکنڈ"
+            }
+          ],
+          "hint": "سر آئزک نیوٹن کے نام پر ہے۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "قوت کو نیوٹن (N) میں ناپا جاتا ہے۔"
+        },
+        {
+          "id": "physics-l1-forces-motion-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "50 کلومیٹر فی گھنٹہ کی رفتار سے کار 3 گھنٹے میں کتنے کلومیٹر طے کرے گی؟",
+          "options": [],
+          "hint": "فاصلہ = رفتار × وقت۔",
+          "answer_spec": {
+            "correct_number": "150",
+            "tolerance": "0"
+          },
+          "explanation": "50 × 3 = 150 کلومیٹر۔"
+        }
+      ]
+    },
+    {
+      "id": "physics-l2-light-sound",
+      "subject_slug": "physics",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "light-and-sound",
+      "slug": "physics-l2-light-sound",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "physics-l1-forces-motion"
+      ],
+      "estimated_minutes": 12,
+      "title": "روشنی، سائے اور آواز کی لہریں",
+      "objective": "سمجھنا کہ روشنی سیدھے خط میں سفر کرتی ہے، آئینے سے منعکس ہوتی ہے اور ارتعاش سے آواز پیدا ہوتی ہے۔",
+      "summary": "جانیں کہ بجلی کی چمک گرج سے پہلے کیوں نظر آتی ہے اور سائے و گونج کیسے بنتے ہیں۔",
+      "explanation": [
+        "روشنی سیدھے خط میں بہت تیز رفتاری (تقریباً 3 لاکھ کلومیٹر فی سیکنڈ) سے سفر کرتی ہے۔ جب غیر شفاف چیز روشنی روکتی ہے تو سایہ بنتا ہے۔",
+        "آئینے جیسی ہموار سطح روشنی کو منعکس (Reflect) کرتی ہے۔",
+        "آواز ارتعاش (Vibration) سے پیدا ہوتی ہے اور اسے سفر کے لیے ہوا یا کسی واسطے کی ضرورت ہوتی ہے۔ روشنی آواز سے تیز ہے، اس لیے بجلی کی چمک گرج سے پہلے دکھائی دیتی ہے۔"
+      ],
+      "worked_example": {
+        "problem": "خلا میں خلا باز ریڈیو کے بغیر ایک دوسرے کی آواز کیوں نہیں سن سکتے؟",
+        "steps": [
+          "آواز کو سفر کے لیے ہوا یا کسی واسطے کی ضرورت ہوتی ہے۔",
+          "خلا میں ہوا نہیں ہوتی (خلاء/Vacuum)۔"
+        ],
+        "solution": "آواز خلا میں سفر نہیں کر سکتی۔"
+      },
+      "key_takeaways": [
+        "روشنی سیدھی لکیر میں چلتی ہے۔",
+        "آواز ارتعاش سے پیدا ہوتی ہے۔",
+        "روشنی کی رفتار آواز سے بہت زیادہ ہے۔"
+      ],
+      "audio_note": "سبق 'روشنی، سائے اور آواز کی لہریں' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "physics-l2-light-sound-q1",
+          "order_index": 1,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: روشنی آواز کے مقابلے میں بہت تیز سفر کرتی ہے۔",
+          "options": [],
+          "hint": "بجلی کی چمک اور گرج یاد کریں۔",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "روشنی کی رفتار آواز سے لاکھوں گنا زیادہ ہے۔"
+        },
+        {
+          "id": "physics-l2-light-sound-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "آواز کیسے پیدا ہوتی ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ارتعاش (Vibrations) سے"
+            },
+            {
+              "id": "b",
+              "text": "سائے سے"
+            },
+            {
+              "id": "c",
+              "text": "اندھیرے سے"
+            },
+            {
+              "id": "d",
+              "text": "جمنے سے"
+            }
+          ],
+          "hint": "تار کو چھیڑنے سے وہ لرزتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "اشیاء کے ارتعاش (لرزش) سے آواز پیدا ہوتی ہے۔"
+        },
+        {
+          "id": "physics-l2-light-sound-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "جب کوئی غیر شفاف چیز روشنی کا راستہ روکتی ہے تو کیا بنتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "سایہ"
+            },
+            {
+              "id": "b",
+              "text": "گونج"
+            },
+            {
+              "id": "c",
+              "text": "بجلی"
+            },
+            {
+              "id": "d",
+              "text": "بھاپ"
+            }
+          ],
+          "hint": "چیز کے پیچھے تاریک شکل۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "روشنی رکنے سے سایہ بنتا ہے۔"
+        },
+        {
+          "id": "physics-l2-light-sound-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: آواز خالی خلا (Vacuum) میں سفر کر سکتی ہے۔",
+          "options": [],
+          "hint": "آواز کو کسی واسطے کی ضرورت ہوتی ہے۔",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "آواز خلا میں سفر نہیں کر سکتی۔"
+        },
+        {
+          "id": "physics-l2-light-sound-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "آئینے سے روشنی کے ٹکرا کر واپس لوٹنے کو کیا کہتے ہیں؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "انعکاس (Reflection)"
+            },
+            {
+              "id": "b",
+              "text": "تبخیر"
+            },
+            {
+              "id": "c",
+              "text": "ہاضمہ"
+            },
+            {
+              "id": "d",
+              "text": "رگڑ"
+            }
+          ],
+          "hint": "انعکاس۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "آئینہ روشنی کا انعکاس (Reflection) کرتا ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "physics-l3-electricity-safety",
+      "subject_slug": "physics",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "electricity-circuits-safety",
+      "slug": "physics-l3-electricity-safety",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "physics-l2-light-sound"
+      ],
+      "estimated_minutes": 14,
+      "title": "سادہ برقی سرکٹ اور بجلی سے حفاظت",
+      "objective": "موصل اور غیر موصل میں فرق، اوہم کا قانون (V = I × R) اور گھر میں بجلی سے حفاظت کے اصول جاننا۔",
+      "summary": "جانیں کہ برقی سرکٹ کیسے کام کرتا ہے اور خشک ہاتھ، فیوز اور ربڑ انسولیشن جان کیسے بچاتے ہیں۔",
+      "explanation": [
+        "برقی رو (Current) صرف مکمل بند سرکٹ میں بہتی ہے۔ تانبے جیسی دھاتیں موصل (Conductors) ہیں جبکہ ربڑ اور خشک پلاسٹک غیر موصل (Insulators) ہیں۔",
+        "اوہم کا قانون وولٹیج (V)، کرنٹ (I) اور مزاحمت (R) کا تعلق بتاتا ہے: V = I × R۔",
+        "حفاظتی اصول: گیلے ہاتھوں سے کبھی سوئچ یا تار نہ چھوئیں اور کٹی ہوئی تاروں کی فوری مرمت کروائیں۔"
+      ],
+      "worked_example": {
+        "problem": "ایک سرکٹ میں 6 اوہم مزاحمت سے 2 ایمپئر کرنٹ گزر رہا ہے۔ وولٹیج کیا ہوگا؟",
+        "steps": [
+          "اوہم کا قانون: V = I × R۔",
+          "V = 2 × 6 = 12 وولٹ۔"
+        ],
+        "solution": "12 وولٹ۔"
+      },
+      "key_takeaways": [
+        "تانبا موصل ہے اور ربڑ غیر موصل۔",
+        "اوہم کا قانون: V = I × R۔",
+        "گیلے ہاتھوں سے سوئچ کبھی نہ چھوئیں۔"
+      ],
+      "audio_note": "سبق 'سادہ برقی سرکٹ اور بجلی سے حفاظت' کے اہم نکات اونچی آواز میں پڑھیں۔",
+      "questions": [
+        {
+          "id": "physics-l3-electricity-safety-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اوہم کے قانون V = I × R سے وولٹیج معلوم کریں اگر I = 3 اور R = 4 ہو:",
+          "options": [],
+          "hint": "3 کو 4 سے ضرب دیں۔",
+          "answer_spec": {
+            "correct_number": "12",
+            "tolerance": "0"
+          },
+          "explanation": "V = 3 × 4 = 12 وولٹ۔"
+        },
+        {
+          "id": "physics-l3-electricity-safety-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "تاروں پر محفوظ غلاف چڑھانے کے لیے کون سا غیر موصل (Insulator) استعمال ہوتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تانبا"
+            },
+            {
+              "id": "b",
+              "text": "پلاسٹک / ربڑ"
+            },
+            {
+              "id": "c",
+              "text": "لوہا"
+            },
+            {
+              "id": "d",
+              "text": "نمکین پانی"
+            }
+          ],
+          "hint": "اس سے کرنٹ نہیں گزرتا۔",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "پلاسٹک اور ربڑ غیر موصل ہیں جو کرنٹ سے بچاتے ہیں۔"
+        },
+        {
+          "id": "physics-l3-electricity-safety-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: گیلے ہاتھوں سے بجلی کا سوئچ چھونا محفوظ ہے۔",
+          "options": [],
+          "hint": "پانی سے کرنٹ گزر سکتا ہے۔",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "گیلے ہاتھوں سے بجلی کا جھٹکا لگ سکتا ہے، یہ خطرناک ہے۔"
+        },
+        {
+          "id": "physics-l3-electricity-safety-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "سوئچ بند کر کے سرکٹ توڑنے پر بلب کا کیا ہوتا ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بلب بجھ جاتا ہے"
+            },
+            {
+              "id": "b",
+              "text": "زیادہ روشن ہو جاتا ہے"
+            },
+            {
+              "id": "c",
+              "text": "پھٹ جاتا ہے"
+            },
+            {
+              "id": "d",
+              "text": "اڑنے لگتا ہے"
+            }
+          ],
+          "hint": "کھلے سرکٹ میں کرنٹ رک جاتا ہے۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "سرکٹ کھلنے پر کرنٹ رک جاتا ہے اور بلب بجھ جاتا ہے۔"
+        },
+        {
+          "id": "physics-l3-electricity-safety-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "گھریلو بجلی کی تاروں کے اندر عموماً کون سی دھات استعمال ہوتی ہے؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تانبا (Copper)"
+            },
+            {
+              "id": "b",
+              "text": "لکڑی"
+            },
+            {
+              "id": "c",
+              "text": "شیشہ"
+            },
+            {
+              "id": "d",
+              "text": "کاغذ"
+            }
+          ],
+          "hint": "بہترین موصل دھات۔",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "تانبا بجلی کا بہترین موصل ہے۔"
+        }
+      ]
+    }
+  ]
+}

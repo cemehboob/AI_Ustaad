@@ -63,6 +63,17 @@ def render() -> None:
         include_unpublished=False,
     )
 
+    if selected_subject != "all":
+        sel_obj = next((s for s in subjects if s["slug"] == selected_subject), None)
+        if sel_obj is not None:
+            st.markdown(
+                f'<div class="ustaad-card">'
+                f'<h4 style="margin:0 0 0.35rem 0;">{sel_obj["title"].get(locale)}</h4>'
+                f'<p style="margin:0;">{sel_obj["description"].get(locale)}</p>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+
     if not lessons:
         render_empty_state(
             t("empty_lessons", locale),

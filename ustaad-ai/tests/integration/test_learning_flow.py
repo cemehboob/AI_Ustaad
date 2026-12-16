@@ -26,17 +26,30 @@ def test_seed_curriculum_meets_minimum_counts_and_bilingual_parity(env: dict) ->
     content = env["content"]
     guest = env["guest"]
     subjects = content.list_subjects(guest)
-    assert len(subjects) == 3
+    assert len(subjects) == 10
+    expected_slugs = {
+        "math",
+        "english",
+        "urdu",
+        "science",
+        "biology",
+        "physics",
+        "islamiat",
+        "social_science",
+        "pakistan_studies",
+        "general_knowledge",
+    }
+    assert {s["slug"] for s in subjects} == expected_slugs
 
     lessons = content.list_lessons(guest, include_unpublished=False)
-    assert len(lessons) == 9
+    assert len(lessons) == 30
     total_q = 0
     for l in lessons:
         assert l.title.en and l.title.ur
         qs = content.get_public_questions(guest, l.id)
         assert len(qs) >= 5
         total_q += len(qs)
-    assert total_q == 45
+    assert total_q == 150
 
     diag = content.get_diagnostic_questions(guest)
     assert 8 <= len(diag) <= 12

@@ -1,0 +1,472 @@
+{
+  "subject": {
+    "slug": "physics",
+    "title": "Physics",
+    "description": "Forces, motion, speed, light, sound, and safe everyday electricity.",
+    "sort_order": 6
+  },
+  "lessons": [
+    {
+      "id": "physics-l1-forces-motion",
+      "subject_slug": "physics",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "forces-and-motion",
+      "slug": "physics-l1-forces-motion",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Forces, Gravity & Friction",
+      "objective": "Identify push/pull forces, understand gravity and friction, and calculate speed = distance / time.",
+      "summary": "See how forces start, stop, and steer bicycles, carts, and falling objects.",
+      "explanation": [
+        "A force is a push or a pull. Forces can start motion, stop motion, or change an object's direction.",
+        "Gravity pulls objects downward toward Earth. Friction resists sliding between two surfaces — it helps bicycle brakes stop safely.",
+        "Speed tells us how fast something moves: Speed = Distance ÷ Time."
+      ],
+      "worked_example": {
+        "problem": "A bus travels 120 km in 2 hours. What is its average speed?",
+        "steps": [
+          "Formula: Speed = Distance ÷ Time.",
+          "Substitute: 120 ÷ 2 = 60."
+        ],
+        "solution": "60 km/h."
+      },
+      "key_takeaways": [
+        "Force = push or pull (measured in Newtons).",
+        "Gravity pulls objects toward Earth.",
+        "Speed = Distance ÷ Time."
+      ],
+      "audio_note": "Read the key takeaways of 'Forces, Gravity & Friction' aloud.",
+      "questions": [
+        {
+          "id": "physics-l1-forces-motion-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "A cyclist rides 30 km in 2 hours. What is the average speed in km/h?",
+          "options": [],
+          "hint": "Divide 30 by 2.",
+          "answer_spec": {
+            "correct_number": "15",
+            "tolerance": "0"
+          },
+          "explanation": "Speed = 30 ÷ 2 = 15 km/h."
+        },
+        {
+          "id": "physics-l1-forces-motion-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which force pulls a dropped mango toward the ground?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Gravity"
+            },
+            {
+              "id": "b",
+              "text": "Magnetism"
+            },
+            {
+              "id": "c",
+              "text": "Sound"
+            },
+            {
+              "id": "d",
+              "text": "Light"
+            }
+          ],
+          "hint": "Earth pulls objects downward.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Gravity pulls objects toward Earth's center."
+        },
+        {
+          "id": "physics-l1-forces-motion-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Friction between shoe soles and the road helps prevent slipping.",
+          "options": [],
+          "hint": "Think of walking on wet tiles vs dry road.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Friction provides grip so we can walk without slipping."
+        },
+        {
+          "id": "physics-l1-forces-motion-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the SI unit of force?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Meter"
+            },
+            {
+              "id": "b",
+              "text": "Newton"
+            },
+            {
+              "id": "c",
+              "text": "Liter"
+            },
+            {
+              "id": "d",
+              "text": "Second"
+            }
+          ],
+          "hint": "Named after Sir Isaac Newton.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Force is measured in Newtons (N)."
+        },
+        {
+          "id": "physics-l1-forces-motion-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How far (in km) does a car travel in 3 hours at 50 km/h?",
+          "options": [],
+          "hint": "Distance = Speed × Time.",
+          "answer_spec": {
+            "correct_number": "150",
+            "tolerance": "0"
+          },
+          "explanation": "50 × 3 = 150 km."
+        }
+      ]
+    },
+    {
+      "id": "physics-l2-light-sound",
+      "subject_slug": "physics",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "light-and-sound",
+      "slug": "physics-l2-light-sound",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "physics-l1-forces-motion"
+      ],
+      "estimated_minutes": 12,
+      "title": "Light, Shadows & Sound Waves",
+      "objective": "Understand how light travels in straight lines, reflects off mirrors, and how vibrations create sound.",
+      "summary": "Learn why we see lightning before hearing thunder and how mirrors and echoes work.",
+      "explanation": [
+        "Light travels in straight lines at tremendous speed (~300,000 km/s). When an opaque object blocks light, a shadow forms.",
+        "Smooth surfaces like mirrors reflect light cleanly, allowing us to see images.",
+        "Sound is produced by vibrations and needs a medium (air, water, or solid) to travel. Because light is much faster than sound, we see lightning before hearing thunder."
+      ],
+      "worked_example": {
+        "problem": "Why can astronauts not hear each other directly in outer space without radios?",
+        "steps": [
+          "Sound needs particles (like air) to vibrate and travel.",
+          "Outer space is a vacuum with no air.",
+          "Radio waves (light/electromagnetic) travel through vacuum, so astronauts use radios."
+        ],
+        "solution": "Sound cannot travel through a vacuum."
+      },
+      "key_takeaways": [
+        "Light travels in straight lines and reflects off mirrors.",
+        "Sound comes from vibrations and needs a medium.",
+        "Light travels much faster than sound."
+      ],
+      "audio_note": "Read the key takeaways of 'Light, Shadows & Sound Waves' aloud.",
+      "questions": [
+        {
+          "id": "physics-l2-light-sound-q1",
+          "order_index": 1,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Light travels much faster than sound.",
+          "options": [],
+          "hint": "Think of lightning and thunder.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Light travels ~300,000 km/s while sound in air travels ~340 m/s."
+        },
+        {
+          "id": "physics-l2-light-sound-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How is sound produced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By vibrations"
+            },
+            {
+              "id": "b",
+              "text": "By shadows"
+            },
+            {
+              "id": "c",
+              "text": "By darkness"
+            },
+            {
+              "id": "d",
+              "text": "By freezing"
+            }
+          ],
+          "hint": "Pluck a string and watch it shake.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Vibrating objects create sound waves."
+        },
+        {
+          "id": "physics-l2-light-sound-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What forms when an opaque object blocks light?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A shadow"
+            },
+            {
+              "id": "b",
+              "text": "An echo"
+            },
+            {
+              "id": "c",
+              "text": "Electricity"
+            },
+            {
+              "id": "d",
+              "text": "Steam"
+            }
+          ],
+          "hint": "Dark shape behind the object.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Blocking straight light rays creates a shadow."
+        },
+        {
+          "id": "physics-l2-light-sound-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Sound can travel through empty outer space (vacuum).",
+          "options": [],
+          "hint": "Sound needs air, liquid, or solid particles.",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "Sound requires a medium and cannot travel through vacuum."
+        },
+        {
+          "id": "physics-l2-light-sound-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Bouncing of light off a mirror is called:",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reflection"
+            },
+            {
+              "id": "b",
+              "text": "Evaporation"
+            },
+            {
+              "id": "c",
+              "text": "Digestion"
+            },
+            {
+              "id": "d",
+              "text": "Friction"
+            }
+          ],
+          "hint": "Starts with 'Refl-'.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Mirrors bounce light back via reflection."
+        }
+      ]
+    },
+    {
+      "id": "physics-l3-electricity-safety",
+      "subject_slug": "physics",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "electricity-circuits-safety",
+      "slug": "physics-l3-electricity-safety",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "physics-l2-light-sound"
+      ],
+      "estimated_minutes": 14,
+      "title": "Simple Circuits & Electrical Safety",
+      "objective": "Distinguish conductors and insulators, apply Ohm's Law (V = I × R), and practice home electrical safety.",
+      "summary": "Understand how circuits light bulbs and why dry hands, fuses, and rubber insulation keep families safe.",
+      "explanation": [
+        "Electric current flows only through a complete closed circuit. Metals like copper are good conductors; rubber and dry plastic are insulators.",
+        "Ohm's Law connects Voltage (V), Current (I in amps), and Resistance (R in ohms): V = I × R.",
+        "Safety rule: never touch switches or wires with wet hands, repair frayed cables immediately, and use proper circuit breakers."
+      ],
+      "worked_example": {
+        "problem": "A circuit has a current of 2 A flowing through a 6-ohm resistor. What is the voltage?",
+        "steps": [
+          "Use Ohm's Law: V = I × R.",
+          "V = 2 × 6 = 12 volts."
+        ],
+        "solution": "12 volts (V)."
+      },
+      "key_takeaways": [
+        "Copper conducts electricity; rubber/plastic insulates.",
+        "Ohm's Law: V = I × R.",
+        "Never touch electrical switches with wet hands."
+      ],
+      "audio_note": "Read the key takeaways of 'Simple Circuits & Electrical Safety' aloud.",
+      "questions": [
+        {
+          "id": "physics-l3-electricity-safety-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Using V = I × R, find the voltage (V) when I = 3 A and R = 4 ohms:",
+          "options": [],
+          "hint": "Multiply 3 by 4.",
+          "answer_spec": {
+            "correct_number": "12",
+            "tolerance": "0"
+          },
+          "explanation": "V = 3 × 4 = 12 volts."
+        },
+        {
+          "id": "physics-l3-electricity-safety-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which material is a good electrical insulator used to coat wires safely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Copper"
+            },
+            {
+              "id": "b",
+              "text": "Plastic / Rubber"
+            },
+            {
+              "id": "c",
+              "text": "Iron"
+            },
+            {
+              "id": "d",
+              "text": "Salt water"
+            }
+          ],
+          "hint": "Does not allow current to shock you.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Plastic and rubber are insulators that prevent electric shock."
+        },
+        {
+          "id": "physics-l3-electricity-safety-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: It is safe to touch an electrical switch with wet hands.",
+          "options": [],
+          "hint": "Tap water conducts electricity.",
+          "answer_spec": {
+            "correct_bool": false
+          },
+          "explanation": "Water conducts electricity and can cause severe electric shock."
+        },
+        {
+          "id": "physics-l3-electricity-safety-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What happens to a bulb when a switch opens (breaks) the circuit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It turns off"
+            },
+            {
+              "id": "b",
+              "text": "It gets brighter"
+            },
+            {
+              "id": "c",
+              "text": "It explodes"
+            },
+            {
+              "id": "d",
+              "text": "It floats"
+            }
+          ],
+          "hint": "Current stops flowing in an open circuit.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "An open circuit stops current flow, so the bulb turns off."
+        },
+        {
+          "id": "physics-l3-electricity-safety-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which metal is most commonly used inside household electric wires?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Copper"
+            },
+            {
+              "id": "b",
+              "text": "Wood"
+            },
+            {
+              "id": "c",
+              "text": "Glass"
+            },
+            {
+              "id": "d",
+              "text": "Paper"
+            }
+          ],
+          "hint": "A reddish-brown metal conductor.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Copper is an excellent, flexible conductor of electricity."
+        }
+      ]
+    }
+  ]
+}

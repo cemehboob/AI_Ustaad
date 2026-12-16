@@ -1,0 +1,456 @@
+{
+  "subject": {
+    "slug": "social_science",
+    "title": "Social Science",
+    "description": "Community life, civic rights & responsibilities, maps & geography, and everyday economics.",
+    "sort_order": 8
+  },
+  "lessons": [
+    {
+      "id": "social-l1-community-citizenship",
+      "subject_slug": "social_science",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "community-and-citizenship",
+      "slug": "social-l1-community-citizenship",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Community Life & Responsible Citizenship",
+      "objective": "Understand how families, neighborhoods, and public services work together and identify everyday civic duties.",
+      "summary": "Learn how keeping streets clean, respecting traffic rules, and helping neighbors strengthen communities.",
+      "explanation": [
+        "A community is a group of people living and working together — supported by doctors, teachers, farmers, sanitation workers, and artisans.",
+        "Every citizen has both rights (safety, education, clean water) and responsibilities (keeping public spaces clean, obeying traffic signals, respecting others).",
+        "Cooperation in a neighborhood solves shared problems much faster than working alone."
+      ],
+      "worked_example": {
+        "problem": "What should you do when you finish a snack wrapper while walking in a public park?",
+        "steps": [
+          "Public parks belong to everyone.",
+          "Hold the wrapper until you find a dustbin instead of littering."
+        ],
+        "solution": "Throw the wrapper in a dustbin."
+      },
+      "key_takeaways": [
+        "Every worker in a community deserves respect.",
+        "Rights and responsibilities go hand in hand.",
+        "Clean neighborhoods prevent disease."
+      ],
+      "audio_note": "Read the key takeaways of 'Community Life & Responsible Citizenship' aloud.",
+      "questions": [
+        {
+          "id": "social-l1-community-citizenship-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which of these is a civic responsibility of every citizen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Littering streets"
+            },
+            {
+              "id": "b",
+              "text": "Keeping public places clean"
+            },
+            {
+              "id": "c",
+              "text": "Breaking traffic rules"
+            },
+            {
+              "id": "d",
+              "text": "Wasting water"
+            }
+          ],
+          "hint": "Helps the whole neighborhood.",
+          "answer_spec": {
+            "correct_option_id": "b"
+          },
+          "explanation": "Keeping shared spaces clean protects community health."
+        },
+        {
+          "id": "social-l1-community-citizenship-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Stopping at a red traffic light protects pedestrians and drivers.",
+          "options": [],
+          "hint": "Red means stop.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Obeying traffic signals prevents road accidents."
+        },
+        {
+          "id": "social-l1-community-citizenship-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Who grows the wheat, rice, and vegetables that feed our cities and villages?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Farmers"
+            },
+            {
+              "id": "b",
+              "text": "Pilots"
+            },
+            {
+              "id": "c",
+              "text": "Astronauts"
+            },
+            {
+              "id": "d",
+              "text": "Actors"
+            }
+          ],
+          "hint": "Works in agriculture.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Farmers are essential to every community's food supply."
+        },
+        {
+          "id": "social-l1-community-citizenship-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Education is a basic right for children.",
+          "options": [],
+          "hint": "Article 25-A in Pakistan recognizes this.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Every child has the right to learn and grow."
+        },
+        {
+          "id": "social-l1-community-citizenship-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the best way to resolve a disagreement with a neighbor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Calm, respectful dialogue"
+            },
+            {
+              "id": "b",
+              "text": "Shouting"
+            },
+            {
+              "id": "c",
+              "text": "Spreading rumors"
+            },
+            {
+              "id": "d",
+              "text": "Breaking things"
+            }
+          ],
+          "hint": "Respectful communication solves problems.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Respectful dialogue builds lasting harmony."
+        }
+      ]
+    },
+    {
+      "id": "social-l2-maps-geography",
+      "subject_slug": "social_science",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "maps-and-directions",
+      "slug": "social-l2-maps-geography",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "social-l1-community-citizenship"
+      ],
+      "estimated_minutes": 12,
+      "title": "Reading Maps, Directions & Landforms",
+      "objective": "Use the four cardinal directions (North, South, East, West) and recognize mountains, plains, deserts, and rivers.",
+      "summary": "Read simple maps and connect landforms to climate and agriculture.",
+      "explanation": [
+        "Maps use four main directions: North (top), South (bottom), East (right, where the Sun rises), and West (left, where the Sun sets).",
+        "Earth's surface has varied landforms: mountains (high peaks), fertile river plains (ideal for farming), deserts (dry sandy regions), and coastal areas along the sea.",
+        "A map key (legend) explains symbols for roads, rivers, cities, and borders."
+      ],
+      "worked_example": {
+        "problem": "If you face the rising Sun in the morning (East), which direction is behind you?",
+        "steps": [
+          "The Sun rises in the East.",
+          "The opposite of East is West."
+        ],
+        "solution": "West is behind you."
+      },
+      "key_takeaways": [
+        "Sun rises in the East and sets in the West.",
+        "River plains are fertile for farming.",
+        "Map legends explain map symbols."
+      ],
+      "audio_note": "Read the key takeaways of 'Reading Maps, Directions & Landforms' aloud.",
+      "questions": [
+        {
+          "id": "social-l2-maps-geography-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "In which direction does the Sun rise?",
+          "options": [
+            {
+              "id": "a",
+              "text": "East"
+            },
+            {
+              "id": "b",
+              "text": "West"
+            },
+            {
+              "id": "c",
+              "text": "North"
+            },
+            {
+              "id": "d",
+              "text": "South"
+            }
+          ],
+          "hint": "Opposite of West.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "The Sun rises in the East and sets in the West."
+        },
+        {
+          "id": "social-l2-maps-geography-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "How many main cardinal directions are there?",
+          "options": [],
+          "hint": "North, South, East, West.",
+          "answer_spec": {
+            "correct_number": "4",
+            "tolerance": "0"
+          },
+          "explanation": "There are 4 cardinal directions."
+        },
+        {
+          "id": "social-l2-maps-geography-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which landform is usually the most fertile for growing crops?",
+          "options": [
+            {
+              "id": "a",
+              "text": "River plain"
+            },
+            {
+              "id": "b",
+              "text": "Glacier"
+            },
+            {
+              "id": "c",
+              "text": "Volcano"
+            },
+            {
+              "id": "d",
+              "text": "Dry rock peak"
+            }
+          ],
+          "hint": "Flat land near river water.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "River plains have rich soil and water for irrigation."
+        },
+        {
+          "id": "social-l2-maps-geography-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: On most standard maps, North is at the top.",
+          "options": [],
+          "hint": "Look at a compass rose on a map.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Standard maps place North at the top."
+        },
+        {
+          "id": "social-l2-maps-geography-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is the opposite direction of North?",
+          "options": [],
+          "hint": "Starts with 'S'.",
+          "answer_spec": {
+            "accepted_texts": [
+              "south",
+              "جنوب"
+            ]
+          },
+          "explanation": "South is opposite to North."
+        }
+      ]
+    },
+    {
+      "id": "social-l3-needs-wants-economics",
+      "subject_slug": "social_science",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "everyday-economics",
+      "slug": "social-l3-needs-wants-economics",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [
+        "social-l2-maps-geography"
+      ],
+      "estimated_minutes": 14,
+      "title": "Needs, Wants, Trade & Smart Saving",
+      "objective": "Distinguish essential needs from optional wants and understand how goods, services, and savings support households.",
+      "summary": "Make thoughtful everyday financial choices by prioritizing needs and saving for emergencies.",
+      "explanation": [
+        "Needs are essentials required for survival and dignity: clean water, nutritious food, shelter, healthcare, and basic education.",
+        "Wants are nice-to-have extras that we can delay when money is tight.",
+        "Goods are physical items (shoes, flour), while services are helpful work done by people (tailoring, medical checkups, teaching)."
+      ],
+      "worked_example": {
+        "problem": "A family has 3000 rupees left this week and must choose between buying medicine (1200 Rs) + flour (1500 Rs) OR a decorative toy (2800 Rs). What should come first?",
+        "steps": [
+          "Medicine and flour are essential needs (1200 + 1500 = 2700 Rs).",
+          "The remaining 300 Rs can be saved."
+        ],
+        "solution": "Prioritize medicine and flour (needs) and save 300 Rs."
+      },
+      "key_takeaways": [
+        "Cover needs before wants.",
+        "Goods are physical items; services are work/skills.",
+        "Small regular savings protect against emergencies."
+      ],
+      "audio_note": "Read the key takeaways of 'Needs, Wants, Trade & Smart Saving' aloud.",
+      "questions": [
+        {
+          "id": "social-l3-needs-wants-economics-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which of the following is an essential NEED?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clean drinking water"
+            },
+            {
+              "id": "b",
+              "text": "Video game"
+            },
+            {
+              "id": "c",
+              "text": "Luxury watch"
+            },
+            {
+              "id": "d",
+              "text": "Fireworks"
+            }
+          ],
+          "hint": "Essential for life.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Clean drinking water is a basic human need."
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "A doctor treating a patient provides a:",
+          "options": [
+            {
+              "id": "a",
+              "text": "Service"
+            },
+            {
+              "id": "b",
+              "text": "Crop"
+            },
+            {
+              "id": "c",
+              "text": "Mineral"
+            },
+            {
+              "id": "d",
+              "text": "Building"
+            }
+          ],
+          "hint": "Skilled work rather than a physical item.",
+          "answer_spec": {
+            "correct_option_id": "a"
+          },
+          "explanation": "Medical care is a service."
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: Planning a monthly budget helps families avoid unnecessary debt.",
+          "options": [],
+          "hint": "Tracking income vs expenses helps.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Budgeting ensures needs are covered within income."
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "If you save 150 rupees every week for 4 weeks, how many rupees do you save?",
+          "options": [],
+          "hint": "Multiply 150 by 4.",
+          "answer_spec": {
+            "correct_number": "600",
+            "tolerance": "0"
+          },
+          "explanation": "150 × 4 = 600 rupees."
+        },
+        {
+          "id": "social-l3-needs-wants-economics-q5",
+          "order_index": 5,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: A bag of wheat flour is an example of a physical good.",
+          "options": [],
+          "hint": "You can touch and store it.",
+          "answer_spec": {
+            "correct_bool": true
+          },
+          "explanation": "Flour is a tangible physical good."
+        }
+      ]
+    }
+  ]
+}
