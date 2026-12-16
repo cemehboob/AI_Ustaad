@@ -31,6 +31,7 @@ from services.content import ContentService
 from services.learning_path import LearningPathService
 from services.progress import ProgressService
 from services.safety import SafetyService
+from services.topic_generator import TopicGeneratorService
 
 
 @dataclass
@@ -47,6 +48,7 @@ class ServiceContainer:
     ai: AIService
     safety: SafetyService
     analytics: AnalyticsService
+    topic_generator: TopicGeneratorService
 
 
 @st.cache_resource
@@ -79,6 +81,7 @@ def get_services() -> ServiceContainer:
     ai = AIService(attempts_repo=attempts_repo, config=config)
     safety = SafetyService(attempts_repo=attempts_repo)
     analytics = AnalyticsService(lesson_repo=lesson_repo, attempts_repo=attempts_repo)
+    topic_generator = TopicGeneratorService(lesson_repo=lesson_repo)
     return ServiceContainer(
         config=config,
         lesson_repo=lesson_repo,
@@ -92,6 +95,7 @@ def get_services() -> ServiceContainer:
         ai=ai,
         safety=safety,
         analytics=analytics,
+        topic_generator=topic_generator,
     )
 
 

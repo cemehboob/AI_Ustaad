@@ -20,6 +20,7 @@ from models.schemas import (
     Locale,
     WorkedExample,
 )
+from services.topic_generator import TopicGeneratorConfig
 
 
 def render() -> None:
@@ -37,10 +38,11 @@ def render() -> None:
         "Curriculum publishing, safe question bank, AI budget guardrails, and de-identified aggregate analytics."
     )
 
-    tab_list, tab_editor, tab_ai, tab_analytics, tab_audit = st.tabs(
+    tab_list, tab_editor, tab_auto, tab_ai, tab_analytics, tab_audit = st.tabs(
         [
             "Curriculum & Publishing",
             "Create / Edit Lesson",
+            "Auto Topic Generator & Schedule",
             "AI Budget & Kill Switch",
             "Aggregate Analytics",
             "Audit History",
@@ -155,6 +157,102 @@ def render() -> None:
                     render_success_state(
                         f"Draft '{new_lesson.id}' saved. Review and publish it from the Curriculum tab."
                     )
+
+    with tab_auto:
+        st.subheader("Auto Topic Generator & Nightly 00:00 PKT Schedule")
+        st.caption(
+            "Configure how many original bilingual topics are added per subject, toggle Automatic (00:00 PKT daily via GitHub Actions) vs Manual mode, and set Approval Required per subject."
+        )
+        cfg = services.topic_generator.get_config(user)
+        all_subjects = services.content.list_subjects(user)
+        subj_labels = {s["slug"]: s["title"].get(locale) for s in all_subjects}
+        all_slugs = [s["slug"] for s in all_subjects]
+
+        if cfg.last_run_at:
+            st.info(f"**Last Run:** `{cfg.last_run_at}` — {cfg.last_run_summary or ''}")
+
+        with st.form("admin_topic_gen_config_form"):
+            c_mode, c_cnt = st.columns(2)
+            with c_mode:
+                mode_val = st.radio(
+                    "Job Execution Mode",
+                    options=["automatic", "manual"],
+                    index=0 if cfg.mode == "automatic" else 1,
+                    format_func=lambda m: (
+                        "Automatic (Daily at 00:00 PKT)"
+                        if m == "automatic"
+                        else "Manual Only"
+                    ),
+                    horizontal=True,
+                )
+            with c_cnt:
+                topics_per_subj = st.number_input(
+                    "Topics to Add per Subject",
+                    min_value=1,
+                    max_value=20,
+                    value=int(cfg.topics_per_subject),
+                )
+
+            selected_targets = st.multiselect(
+                "Target Subjects for Topic Generation",
+                options=all_slugs,
+                default=[s for s in cfg.target_subjects if s in all_slugs] or all_slugs,
+                format_func=lambda slug: subj_labels.get(slug, slug),
+            )
+
+            st.markdown("**Per-Subject Approval Policy** *(Checked = Save as Draft for Admin Approval; Unchecked = Auto-Publish immediately)*")
+            approval_map: dict[str, bool] = {}
+            app_cols = st.columns(2)
+            for idx, slug in enumerate(all_slugs):
+                with app_cols[idx % 2]:
+                    approval_map[slug] = st.checkbox(
+                        f"{subj_labels.get(slug, slug)} — Approval Required",
+                        value=bool(cfg.approval_required_by_subject.get(slug, True)),
+                        key=f"adm_appr_{slug}",
+                    )
+
+            save_cfg_btn = st.form_submit_button(
+                "Save Schedule & Approval Rules",
+                type="primary",
+                icon=":material/save:",
+                use_container_width=True,
+            )
+            if save_cfg_btn:
+                if not selected_targets:
+                    render_error_state("Select at least one target subject.")
+                else:
+                    new_cfg = TopicGeneratorConfig(
+                        mode=mode_val,  # type: ignore[arg-type]
+                        schedule_time_pkt="00:00",
+                        topics_per_subject=int(topics_per_subj),
+                        target_subjects=selected_targets,
+                        approval_required_by_subject=approval_map,
+                        last_run_at=cfg.last_run_at,
+                        last_run_summary=cfg.last_run_summary,
+                    )
+                    services.topic_generator.save_config(user, new_cfg)
+                    render_success_state(
+                        f"Saved! Mode: {new_cfg.mode.upper()}, {new_cfg.topics_per_subject} topics/subject across {len(new_cfg.target_subjects)} subjects."
+                    )
+                    st.rerun()
+
+        st.divider()
+        st.markdown("**Manual Trigger**")
+        st.caption(
+            f"Click below to immediately generate **{cfg.topics_per_subject} original bilingual topics** "
+            f"(with 5 scored questions each) for each of your **{len(cfg.target_subjects)} selected subjects**, "
+            "respecting each subject's Approval Required rule."
+        )
+        if st.button(
+            f"Add {cfg.topics_per_subject} Topics per Selected Subject Now",
+            key="adm_run_topic_gen_now",
+            type="primary",
+            icon=":material/auto_awesome:",
+            use_container_width=True,
+        ):
+            res = services.topic_generator.generate_topics_now(user)
+            render_success_state(str(res["summary"]))
+            st.rerun()
 
     with tab_ai:
         snapshot = services.ai.get_budget_snapshot(user)
