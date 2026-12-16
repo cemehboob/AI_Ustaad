@@ -5,12 +5,14 @@ Zero AI tokens used on solving or interactive simulation slider updates.
 
 from __future__ import annotations
 
+import hashlib
 import math
 
 import plotly.graph_objects as go
 import streamlit as st
 
 from models.schemas import Locale
+from services.math_ocr import extract_math_from_image
 from services.math_solver import MathSolution, solve_math_question
 
 QUICK_EXAMPLES: list[str] = [
@@ -207,17 +209,67 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
                 key=f"{key_prefix}_uploader",
             )
             if uploaded is not None:
+                raw_bytes = uploaded.getvalue()
+                file_sig = hashlib.sha256(raw_bytes).hexdigest()[:16]
+                last_sig_key = f"{key_prefix}_last_ocr_sig"
+                ocr_msg_key = f"{key_prefix}_ocr_msg"
+
                 if uploaded.type.startswith("image/"):
                     st.image(uploaded, caption="Uploaded math question (kept in session only)", width=360)
+                    # Automatically extract math once when a new image is uploaded
+                    if st.session_state.get(last_sig_key) != file_sig:
+                        with st.spinner("Reading math question from image..."):
+                            ocr = extract_math_from_image(raw_bytes, mime_type=uploaded.type)
+                        st.session_state[last_sig_key] = file_sig
+                        st.session_state[ocr_msg_key] = ocr
+                        if ocr.ok and ocr.extracted_text:
+                            st.session_state[input_key] = ocr.extracted_text
+                            st.session_state[result_key] = solve_math_question(ocr.extracted_text)
+
+                    ocr_res = st.session_state.get(ocr_msg_key)
+                    if ocr_res is not None:
+                        if ocr_res.ok:
+                            st.success(f"Read from image: `{ocr_res.extracted_text}`")
+                        else:
+                            st.warning(ocr_res.message)
+
+                    if st.button(
+                        "Re-read Image",
+                        key=f"{key_prefix}_reread_img",
+                        icon=":material/document_scanner:",
+                    ):
+                        with st.spinner("Reading math question from image..."):
+                            ocr = extract_math_from_image(raw_bytes, mime_type=uploaded.type)
+                        st.session_state[ocr_msg_key] = ocr
+                        if ocr.ok and ocr.extracted_text:
+                            st.session_state[input_key] = ocr.extracted_text
+                            st.session_state[result_key] = solve_math_question(ocr.extracted_text)
+                        st.rerun()
                 else:
-                    st.info(f"Uploaded PDF: `{uploaded.name}`")
-                st.caption("Type or confirm the math expression below so the solver can validate and solve it.")
+                    st.info(f"Uploaded PDF: `{uploaded.name}` — type or paste the math expression below to solve it.")
 
         elif mode == "camera":
             st.caption("Privacy notice: Camera snapshots stay in your current session only and are never saved to any database.")
             cam_photo = st.camera_input("Scan your math question", key=f"{key_prefix}_cam")
             if cam_photo is not None:
-                st.caption("Photo captured! Type or confirm the math expression below to solve & simulate.")
+                cam_bytes = cam_photo.getvalue()
+                cam_sig = hashlib.sha256(cam_bytes).hexdigest()[:16]
+                last_cam_key = f"{key_prefix}_last_cam_sig"
+                cam_ocr_key = f"{key_prefix}_cam_ocr_msg"
+                if st.session_state.get(last_cam_key) != cam_sig:
+                    with st.spinner("Reading math question from camera scan..."):
+                        ocr = extract_math_from_image(cam_bytes, mime_type="image/jpeg")
+                    st.session_state[last_cam_key] = cam_sig
+                    st.session_state[cam_ocr_key] = ocr
+                    if ocr.ok and ocr.extracted_text:
+                        st.session_state[input_key] = ocr.extracted_text
+                        st.session_state[result_key] = solve_math_question(ocr.extracted_text)
+                cam_res = st.session_state.get(cam_ocr_key)
+                if cam_res is not None:
+                    if cam_res.ok:
+                        st.success(f"Read from camera scan: `{cam_res.extracted_text}`")
+                    else:
+                        st.warning(cam_res.message)
 
         # Symbol toolbar
         st.markdown("**Enter or Paste Mathematical Question**")
