@@ -8,6 +8,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from components.feedback import render_error_state, render_success_state
 from components.language import get_locale, inject_accessible_css, render_language_toggle, t
 from models.permissions import Role
 from models.schemas import Locale, UserContext
@@ -126,6 +127,86 @@ def get_logo_data_uri() -> str | None:
     return f"data:image/png;base64,{b64}"
 
 
+@st.dialog("Sign In / Create Free Account")
+def open_auth_dialog(locale: Locale) -> None:
+    """Native Streamlit modal popup for Sign In, Sign Up, and Password Reset."""
+    services = get_services()
+    if not services.auth.is_live_supabase:
+        st.info(
+            "Local demo auth mode active (Supabase secrets not configured). "
+            "Add SUPABASE_URL and SUPABASE_ANON_KEY in .streamlit/secrets.toml for cloud persistence."
+        )
+
+    tab_in, tab_up, tab_reset = st.tabs(
+        [
+            t("sign_in", locale),
+            t("sign_up", locale),
+            "پاس ورڈ ری سیٹ" if locale == Locale.UR else "Reset Password",
+        ]
+    )
+
+    with tab_in:
+        with st.form("modal_signin_form"):
+            email = st.text_input("Email / ای میل", key="modal_signin_email")
+            password = st.text_input(
+                "Password / پاس ورڈ", type="password", key="modal_signin_pw"
+            )
+            submitted = st.form_submit_button(
+                t("sign_in", locale), type="primary", use_container_width=True
+            )
+            if submitted:
+                res = services.auth.sign_in(email, password)
+                if res.ok and res.user:
+                    set_current_user(res.user)
+                    st.rerun()
+                else:
+                    render_error_state(res.message)
+
+    with tab_up:
+        st.caption(
+            "آپ کی عمر، گھر کا پتہ یا اسکول کا نام درکار نہیں ہے۔ تمام نئے اکاؤنٹس بطور طالب علم بنتے ہیں۔"
+            if locale == Locale.UR
+            else "No age, home address, or school name required. All new accounts start with the student role."
+        )
+        with st.form("modal_signup_form"):
+            display_name = st.text_input(
+                "Display Name / نام (عرفی نام بھی کافی ہے)", key="modal_signup_name"
+            )
+            email = st.text_input("Email / ای میل", key="modal_signup_email")
+            password = st.text_input(
+                "Password (min 8 chars) / پاس ورڈ (کم از کم 8 حروف)",
+                type="password",
+                key="modal_signup_pw",
+            )
+            submitted = st.form_submit_button(
+                t("sign_up", locale), type="primary", use_container_width=True
+            )
+            if submitted:
+                res = services.auth.sign_up(email, password, display_name, locale)
+                if res.ok:
+                    if res.user:
+                        set_current_user(res.user)
+                        st.rerun()
+                    else:
+                        render_success_state(res.message)
+                else:
+                    render_error_state(res.message)
+
+    with tab_reset:
+        with st.form("modal_reset_form"):
+            reset_email = st.text_input("Email / ای میل", key="modal_reset_email")
+            submitted = st.form_submit_button(
+                "ری سیٹ لنک بھیجیں" if locale == Locale.UR else "Send Reset Link",
+                use_container_width=True,
+            )
+            if submitted:
+                res = services.auth.request_password_reset(reset_email)
+                if res.ok:
+                    render_success_state(res.message)
+                else:
+                    render_error_state(res.message)
+
+
 def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Locale]:
     """Render shared bilingual RTL CSS, sidebar navigation, role status, and language toggle."""
     services = get_services()
@@ -189,7 +270,7 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
                 navigate_to("welcome")
         else:
             if st.button(t("sign_in", locale), key="sidebar_signin", use_container_width=True):
-                navigate_to("welcome")
+                open_auth_dialog(locale)
 
         ai_status = services.ai.get_status(user)
         status_label = t("ai_available", locale) if ai_status.enabled else t("ai_unavailable", locale)

@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import streamlit as st
 
-from components.feedback import render_error_state, render_privacy_banner, render_success_state
+from components.feedback import render_privacy_banner
 from components.language import render_language_toggle, t
-from components.navigation import get_logo_data_uri, navigate_to, render_shell, set_current_user
+from components.navigation import (
+    get_logo_data_uri,
+    navigate_to,
+    open_auth_dialog,
+    render_shell,
+)
 from models.schemas import Locale
 
 
@@ -40,22 +45,47 @@ def render() -> None:
     )
     st.markdown(f'<div class="ustaad-card">{mission_text}</div>', unsafe_allow_html=True)
 
-    col1, col2 = st.columns(2)
-    with col1:
-        if st.button(
-            t("start_learning", locale),
-            type="primary",
-            key="welcome_start_btn",
-            use_container_width=True,
-        ):
-            navigate_to("onboarding")
-    with col2:
-        if st.button(
-            t("nav_subjects", locale),
-            key="welcome_browse_btn",
-            use_container_width=True,
-        ):
-            navigate_to("subjects")
+    if not user.is_authenticated:
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            if st.button(
+                t("start_learning", locale),
+                type="primary",
+                key="welcome_start_btn",
+                use_container_width=True,
+            ):
+                navigate_to("onboarding")
+        with col2:
+            if st.button(
+                t("sign_in", locale),
+                key="welcome_signin_modal_btn",
+                use_container_width=True,
+            ):
+                open_auth_dialog(locale)
+        with col3:
+            if st.button(
+                t("nav_subjects", locale),
+                key="welcome_browse_btn",
+                use_container_width=True,
+            ):
+                navigate_to("subjects")
+    else:
+        col1, col2 = st.columns(2)
+        with col1:
+            if st.button(
+                t("start_learning", locale),
+                type="primary",
+                key="welcome_start_btn",
+                use_container_width=True,
+            ):
+                navigate_to("onboarding")
+        with col2:
+            if st.button(
+                t("nav_dashboard", locale),
+                key="welcome_go_dashboard",
+                use_container_width=True,
+            ):
+                navigate_to("dashboard")
 
     st.divider()
     st.markdown(
@@ -80,96 +110,6 @@ def render() -> None:
                 use_container_width=True,
             ):
                 navigate_to("subjects", subject_slug=subj["slug"])
-
-    st.divider()
-    if not user.is_authenticated:
-        st.markdown(
-            "### اکاؤنٹ میں لاگ ان یا رجسٹریشن"
-            if locale == Locale.UR
-            else "### Sign In or Create a Free Student Account"
-        )
-        if not services.auth.is_live_supabase:
-            st.info(
-                "Local demo auth mode active (Supabase secrets not configured). "
-                "Add SUPABASE_URL and SUPABASE_ANON_KEY in .streamlit/secrets.toml for cloud persistence."
-            )
-        tab_in, tab_up, tab_reset = st.tabs(
-            [
-                t("sign_in", locale),
-                t("sign_up", locale),
-                "پاس ورڈ ری سیٹ" if locale == Locale.UR else "Reset Password",
-            ]
-        )
-        with tab_in:
-            with st.form("signin_form"):
-                email = st.text_input("Email / ای میل", key="signin_email")
-                password = st.text_input(
-                    "Password / پاس ورڈ", type="password", key="signin_pw"
-                )
-                submitted = st.form_submit_button(
-                    t("sign_in", locale), type="primary", use_container_width=True
-                )
-                if submitted:
-                    res = services.auth.sign_in(email, password)
-                    if res.ok and res.user:
-                        set_current_user(res.user)
-                        render_success_state(res.message)
-                        navigate_to("welcome")
-                    else:
-                        render_error_state(res.message)
-
-        with tab_up:
-            st.caption(
-                "آپ کی عمر، گھر کا پتہ یا اسکول کا نام درکار نہیں ہے۔ تمام نئے اکاؤنٹس بطور طالب علم بنتے ہیں۔"
-                if locale == Locale.UR
-                else "No age, home address, or school name required. All new accounts start with the student role."
-            )
-            with st.form("signup_form"):
-                display_name = st.text_input(
-                    "Display Name / نام (عرفی نام بھی کافی ہے)", key="signup_name"
-                )
-                email = st.text_input("Email / ای میل", key="signup_email")
-                password = st.text_input(
-                    "Password (min 8 chars) / پاس ورڈ (کم از کم 8 حروف)",
-                    type="password",
-                    key="signup_pw",
-                )
-                submitted = st.form_submit_button(
-                    t("sign_up", locale), type="primary", use_container_width=True
-                )
-                if submitted:
-                    res = services.auth.sign_up(email, password, display_name, locale)
-                    if res.ok:
-                        if res.user:
-                            set_current_user(res.user)
-                            render_success_state(res.message)
-                            navigate_to("onboarding")
-                        else:
-                            render_success_state(res.message)
-                    else:
-                        render_error_state(res.message)
-
-        with tab_reset:
-            with st.form("reset_form"):
-                reset_email = st.text_input("Email / ای میل", key="reset_email")
-                submitted = st.form_submit_button(
-                    "ری سیٹ لنک بھیجیں" if locale == Locale.UR else "Send Reset Link",
-                    use_container_width=True,
-                )
-                if submitted:
-                    res = services.auth.request_password_reset(reset_email)
-                    if res.ok:
-                        render_success_state(res.message)
-                    else:
-                        render_error_state(res.message)
-    else:
-        if st.button(
-            t("nav_dashboard", locale),
-            type="primary",
-            key="welcome_go_dashboard",
-            use_container_width=True,
-        ):
-            navigate_to("dashboard")
 
     render_privacy_banner(locale)
 
