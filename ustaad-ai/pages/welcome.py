@@ -102,7 +102,7 @@ def render() -> None:
                     if res.ok and res.user:
                         set_current_user(res.user)
                         render_success_state(res.message)
-                        navigate_to("dashboard")
+                        navigate_to("welcome")
                     else:
                         render_error_state(res.message)
 

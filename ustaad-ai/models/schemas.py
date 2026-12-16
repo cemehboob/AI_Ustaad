@@ -75,8 +75,8 @@ class BilingualText(BaseModel):
     ur: str
 
     def get(self, locale: Locale | str) -> str:
-        loc = locale.value if isinstance(locale, Locale) else str(locale)
-        return self.ur if loc == "ur" else self.en
+        loc = getattr(locale, "value", str(locale))
+        return self.ur if str(loc).lower() in {"ur", "locale.ur"} else self.en
 
 
 class WorkedExample(BaseModel):
