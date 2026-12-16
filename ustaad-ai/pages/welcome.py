@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_privacy_banner
-from components.language import t
+from components.language import apply_subject_locale, t
 from components.navigation import (
     get_logo_data_uri,
     navigate_to,
@@ -96,6 +96,8 @@ def render() -> None:
             format_func=lambda slug: subj_by_slug[slug]["title"].get(locale),
             key="welcome_subject_selector",
         )
+        if apply_subject_locale(selected_slug):
+            st.rerun()
         sel_subj = subj_by_slug[selected_slug]
         subj_lessons = services.content.list_lessons(
             user, subject_slug=selected_slug, include_unpublished=False

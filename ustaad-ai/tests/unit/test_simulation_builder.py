@@ -24,8 +24,18 @@ def test_simulation_builds_six_scenes_for_all_subjects_and_locales() -> None:
             assert scenes[-1].step == 6
             assert all(s.title and s.body and s.narration for s in scenes)
 
-            html_doc = build_simulation_html(lesson, loc, visual_mode="2.5D")
+            html_doc = build_simulation_html(
+                lesson,
+                loc,
+                visual_mode="2.5D",
+                scene_audio_uris=["data:audio/mpeg;base64,SUQz"] * 6,
+            )
             assert "USTAAD AI 2.5D SIMULATION" in html_doc
             assert ('dir="rtl"' if loc == Locale.UR else 'dir="ltr"') in html_doc
             assert "speechSynthesis" in html_doc
             assert "Export WebM" in html_doc
+            assert 'value="man"' in html_doc
+            assert 'value="woman"' in html_doc
+            assert 'value="girl"' in html_doc
+            assert 'value="boy"' in html_doc
+            assert "data:audio/mpeg;base64,SUQz" in html_doc

@@ -94,9 +94,32 @@ def test_math_solver_renders_only_in_mathematics_section() -> None:
     assert not any("Mathematics Question Solver" in m.value for m in at_en.markdown)
     assert any("Educational Simulation Studio" in m.value for m in at_en.markdown)
 
-    # Urdu lesson -> Simulation Studio IS rendered
+    # Urdu lesson -> auto-switches to Urdu and Simulation Studio IS rendered
     at_ur = AppTest.from_file(str(ROOT / "pages/lesson.py"), default_timeout=15)
     at_ur.session_state["active_lesson_id"] = "urdu-l1-huruf-alfaz"
     at_ur.run()
     assert not at_ur.exception
-    assert any("Educational Simulation Studio" in m.value for m in at_ur.markdown)
+    assert at_ur.session_state["locale"] == "ur"
+    assert any(
+        "تعلیمی سیمولیشن اسٹوڈیو" in m.value or "Educational Simulation Studio" in m.value
+        for m in at_ur.markdown
+    )
+
+
+def test_urdu_and_islamiat_force_urdu_then_other_subject_restores_preference() -> None:
+    at = AppTest.from_file(str(ROOT / "pages/welcome.py"), default_timeout=15)
+    at.run()
+    assert not at.exception
+    assert at.session_state.get("locale", "en") == "en"
+
+    # Selecting Islamiat forces Urdu
+    at.selectbox(key="welcome_subject_selector").set_value("islamiat").run()
+    assert not at.exception
+    assert at.session_state["locale"] == "ur"
+    assert "استاد AI" in at.title[0].value
+
+    # Selecting Science restores user's preferred English
+    at.selectbox(key="welcome_subject_selector").set_value("science").run()
+    assert not at.exception
+    assert at.session_state["locale"] == "en"
+    assert "Ustaad AI" in at.title[0].value

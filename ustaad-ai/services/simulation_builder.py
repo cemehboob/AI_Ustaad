@@ -167,10 +167,17 @@ def build_simulation_html(
     style: str = "process_flow",
     enable_narration: bool = True,
     enable_subtitles: bool = True,
+    scene_audio_uris: list[str | None] | None = None,
 ) -> str:
     """Return a self-contained HTML5/CSS3/JS animated simulation player."""
     scenes = build_lesson_scenes(lesson, locale, style=style)
-    scenes_json = json.dumps([asdict(s) for s in scenes], ensure_ascii=False)
+    audio_list = scene_audio_uris or [None] * len(scenes)
+    scenes_payload = []
+    for idx, s in enumerate(scenes):
+        item = asdict(s)
+        item["audio_uri"] = audio_list[idx] if idx < len(audio_list) else None
+        scenes_payload.append(item)
+    scenes_json = json.dumps(scenes_payload, ensure_ascii=False)
     is_ur = locale == Locale.UR
     direction = "rtl" if is_ur else "ltr"
     lang_code = "ur-PK" if is_ur else "en-US"
@@ -469,9 +476,10 @@ def build_simulation_html(
   <div class="voice-bar">
     <strong style="color:#38BDF8;">VOICE PERSONA:</strong>
     <select class="ctrl-select" id="personaSel">
-      <option value="friendly">Friendly Teacher — Clear, warm classroom explanation</option>
-      <option value="calm">Calm Narrator — Slow, steady pacing</option>
-      <option value="energetic">Energetic Tutor — Upbeat & encouraging</option>
+      <option value="woman">Woman — Clear, warm voice (خاتون)</option>
+      <option value="man">Man — Deep, steady voice (مرد)</option>
+      <option value="girl">Girl — Bright, youthful voice (لڑکی)</option>
+      <option value="boy">Boy — Clear, friendly youth voice (لڑکا)</option>
     </select>
     <button class="ctrl" id="btnReplayVoice">🔊 Replay Step Voice</button>
     <span class="voice-note" id="voiceNote"></span>
@@ -480,6 +488,7 @@ def build_simulation_html(
   <div class="transcript-box" id="transcriptBox"></div>
 </div>
 
+<audio id="sceneAudio" preload="none" style="display:none;"></audio>
 <canvas id="exportCanvas" width="960" height="540" style="display:none;"></canvas>
 
 <script>
@@ -546,26 +555,71 @@ function animateSubtitles(text) {{
   }}, stepMs);
 }}
 
+const sceneAudio = document.getElementById("sceneAudio");
+
+const PERSONA_CONFIG = {{
+  man:   {{ rate: 0.94, pitch: 0.78, audioRate: 0.88, hints: ["male", "man", "daniel", "david", "alex", "rishi", "asad"] }},
+  woman: {{ rate: 0.98, pitch: 1.05, audioRate: 1.00, hints: ["female", "woman", "samantha", "zira", "karen", "veena", "uzma", "aria"] }},
+  girl:  {{ rate: 1.04, pitch: 1.32, audioRate: 1.16, hints: ["female", "girl", "samantha", "ana", "tessa", "victoria"] }},
+  boy:   {{ rate: 1.02, pitch: 1.18, audioRate: 1.08, hints: ["male", "boy", "fred", "junior", "daniel", "ryan"] }},
+}};
+
+function stopAudio() {{
+  try {{
+    sceneAudio.pause();
+    sceneAudio.currentTime = 0;
+  }} catch (e) {{}}
+  if ("speechSynthesis" in window) {{
+    window.speechSynthesis.cancel();
+  }}
+}}
+
 function speakCurrent() {{
-  if (!narrationOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
+  stopAudio();
+  if (!narrationOn) return;
   const s = SCENES[currentIdx];
+  const personaKey = document.getElementById("personaSel").value || "woman";
+  const pCfg = PERSONA_CONFIG[personaKey] || PERSONA_CONFIG.woman;
+
+  // Primary path: real synthesized MP3 audio (guarantees Urdu & English work on every device)
+  if (s.audio_uri) {{
+    sceneAudio.src = s.audio_uri;
+    sceneAudio.preservesPitch = false;
+    sceneAudio.mozPreservesPitch = false;
+    sceneAudio.webkitPreservesPitch = false;
+    sceneAudio.playbackRate = Math.max(0.65, Math.min(1.6, speed * pCfg.audioRate));
+    voiceNote.textContent = "Audio TTS (" + LANG_BADGE + " • " + personaKey + ")";
+    const playPromise = sceneAudio.play();
+    if (playPromise && playPromise.catch) {{
+      playPromise.catch(() => {{
+        voiceNote.textContent = "Click ▶ Play or Replay Step Voice to start audio.";
+      }});
+    }}
+    return;
+  }}
+
+  // Fallback path: browser Web Speech API
+  if (!("speechSynthesis" in window)) {{
+    voiceNote.textContent = "Audio narration unavailable in this browser; subtitles remain active.";
+    return;
+  }}
   const utter = new SpeechSynthesisUtterance(s.narration);
   utter.lang = LANG_CODE;
-  const persona = document.getElementById("personaSel").value;
-  utter.rate = speed * (persona === "calm" ? 0.88 : persona === "energetic" ? 1.08 : 0.98);
-  utter.pitch = persona === "energetic" ? 1.12 : persona === "calm" ? 0.94 : 1.02;
+  utter.rate = Math.max(0.6, Math.min(1.6, speed * pCfg.rate));
+  utter.pitch = pCfg.pitch;
 
   const voices = window.speechSynthesis.getVoices() || [];
   const prefix = LANG_CODE.split("-")[0].toLowerCase();
-  const matched = voices.find(v => (v.lang || "").toLowerCase().startsWith(prefix));
+  const langVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+  let matched = langVoices.find(v => pCfg.hints.some(h => (v.name || "").toLowerCase().includes(h))) || langVoices[0];
+  if (!matched && prefix === "ur") {{
+    matched = voices.find(v => (v.lang || "").toLowerCase().startsWith("hi"));
+  }}
   if (matched) {{
     utter.voice = matched;
-    voiceNote.textContent = "Browser voice: " + matched.name;
-  }} else if (prefix === "ur") {{
-    voiceNote.textContent = "No Urdu TTS voice installed on this device — Urdu subtitles remain active.";
+    voiceNote.textContent = "Browser voice: " + matched.name + " (" + personaKey + ")";
   }} else {{
-    voiceNote.textContent = "";
+    voiceNote.textContent = "Default browser voice (" + personaKey + ")";
   }}
   window.speechSynthesis.speak(utter);
 }}
@@ -620,7 +674,7 @@ document.getElementById("btnPlay").onclick = () => {{
     scheduleNext();
   }} else {{
     clearTimeout(timerId);
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopAudio();
   }}
 }};
 
@@ -646,8 +700,11 @@ document.getElementById("btnNext").onclick = () => {{
 document.getElementById("speedSel").onchange = (e) => {{ speed = parseFloat(e.target.value) || 1.0; }};
 document.getElementById("btnNarration").onclick = () => {{
   narrationOn = !narrationOn;
-  if (!narrationOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (!narrationOn) stopAudio();
   updateToggleButtons();
+}};
+document.getElementById("personaSel").onchange = () => {{
+  if (narrationOn) speakCurrent();
 }};
 document.getElementById("btnSubtitles").onclick = () => {{
   subtitlesOn = !subtitlesOn;

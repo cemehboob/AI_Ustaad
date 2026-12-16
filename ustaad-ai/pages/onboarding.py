@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_privacy_banner, render_success_state
-from components.language import t
+from components.language import apply_subject_locale, t
 from components.navigation import navigate_to, render_shell
 from models.schemas import Locale, QuestionResponseInput, QuestionType
 
@@ -37,6 +37,8 @@ def render() -> None:
         key="onboarding_preferred_subject",
     )
     st.session_state["active_subject_slug"] = chosen_subject
+    if apply_subject_locale(chosen_subject):
+        st.rerun()
 
     st.divider()
     st.subheader(

@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components.feedback import render_empty_state
-from components.language import t
+from components.language import apply_subject_locale, t
 from components.lesson_card import render_lesson_card
 from components.math_solver_ui import render_math_solver_section
 from components.navigation import navigate_to, render_shell
@@ -41,6 +41,8 @@ def render() -> None:
             format_func=lambda s: subject_labels[s],
             key="subjects_filter_subject",
         )
+    if apply_subject_locale(selected_subject):
+        st.rerun()
     with c2:
         levels = ["all", "beginner", "developing", "advancing"]
         level_labels = {

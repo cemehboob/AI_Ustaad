@@ -47,16 +47,55 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 }
 
 
+URDU_FORCED_SUBJECTS: frozenset[str] = frozenset({"urdu", "islamiat"})
+
+
 def get_locale() -> Locale:
     raw = st.session_state.get("locale", Locale.EN.value)
     return Locale.UR if raw == Locale.UR.value else Locale.EN
 
 
-def set_locale(locale: Locale) -> None:
+def get_preferred_locale() -> Locale:
+    raw = st.session_state.get("preferred_locale", st.session_state.get("locale", Locale.EN.value))
+    return Locale.UR if raw == Locale.UR.value else Locale.EN
+
+
+def set_locale(locale: Locale, *, update_preferred: bool = True) -> None:
     """Switch language while preserving active lesson ID, subject, and learner progress."""
     st.session_state["locale"] = locale.value
+    if update_preferred:
+        st.session_state["preferred_locale"] = locale.value
     if "user" in st.session_state and st.session_state["user"] is not None:
         st.session_state["user"].locale = locale
+
+
+def apply_subject_locale(subject_slug: str | None) -> bool:
+    """Force Urdu when Urdu/Islamiat is selected; restore user's preferred language otherwise.
+
+    Returns True if the active locale changed (caller may trigger st.rerun()).
+    """
+    if not subject_slug:
+        return False
+    if "preferred_locale" not in st.session_state:
+        st.session_state["preferred_locale"] = get_locale().value
+    prev_subject = st.session_state.get("_last_subject_for_locale")
+    st.session_state["_last_subject_for_locale"] = subject_slug
+
+    current = get_locale()
+    if subject_slug in URDU_FORCED_SUBJECTS:
+        if current != Locale.UR:
+            set_locale(Locale.UR, update_preferred=False)
+            return True
+        return False
+
+    # Non-Urdu-forced subject: if switching away from a forced subject or subject changed,
+    # restore the user's preferred language.
+    if prev_subject != subject_slug:
+        preferred = get_preferred_locale()
+        if current != preferred:
+            set_locale(preferred, update_preferred=False)
+            return True
+    return False
 
 
 def t(key: str, locale: Locale | None = None) -> str:

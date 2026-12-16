@@ -6,7 +6,14 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from models.schemas import Lesson, Locale
-from services.simulation_builder import build_simulation_html
+from services.simulation_builder import build_lesson_scenes, build_simulation_html
+from services.tts_service import synthesize_mp3_data_uri
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cached_scene_audio(lesson_id: str, locale_code: str, style: str, narrations: tuple[str, ...]) -> list[str | None]:
+    loc = Locale.UR if locale_code == "ur" else Locale.EN
+    return [synthesize_mp3_data_uri(text, loc) for text in narrations]
 
 
 def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
@@ -121,6 +128,16 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         unsafe_allow_html=True,
     )
 
+    scene_audio_uris: list[str | None] | None = None
+    if enable_narration:
+        scenes = build_lesson_scenes(lesson, sim_locale, style=sim_style)
+        scene_audio_uris = _cached_scene_audio(
+            lesson.id,
+            sim_locale.value,
+            sim_style,
+            tuple(s.narration for s in scenes),
+        )
+
     sim_html = build_simulation_html(
         lesson,
         sim_locale,
@@ -128,6 +145,7 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         style=sim_style,
         enable_narration=enable_narration,
         enable_subtitles=enable_subtitles,
+        scene_audio_uris=scene_audio_uris,
     )
     components.html(sim_html, height=690, scrolling=False)
 
