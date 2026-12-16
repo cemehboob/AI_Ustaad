@@ -4,7 +4,27 @@ from __future__ import annotations
 
 from models.schemas import Locale
 from repositories.lessons import LessonRepository
-from services.simulation_builder import build_lesson_scenes, build_simulation_html
+from services.simulation_builder import (
+    build_lesson_scenes,
+    build_simulation_html,
+    detect_visual_simulation_type,
+)
+
+
+def test_visual_simulation_detection_prefers_diagram_over_text() -> None:
+    repo = LessonRepository()
+    photo = repo.get_lesson("biology-l2-photosynthesis")
+    assert photo is not None
+    assert detect_visual_simulation_type(photo) == "photosynthesis"
+    html_en = build_simulation_html(photo, Locale.EN)
+    assert "VISUAL DIAGRAM" in html_en
+    assert "Sunlight" in html_en and "Carbon Dioxide" in html_en and "Oxygen" in html_en and "Sugars" in html_en
+
+    # Purely textual lessons cleanly use textual walkthrough
+    eng = repo.get_lesson("english-l1-daily-sentences")
+    assert eng is not None
+    assert detect_visual_simulation_type(eng) == "text"
+    assert "TEXTUAL WALKTHROUGH" in build_simulation_html(eng, Locale.EN)
 
 
 def test_simulation_builds_six_scenes_for_all_subjects_and_locales() -> None:

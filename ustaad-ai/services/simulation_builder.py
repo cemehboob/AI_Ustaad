@@ -159,6 +159,280 @@ def build_lesson_scenes(
     return scenes
 
 
+def detect_visual_simulation_type(lesson: Lesson) -> str:
+    """Check if a real animated visual/diagrammatic simulation can be built for this lesson.
+
+    Returns a visual simulation key (e.g. 'photosynthesis', 'water_cycle', 'circuit')
+    or 'text' ONLY when no graphical/diagrammatic simulation applies.
+    """
+    lid = lesson.id.lower()
+    haystack = f"{lid} {lesson.title.en.lower()} {lesson.topic_slug.lower()}"
+
+    if "photosynthesis" in haystack or "plant" in haystack:
+        return "photosynthesis"
+    if "water-cycle" in haystack or "water cycle" in haystack or "evaporation" in haystack:
+        return "water_cycle"
+    if "states-of-matter" in haystack or "solid" in haystack and "liquid" in haystack:
+        return "states_of_matter"
+    if "cell" in haystack:
+        return "cell"
+    if "human-body" in haystack or "heart" in haystack or "respiratory" in haystack or "circulatory" in haystack:
+        return "heart_lungs"
+    if "circuit" in haystack or "electricity" in haystack or "ohm" in haystack:
+        return "circuit"
+    if "forces" in haystack or "gravity" in haystack or "friction" in haystack or "motion" in haystack:
+        return "forces_motion"
+    if "light" in haystack or "sound" in haystack or "mirror" in haystack or "wave" in haystack:
+        return "light_sound"
+    if "solar" in haystack or "planet" in haystack:
+        return "solar_system"
+    if "fraction" in haystack:
+        return "fractions"
+    if "place-value" in haystack or "place value" in haystack:
+        return "place_value"
+    return "text"
+
+
+def _build_visual_svg(sim_type: str, is_ur: bool) -> str:
+    """Return an animated, bilingual SVG diagram for the detected simulation type."""
+    if sim_type == "photosynthesis":
+        l_sun = "سورج کی روشنی" if is_ur else "Sunlight"
+        l_co2 = "کاربن ڈائی آکسائیڈ" if is_ur else "Carbon Dioxide (CO₂)"
+        l_h2o = "پانی" if is_ur else "Water (H₂O)"
+        l_o2 = "آکسیجن" if is_ur else "Oxygen (O₂)"
+        l_sug = "گلوکوز / خوراک" if is_ur else "Sugars (Glucose)"
+        l_ttl = "ضیائی تالیف کا عمل" if is_ur else "Process of Photosynthesis"
+        return f"""
+        <svg viewBox="0 0 760 270" class="sim-svg" aria-label="{l_ttl}">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#0C4A6E" stop-opacity="0.10"/>
+            </linearGradient>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="65%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#EA580C" stop-opacity="0.2"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="760" height="210" rx="10" fill="url(#skyGrad)"/>
+          <rect x="0" y="210" width="760" height="60" rx="6" fill="#5C3A21"/>
+          <line x1="0" y1="210" x2="760" y2="210" stroke="#92400E" stroke-width="3"/>
+
+          <!-- Animated Sun -->
+          <g class="vis-part" data-steps="1,2,6">
+            <circle cx="95" cy="58" r="34" fill="url(#sunGrad)" class="pulse-slow"/>
+            <line x1="130" y1="78" x2="295" y2="122" stroke="#FACC15" stroke-width="3" stroke-dasharray="8 6" class="flow-dash"/>
+            <polygon points="295,122 282,113 285,126" fill="#FACC15"/>
+            <text x="95" y="108" text-anchor="middle" fill="#FEF08A" font-size="13" font-weight="700" class="svg-label">{l_sun}</text>
+          </g>
+
+          <!-- Animated CO2 input -->
+          <g class="vis-part" data-steps="1,3,4,6">
+            <circle cx="80" cy="148" r="10" fill="#EF4444"/><circle cx="96" cy="148" r="11" fill="#475569"/><circle cx="112" cy="148" r="10" fill="#EF4444"/>
+            <line x1="132" y1="148" x2="295" y2="148" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5" class="flow-dash"/>
+            <polygon points="295,148 283,142 283,154" fill="#38BDF8"/>
+            <text x="96" y="176" text-anchor="middle" fill="#BAE6FD" font-size="12.5" font-weight="700" class="svg-label">{l_co2}</text>
+          </g>
+
+          <!-- Animated Water from soil to roots -->
+          <g class="vis-part" data-steps="1,3,4,6">
+            <ellipse cx="180" cy="222" rx="46" ry="12" fill="#0284C7" opacity="0.75"/>
+            <path d="M225,224 Q295,232 355,228" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5" class="flow-dash"/>
+            <polygon points="355,228 344,222 344,234" fill="#38BDF8"/>
+            <text x="180" y="254" text-anchor="middle" fill="#7DD3FC" font-size="12.5" font-weight="700" class="svg-label">{l_h2o}</text>
+          </g>
+
+          <!-- Sunflower / Green Plant -->
+          <g class="vis-part" data-steps="1,2,3,4,5,6">
+            <!-- Roots -->
+            <path d="M380,210 C372,226 356,238 345,252 M380,210 C380,230 378,246 375,260 M380,210 C392,226 406,240 418,252" stroke="#D6B28D" stroke-width="3" fill="none"/>
+            <!-- Stem -->
+            <rect x="375" y="96" width="10" height="114" rx="4" fill="#16A34A"/>
+            <!-- Leaves -->
+            <ellipse cx="336" cy="145" rx="42" ry="16" transform="rotate(-18 336 145)" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+            <ellipse cx="424" cy="145" rx="42" ry="16" transform="rotate(18 424 145)" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+            <ellipse cx="344" cy="182" rx="34" ry="13" transform="rotate(-12 344 182)" fill="#16A34A"/>
+            <ellipse cx="416" cy="182" rx="34" ry="13" transform="rotate(12 416 182)" fill="#16A34A"/>
+            <!-- Flower -->
+            <circle cx="380" cy="72" r="28" fill="#FACC15" stroke="#EA580C" stroke-width="3" stroke-dasharray="6 4"/>
+            <circle cx="380" cy="72" r="15" fill="#78350F"/>
+          </g>
+
+          <!-- Animated Oxygen output -->
+          <g class="vis-part" data-steps="1,5,6">
+            <line x1="466" y1="128" x2="600" y2="82" stroke="#34D399" stroke-width="3" stroke-dasharray="6 5" class="flow-dash"/>
+            <polygon points="600,82 586,80 591,92" fill="#34D399"/>
+            <circle cx="634" cy="72" r="11" fill="#34D399"/><circle cx="654" cy="72" r="11" fill="#10B981"/>
+            <text x="644" y="102" text-anchor="middle" fill="#6EE7B7" font-size="13" font-weight="700" class="svg-label">{l_o2}</text>
+          </g>
+
+          <!-- Animated Sugars / Glucose output -->
+          <g class="vis-part" data-steps="1,4,5,6">
+            <line x1="466" y1="158" x2="598" y2="174" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 5" class="flow-dash"/>
+            <polygon points="598,174 587,166 585,178" fill="#FBBF24"/>
+            <rect x="615" y="156" width="24" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="644" y="162" width="24" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="642" y="203" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="700" class="svg-label">{l_sug}</text>
+          </g>
+        </svg>
+        """
+
+    if sim_type == "water_cycle":
+        l_evap = "تبخیر (Evaporation)" if is_ur else "Evaporation"
+        l_cond = "تکثیف (Condensation)" if is_ur else "Condensation"
+        l_prec = "بارش (Precipitation)" if is_ur else "Precipitation"
+        return f"""
+        <svg viewBox="0 0 760 260" class="sim-svg" aria-label="Water Cycle">
+          <rect x="0" y="0" width="760" height="205" rx="10" fill="#0C4A6E" opacity="0.28"/>
+          <rect x="0" y="205" width="760" height="55" rx="6" fill="#0284C7"/>
+          <circle cx="100" cy="54" r="30" fill="#F59E0B" class="pulse-slow"/>
+          <!-- Evaporation -->
+          <g class="vis-part" data-steps="1,2,6">
+            <path d="M180,200 Q165,155 180,115 M225,200 Q210,155 225,115" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5" class="flow-dash"/>
+            <text x="200" y="165" text-anchor="middle" fill="#BAE6FD" font-size="13" font-weight="700" class="svg-label">{l_evap}</text>
+          </g>
+          <!-- Clouds / Condensation -->
+          <g class="vis-part" data-steps="1,3,6">
+            <circle cx="380" cy="68" r="28" fill="#E2E8F0"/><circle cx="415" cy="58" r="34" fill="#F8FAFC"/><circle cx="455" cy="68" r="26" fill="#E2E8F0"/>
+            <text x="418" y="114" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700" class="svg-label">{l_cond}</text>
+          </g>
+          <!-- Rain / Precipitation -->
+          <g class="vis-part" data-steps="1,4,5,6">
+            <line x1="560" y1="100" x2="550" y2="188" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 6" class="flow-dash"/>
+            <line x1="600" y1="100" x2="590" y2="188" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 6" class="flow-dash"/>
+            <line x1="640" y1="100" x2="630" y2="188" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 6" class="flow-dash"/>
+            <text x="600" y="75" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="700" class="svg-label">{l_prec}</text>
+          </g>
+        </svg>
+        """
+
+    if sim_type == "states_of_matter":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="States of Matter">
+          <g class="vis-part" data-steps="1,2,6">
+            <rect x="40" y="45" width="190" height="150" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <text x="135" y="222" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="700" class="svg-label">Solid / ٹھوس</text>
+            <circle cx="95" cy="95" r="14" fill="#38BDF8"/><circle cx="135" cy="95" r="14" fill="#38BDF8"/><circle cx="175" cy="95" r="14" fill="#38BDF8"/>
+            <circle cx="95" cy="135" r="14" fill="#38BDF8"/><circle cx="135" cy="135" r="14" fill="#38BDF8"/><circle cx="175" cy="135" r="14" fill="#38BDF8"/>
+          </g>
+          <g class="vis-part" data-steps="1,3,4,6">
+            <rect x="285" y="45" width="190" height="150" rx="12" fill="#1E293B" stroke="#14B8A6" stroke-width="2"/>
+            <text x="380" y="222" text-anchor="middle" fill="#5EEAD4" font-size="14" font-weight="700" class="svg-label">Liquid / مائع</text>
+            <circle cx="330" cy="130" r="14" fill="#14B8A6" class="pulse-slow"/><circle cx="375" cy="150" r="14" fill="#14B8A6"/>
+            <circle cx="425" cy="136" r="14" fill="#14B8A6" class="pulse-slow"/><circle cx="355" cy="108" r="14" fill="#14B8A6"/>
+            <circle cx="410" cy="102" r="14" fill="#14B8A6"/>
+          </g>
+          <g class="vis-part" data-steps="1,4,5,6">
+            <rect x="530" y="45" width="190" height="150" rx="12" fill="#1E293B" stroke="#FACC15" stroke-width="2"/>
+            <text x="625" y="222" text-anchor="middle" fill="#FDE047" font-size="14" font-weight="700" class="svg-label">Gas / گیس</text>
+            <circle cx="570" cy="80" r="12" fill="#FACC15" class="pulse-slow"/><circle cx="675" cy="75" r="12" fill="#FACC15"/>
+            <circle cx="625" cy="125" r="12" fill="#FACC15" class="pulse-slow"/><circle cx="575" cy="165" r="12" fill="#FACC15"/>
+            <circle cx="685" cy="160" r="12" fill="#FACC15" class="pulse-slow"/>
+          </g>
+        </svg>
+        """
+
+    if sim_type == "cell":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Plant Cell Diagram">
+          <rect x="190" y="25" width="380" height="200" rx="28" fill="#14532D" stroke="#22C55E" stroke-width="6"/>
+          <rect x="206" y="40" width="348" height="170" rx="20" fill="#166534" stroke="#86EFAC" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="320" cy="122" r="38" fill="#7C3AED" stroke="#C4B5FD" stroke-width="3" class="pulse-slow"/>
+          <ellipse cx="465" cy="92" rx="34" ry="16" fill="#22C55E" stroke="#BBF7D0" stroke-width="2"/>
+          <ellipse cx="465" cy="155" rx="34" ry="16" fill="#22C55E" stroke="#BBF7D0" stroke-width="2"/>
+          <text x="320" y="126" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="svg-label">Nucleus</text>
+          <text x="465" y="96" text-anchor="middle" fill="#052E16" font-size="11" font-weight="700" class="svg-label">Chloroplast</text>
+          <text x="95" y="65" fill="#86EFAC" font-size="13" font-weight="700" class="svg-label">Cell Wall →</text>
+          <text x="600" y="195" fill="#BAE6FD" font-size="13" font-weight="700" class="svg-label">← Cytoplasm</text>
+        </svg>
+        """
+
+    if sim_type == "circuit":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Electric Circuit">
+          <rect x="150" y="50" width="460" height="150" rx="18" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="10 6" class="flow-dash"/>
+          <rect x="120" y="95" width="60" height="60" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+          <text x="150" y="130" text-anchor="middle" fill="#38BDF8" font-size="13" font-weight="700" class="svg-label">Battery</text>
+          <circle cx="610" cy="125" r="34" fill="#FACC15" stroke="#FEF08A" stroke-width="4" class="pulse-slow"/>
+          <text x="610" y="130" text-anchor="middle" fill="#78350F" font-size="13" font-weight="700" class="svg-label">Bulb</text>
+          <rect x="335" y="34" width="90" height="30" rx="8" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>
+          <text x="380" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" class="svg-label">Switch ON</text>
+          <text x="380" y="226" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="700" class="svg-label">V = I × R (Closed Circuit / بند سرکٹ)</text>
+        </svg>
+        """
+
+    if sim_type == "solar_system":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Solar System">
+          <circle cx="95" cy="125" r="42" fill="#F59E0B" stroke="#FEF08A" stroke-width="4" class="pulse-slow"/>
+          <text x="95" y="186" text-anchor="middle" fill="#FEF08A" font-size="12" font-weight="700" class="svg-label">Sun / سورج</text>
+          <circle cx="195" cy="125" r="8" fill="#94A3B8"/><text x="195" y="152" text-anchor="middle" fill="#CBD5E1" font-size="11" class="svg-label">Mercury</text>
+          <circle cx="265" cy="125" r="12" fill="#D97706"/><text x="265" y="156" text-anchor="middle" fill="#FDE68A" font-size="11" class="svg-label">Venus</text>
+          <circle cx="345" cy="125" r="14" fill="#0284C7" stroke="#34D399" stroke-width="2"/><text x="345" y="160" text-anchor="middle" fill="#7DD3FC" font-size="12" font-weight="700" class="svg-label">Earth / زمین</text>
+          <circle cx="425" cy="125" r="10" fill="#DC2626"/><text x="425" y="154" text-anchor="middle" fill="#FCA5A5" font-size="11" class="svg-label">Mars</text>
+          <circle cx="535" cy="125" r="28" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/><text x="535" y="174" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="700" class="svg-label">Jupiter</text>
+          <ellipse cx="660" cy="125" rx="34" ry="10" fill="none" stroke="#FDE047" stroke-width="3"/>
+          <circle cx="660" cy="125" r="20" fill="#EAB308"/><text x="660" y="170" text-anchor="middle" fill="#FEF08A" font-size="11" class="svg-label">Saturn</text>
+        </svg>
+        """
+
+    if sim_type == "fractions":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Fractions Visual">
+          <circle cx="220" cy="125" r="78" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+          <path d="M220,125 L220,47 A78,78 0 0,1 298,125 Z" fill="#14B8A6"/>
+          <path d="M220,125 L298,125 A78,78 0 0,1 220,203 Z" fill="#0D9488"/>
+          <line x1="220" y1="47" x2="220" y2="203" stroke="#F8FAFC" stroke-width="2"/>
+          <line x1="142" y1="125" x2="298" y2="125" stroke="#F8FAFC" stroke-width="2"/>
+          <text x="220" y="232" text-anchor="middle" fill="#5EEAD4" font-size="14" font-weight="700" class="svg-label">2/4 = 1/2 (Half / آدھا)</text>
+          <rect x="420" y="90" width="260" height="44" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="420" y="90" width="65" height="44" rx="6" fill="#0F766E"/>
+          <rect x="485" y="90" width="130" height="44" fill="#D97706"/>
+          <text x="550" y="164" text-anchor="middle" fill="#FDE68A" font-size="14" font-weight="700" class="svg-label">1/4 + 2/4 = 3/4</text>
+        </svg>
+        """
+
+    if sim_type == "place_value":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Place Value">
+          <rect x="60" y="45" width="180" height="140" rx="12" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>
+          <text x="150" y="108" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="800">300</text>
+          <text x="150" y="146" text-anchor="middle" fill="#CCFBF1" font-size="14" class="svg-label">3 Hundreds / سینکڑے</text>
+          <rect x="290" y="70" width="180" height="115" rx="12" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+          <text x="380" y="126" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="800">20</text>
+          <text x="380" y="158" text-anchor="middle" fill="#E0F2FE" font-size="14" class="svg-label">2 Tens / دہائیاں</text>
+          <rect x="520" y="95" width="180" height="90" rx="12" fill="#D97706" stroke="#FDE68A" stroke-width="2"/>
+          <text x="610" y="142" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="800">6</text>
+          <text x="610" y="170" text-anchor="middle" fill="#FEF3C7" font-size="14" class="svg-label">6 Ones / اکائیاں</text>
+          <text x="380" y="226" text-anchor="middle" fill="#FACC15" font-size="15" font-weight="700" class="svg-label">300 + 20 + 6 = 326 PKR</text>
+        </svg>
+        """
+
+    if sim_type == "heart_lungs":
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Heart and Lungs">
+          <ellipse cx="250" cy="120" rx="75" ry="70" fill="#0284C7" opacity="0.45" stroke="#38BDF8" stroke-width="3" class="pulse-slow"/>
+          <text x="250" y="125" text-anchor="middle" fill="#E0F2FE" font-size="15" font-weight="700" class="svg-label">Lungs / پھیپھڑے (O₂)</text>
+          <path d="M330,105 L440,105" stroke="#34D399" stroke-width="4" stroke-dasharray="8 5" class="flow-dash"/>
+          <path d="M440,145 L330,145" stroke="#F87171" stroke-width="4" stroke-dasharray="8 5" class="flow-dash"/>
+          <circle cx="515" cy="125" r="56" fill="#DC2626" stroke="#FCA5A5" stroke-width="3" class="pulse-slow"/>
+          <text x="515" y="130" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700" class="svg-label">Heart / دل</text>
+        </svg>
+        """
+
+    if sim_type in {"forces_motion", "light_sound"}:
+        return """
+        <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Physics Waves and Motion">
+          <path d="M50,130 Q120,40 190,130 T330,130 T470,130 T610,130 T710,130" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10 6" class="flow-dash"/>
+          <line x1="50" y1="130" x2="710" y2="130" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="380" y="218" text-anchor="middle" fill="#FDE68A" font-size="14" font-weight="700" class="svg-label">Motion, Force & Wave Propagation</text>
+        </svg>
+        """
+
+    return ""
+
+
 def build_simulation_html(
     lesson: Lesson,
     locale: Locale,
@@ -185,6 +459,9 @@ def build_simulation_html(
     subject_upper = html.escape(lesson.subject_slug.upper())
     style_label = html.escape(style.replace("_", " "))
     mode_safe = visual_mode if visual_mode in {"2D", "2.5D", "3D"} else "2.5D"
+    visual_sim_type = detect_visual_simulation_type(lesson)
+    visual_svg = _build_visual_svg(visual_sim_type, is_ur)
+    sim_kind_badge = "VISUAL DIAGRAM" if visual_sim_type != "text" else "TEXTUAL WALKTHROUGH"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang_code}" dir="{direction}">
@@ -298,6 +575,38 @@ def build_simulation_html(
     background: #0F766E;
     border-color: #2DD4BF;
     color: #FFFFFF;
+  }}
+  .sim-svg {{
+    width: 100%;
+    max-width: 760px;
+    height: 245px;
+    display: block;
+    margin: 0 auto;
+  }}
+  @keyframes dashFlow {{
+    to {{ stroke-dashoffset: -42; }}
+  }}
+  @keyframes pulseSlow {{
+    0%, 100% {{ transform: scale(1); opacity: 0.92; }}
+    50% {{ transform: scale(1.06); opacity: 1; }}
+  }}
+  .flow-dash {{
+    animation: dashFlow 1.6s linear infinite;
+  }}
+  .pulse-slow {{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseSlow 2.6s ease-in-out infinite;
+  }}
+  .vis-part {{
+    transition: opacity 0.35s ease, filter 0.35s ease;
+  }}
+  .vis-part.dimmed {{
+    opacity: 0.28;
+  }}
+  .vis-part.focused {{
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
   }}
   .scene-card {{
     max-width: 780px;
@@ -431,7 +740,7 @@ def build_simulation_html(
 <div class="studio-shell mode-{mode_safe.replace('.', '').lower()}" id="studioShell">
   <div class="stage-header">
     <div class="meta-top" id="metaTop">USTAAD AI {mode_safe} SIMULATION • {subject_upper} • SCENE 1/{len(scenes)}</div>
-    <div class="meta-right" id="metaRight">{mode_safe} • {lang_badge} • {style_label}</div>
+    <div class="meta-right" id="metaRight">{sim_kind_badge} • {mode_safe} • {lang_badge} • {style_label}</div>
   </div>
   <div class="stage-title" id="stageTitle"></div>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -439,10 +748,7 @@ def build_simulation_html(
   <div class="canvas-area">
     <div class="stepper" id="stepper"></div>
     <div class="scene-card" id="sceneCard">
-      <div class="scene-tag" id="sceneTag"></div>
-      <h2 class="scene-heading" id="sceneHeading"></h2>
-      <p class="scene-body" id="sceneBody"></p>
-      <span class="scene-pill" id="scenePill"></span>
+      {visual_svg if visual_svg else '<div class="scene-tag" id="sceneTag"></div><h2 class="scene-heading" id="sceneHeading"></h2><p class="scene-body" id="sceneBody"></p><span class="scene-pill" id="scenePill"></span>'}
     </div>
     <div class="subtitle-box" id="subtitleBox"></div>
   </div>
@@ -538,8 +844,11 @@ function updateToggleButtons() {{
   document.getElementById("btnSubtitles").className = "ctrl" + (subtitlesOn ? " active-amber" : "");
   document.getElementById("btnLabels").className = "ctrl" + (labelsOn ? " active-amber" : "");
   subtitleBox.style.display = subtitlesOn ? "block" : "none";
-  sceneTag.style.display = labelsOn ? "block" : "none";
-  scenePill.style.display = labelsOn ? "inline-block" : "none";
+  if (sceneTag) sceneTag.style.display = labelsOn ? "block" : "none";
+  if (scenePill) scenePill.style.display = labelsOn ? "inline-block" : "none";
+  document.querySelectorAll(".svg-label").forEach(el => {{
+    el.style.display = labelsOn ? "block" : "none";
+  }});
 }}
 
 function animateSubtitles(text) {{
@@ -628,11 +937,23 @@ function renderScene(speak = false) {{
   const s = SCENES[currentIdx];
   stageTitle.textContent = s.title;
   progressFill.style.width = ((s.step / s.total) * 100) + "%";
-  sceneTag.textContent = s.tag;
-  sceneHeading.textContent = s.title;
-  sceneBody.textContent = s.body;
-  scenePill.textContent = s.badge;
+  if (sceneTag) sceneTag.textContent = s.tag;
+  if (sceneHeading) sceneHeading.textContent = s.title;
+  if (sceneBody) sceneBody.textContent = s.body;
+  if (scenePill) scenePill.textContent = s.badge;
   transcriptBox.innerHTML = "<strong style='color:#38BDF8;'>STEP " + s.step + " VOICE-OVER (" + LANG_BADGE + "):</strong> " + s.narration;
+
+  // Synchronize animated visual diagram parts with the active step (1..6)
+  document.querySelectorAll(".vis-part").forEach(part => {{
+    const stepsAttr = (part.getAttribute("data-steps") || "").split(",");
+    if (stepsAttr.includes(String(s.step))) {{
+      part.classList.remove("dimmed");
+      part.classList.add("focused");
+    }} else {{
+      part.classList.remove("focused");
+      part.classList.add("dimmed");
+    }}
+  }});
 
   stepper.innerHTML = "";
   SCENES.forEach((sc, idx) => {{
