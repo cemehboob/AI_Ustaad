@@ -174,6 +174,8 @@ def open_auth_dialog(locale: Locale, notice: str | None = None) -> None:
                 res = services.auth.sign_in(email, password)
                 if res.ok and res.user:
                     set_current_user(res.user)
+                    st.session_state.pop("_auth_gate_redirect", None)
+                    st.session_state["_post_login_go_welcome"] = True
                     st.rerun()
                 else:
                     render_error_state(res.message)
@@ -205,6 +207,8 @@ def open_auth_dialog(locale: Locale, notice: str | None = None) -> None:
                 if res.ok:
                     if res.user:
                         set_current_user(res.user)
+                        st.session_state.pop("_auth_gate_redirect", None)
+                        st.session_state["_post_login_go_welcome"] = True
                         st.rerun()
                     else:
                         render_success_state(res.message)
@@ -229,6 +233,9 @@ def open_auth_dialog(locale: Locale, notice: str | None = None) -> None:
 
 def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Locale]:
     """Render shared bilingual RTL CSS, single top header bar (Language + Theme + Sign In), and sidebar."""
+    if st.session_state.pop("_post_login_go_welcome", False) and active_page != "welcome":
+        navigate_to("welcome")
+
     services = get_services()
     user = get_current_user()
     locale = get_locale()
@@ -350,7 +357,11 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
             open_auth_dialog(locale, notice=gate_msg)
         st.stop()
 
-    if active_page == "welcome" and st.session_state.pop("_auth_gate_redirect", False):
+    if (
+        active_page == "welcome"
+        and user.is_guest
+        and st.session_state.pop("_auth_gate_redirect", False)
+    ):
         redirect_msg = (
             "جاری رکھنے کے لیے براہِ کرم لاگ ان کریں یا مفت طالب علم اکاؤنٹ بنائیں۔"
             if locale == Locale.UR
