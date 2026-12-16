@@ -226,6 +226,42 @@ def inject_accessible_css(
         else "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }"
     )
 
+    is_dark = prefs.high_contrast or (theme_key or get_theme()) == "midnight_slate"
+    btn_hover_bg = "#273549" if is_dark else "#F1F5F9"
+    dark_overrides_css = (
+        f"""
+        [data-testid="stHeader"] {{
+            background-color: {bg_color} !important;
+        }}
+        [data-testid="stAlert"] {{
+            background-color: {card_bg} !important;
+            border: 1px solid {border_color} !important;
+            color: {fg_color} !important;
+        }}
+        [data-testid="stAlert"] p, [data-testid="stAlert"] span {{
+            color: {fg_color} !important;
+        }}
+        [data-baseweb="select"] > div,
+        [data-baseweb="input"] > div,
+        [data-baseweb="textarea"] > div {{
+            background-color: {card_bg} !important;
+            color: {fg_color} !important;
+            border-color: {border_color} !important;
+        }}
+        [data-baseweb="select"] span,
+        [data-baseweb="select"] svg {{
+            color: {fg_color} !important;
+            fill: {fg_color} !important;
+        }}
+        """
+        if is_dark
+        else f"""
+        [data-testid="stHeader"] {{
+            background-color: {bg_color} !important;
+        }}
+        """
+    )
+
     st.markdown(
         f"""
         <style>
@@ -270,7 +306,22 @@ def inject_accessible_css(
             font-size: 0.88rem;
             font-weight: 600;
             line-height: 1.25;
-            border: 1.5px solid {accent_color};
+            background-color: {card_bg} !important;
+            color: {fg_color} !important;
+            border: 1.5px solid {accent_color} !important;
+        }}
+        .stButton > button p,
+        .stButton > button span,
+        .stFormSubmitButton > button p,
+        .stFormSubmitButton > button span,
+        .stDownloadButton > button p,
+        .stDownloadButton > button span {{
+            color: {fg_color} !important;
+        }}
+        .stButton > button:hover,
+        .stFormSubmitButton > button:hover,
+        .stDownloadButton > button:hover {{
+            background-color: {btn_hover_bg} !important;
         }}
         [data-testid="stSidebar"] .stButton > button {{
             min-height: 34px;
@@ -284,9 +335,16 @@ def inject_accessible_css(
         }}
         .stButton > button[kind="primary"],
         .stFormSubmitButton > button[kind="primary"] {{
-            background-color: {accent_color};
-            color: #FFFFFF;
+            background-color: {accent_color} !important;
+            color: #FFFFFF !important;
         }}
+        .stButton > button[kind="primary"] p,
+        .stButton > button[kind="primary"] span,
+        .stFormSubmitButton > button[kind="primary"] p,
+        .stFormSubmitButton > button[kind="primary"] span {{
+            color: #FFFFFF !important;
+        }}
+        {dark_overrides_css}
         .stButton > button:focus-visible, input:focus-visible, textarea:focus-visible {{
             outline: 3px solid #D97706 !important;
             outline-offset: 2px !important;
