@@ -397,6 +397,24 @@ def inject_accessible_css(
         .stDownloadButton > button:hover {{
             background-color: {btn_hover_bg} !important;
         }}
+        .stButton > button[kind="tertiary"] {{
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0.1rem 0.25rem !important;
+            min-height: 28px !important;
+            height: auto !important;
+            color: {accent_color} !important;
+            text-decoration: underline;
+            font-weight: 600;
+        }}
+        .stButton > button[kind="tertiary"] p,
+        .stButton > button[kind="tertiary"] span {{
+            color: {accent_color} !important;
+        }}
+        .stButton > button[kind="tertiary"]:hover {{
+            background-color: transparent !important;
+            opacity: 0.8;
+        }}
         [data-testid="stSidebar"] .stButton > button {{
             min-height: 34px;
             padding: 0.22rem 0.68rem;

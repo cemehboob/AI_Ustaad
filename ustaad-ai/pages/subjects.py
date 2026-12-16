@@ -51,12 +51,17 @@ def render() -> None:
             "developing": t("level_developing", locale),
             "advancing": t("level_advancing", locale),
         }
+        default_lvl = st.session_state.get("active_level_slug", "all")
+        if default_lvl not in levels:
+            default_lvl = "all"
         selected_level = st.selectbox(
             "سطح" if locale == Locale.UR else "Level",
             options=levels,
+            index=levels.index(default_lvl),
             format_func=lambda lv: level_labels[lv],
             key="subjects_filter_level",
         )
+        st.session_state["active_level_slug"] = selected_level
 
     lessons = services.content.list_lessons(
         user,

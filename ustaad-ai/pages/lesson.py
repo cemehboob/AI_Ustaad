@@ -30,9 +30,18 @@ def render() -> None:
     if apply_subject_locale(lesson.subject_slug):
         st.rerun()
 
-    st.caption(
-        f"{lesson.subject_slug.upper()} • {t(f'level_{lesson.level_slug}', locale)} • v{lesson.version}"
-    )
+    # Clickable breadcrumb hyperlink to return directly to this Subject & Level
+    level_text = t(f"level_{lesson.level_slug}", locale)
+    breadcrumb_label = f"{lesson.subject_slug.replace('_', ' ').upper()} • {level_text} • v{lesson.version}"
+    if st.button(
+        breadcrumb_label,
+        key=f"lesson_breadcrumb_{lesson.id}",
+        type="tertiary",
+        icon=":material/arrow_back:",
+        help="Return to Subjects & Lessons filtered to this subject and level",
+    ):
+        st.session_state["active_level_slug"] = lesson.level_slug
+        navigate_to("subjects", subject_slug=lesson.subject_slug)
     st.title(lesson.title.get(locale))
 
     # Bookmark button for signed-in students
@@ -109,13 +118,13 @@ def render() -> None:
         ):
             navigate_to("tutor", lesson_id=lesson.id)
 
-    if lesson.subject_slug == "math":
-        st.divider()
-        render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
-
     st.divider()
     render_lesson_visual_demo(lesson, locale)
     render_simulation_studio(lesson, locale)
+
+    if lesson.subject_slug == "math":
+        st.divider()
+        render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
 
 
 if __name__ == "__main__":
