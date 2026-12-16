@@ -30,7 +30,7 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         )
         st.caption(
             f"{'آپ کے محفوظ سبق سے تیار کردہ انٹرایکٹو اینیمیٹڈ مظاہرہ' if locale == Locale.UR else 'Interactive animated demonstration generated from your saved lesson'} "
-            f"({lesson.subject_slug.title()} · {lesson.title.get(locale)}) • 0 AI tokens"
+            f"({lesson.subject_slug.title()} · {lesson.title.get(locale)})"
         )
     with h2:
         toggle_label = "Hide Studio" if st.session_state[show_key] else "Show Studio"

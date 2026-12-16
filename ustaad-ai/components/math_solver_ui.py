@@ -36,7 +36,7 @@ def _set_example(example_text: str, state_key: str) -> None:
 
 
 def _render_simulation(sol: MathSolution, key_prefix: str) -> None:
-    st.markdown("#### Interactive Simulation *(0 AI tokens on interaction)*")
+    st.markdown("#### Interactive Simulation")
 
     if sol.category == "linear":
         c1, c2, c3 = st.columns(3)
@@ -155,9 +155,9 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
         else "Mathematics Question Solver & Interactive Simulation"
     )
     subtitle = (
-        "کوئی بھی ریاضی سوال لکھیں، اپ لوڈ کریں یا اسکین کریں ← درستگی کی تصدیق ← مرحلہ وار حل ← انٹرایکٹو سیمولیشن (0 AI ٹوکنز)۔"
+        "کوئی بھی ریاضی سوال لکھیں، اپ لوڈ کریں یا اسکین کریں ← درستگی کی تصدیق ← مرحلہ وار حل ← انٹرایکٹو سیمولیشن۔"
         if locale == Locale.UR
-        else "Enter, upload, or scan any math question → independently validate accuracy → view step-by-step solution → explore an interactive simulation (0 AI tokens on interaction)."
+        else "Enter, upload, or scan any math question → independently validate accuracy → view step-by-step solution → explore an interactive simulation."
     )
 
     with st.container(border=True):
@@ -208,7 +208,7 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
                     st.image(uploaded, caption="Uploaded math question (kept in session only)", width=360)
                 else:
                     st.info(f"Uploaded PDF: `{uploaded.name}`")
-                st.caption("Type or confirm the math expression below so the deterministic solver can validate it with 0 AI tokens.")
+                st.caption("Type or confirm the math expression below so the solver can validate and solve it.")
 
         elif mode == "camera":
             st.caption("Privacy notice: Camera snapshots stay in your current session only and are never saved to any database.")
