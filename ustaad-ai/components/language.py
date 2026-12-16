@@ -254,20 +254,36 @@ def inject_accessible_css(
         }}
         .block-container {{
             max-width: 980px;
-            padding: 3.4rem 0.9rem 2.5rem 0.9rem;
+            padding: 3.2rem 0.9rem 2rem 0.9rem;
         }}
         input, textarea, select {{
             unicode-bidi: plaintext;
-            min-height: 44px;
+            min-height: 36px;
         }}
-        .stButton > button {{
-            min-height: 42px;
-            padding: 0.45rem 0.9rem;
-            border-radius: 10px;
+        .stButton > button,
+        .stFormSubmitButton > button,
+        .stDownloadButton > button {{
+            min-height: 36px;
+            height: auto;
+            padding: 0.28rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
             font-weight: 600;
+            line-height: 1.25;
             border: 1.5px solid {accent_color};
         }}
-        .stButton > button[kind="primary"] {{
+        [data-testid="stSidebar"] .stButton > button {{
+            min-height: 34px;
+            padding: 0.22rem 0.68rem;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            justify-content: flex-start;
+        }}
+        [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{
+            gap: 0.38rem;
+        }}
+        .stButton > button[kind="primary"],
+        .stFormSubmitButton > button[kind="primary"] {{
             background-color: {accent_color};
             color: #FFFFFF;
         }}
@@ -278,21 +294,22 @@ def inject_accessible_css(
         .ustaad-card {{
             background: {card_bg};
             border: 1px solid {border_color};
-            border-radius: 12px;
-            padding: 1rem 1.1rem;
-            margin-bottom: 0.9rem;
+            border-radius: 10px;
+            padding: 0.8rem 0.95rem;
+            margin-bottom: 0.65rem;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
         }}
         .ustaad-subject-card {{
-            min-height: 225px;
+            min-height: 185px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }}
         .ustaad-subject-card h4 {{
-            margin: 0 0 0.5rem 0;
-            min-height: 3.1rem;
-            line-height: 1.35;
+            margin: 0 0 0.4rem 0;
+            min-height: 2.7rem;
+            font-size: 1.02rem;
+            line-height: 1.3;
         }}
         .ustaad-subject-card p {{
             margin: 0;
