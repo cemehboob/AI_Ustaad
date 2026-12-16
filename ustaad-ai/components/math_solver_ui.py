@@ -171,25 +171,28 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
         # 3 input mode buttons matching the reference UI
         m1, m2, m3 = st.columns(3)
         if m1.button(
-            "🧮 Enter Question Manually",
+            "Enter Question Manually",
             key=f"{key_prefix}_btn_manual",
             type="primary" if st.session_state[mode_key] == "manual" else "secondary",
+            icon=":material/calculate:",
             use_container_width=True,
         ):
             st.session_state[mode_key] = "manual"
             st.rerun()
         if m2.button(
-            "📤 Upload Question (PDF / Image)",
+            "Upload Question (PDF / Image)",
             key=f"{key_prefix}_btn_upload",
             type="primary" if st.session_state[mode_key] == "upload" else "secondary",
+            icon=":material/upload_file:",
             use_container_width=True,
         ):
             st.session_state[mode_key] = "upload"
             st.rerun()
         if m3.button(
-            "📷 Scan Question Using Camera",
+            "Scan Question Using Camera",
             key=f"{key_prefix}_btn_camera",
             type="primary" if st.session_state[mode_key] == "camera" else "secondary",
+            icon=":material/photo_camera:",
             use_container_width=True,
         ):
             st.session_state[mode_key] = "camera"
@@ -259,9 +262,10 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
 
         _, btn_col = st.columns([2, 1])
         if btn_col.button(
-            "✨ Validate & Solve Question",
+            "Validate & Solve Question",
             key=f"{key_prefix}_solve_btn",
             type="primary",
+            icon=":material/auto_awesome:",
             use_container_width=True,
         ):
             st.session_state[result_key] = solve_math_question(st.session_state[input_key])

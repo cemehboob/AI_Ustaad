@@ -47,6 +47,7 @@ def render() -> None:
         save_btn = st.form_submit_button(
             "ترتیبات محفوظ کریں" if locale == Locale.UR else "Save Preferences",
             type="primary",
+            icon=":material/save:",
             use_container_width=True,
         )
         if save_btn:
@@ -102,6 +103,7 @@ def render() -> None:
         )
         send_report = st.form_submit_button(
             "رپورٹ بھیجیں" if locale == Locale.UR else "Submit Safety Report",
+            icon=":material/flag:",
             use_container_width=True,
         )
         if send_report:
@@ -129,6 +131,7 @@ def render() -> None:
         if st.button(
             "Request Account Deletion",
             key="prof_delete_request_btn",
+            icon=":material/delete_forever:",
             use_container_width=True,
         ):
             services.profile_repo.request_account_deletion(user, user.user_id)

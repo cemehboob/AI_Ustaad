@@ -43,7 +43,8 @@ def render() -> None:
             if locale == Locale.UR
             else ("Remove Bookmark" if is_bm else "Bookmark Lesson")
         )
-        if st.button(bm_label, key=f"bm_toggle_{lesson.id}"):
+        bm_icon = ":material/bookmark_remove:" if is_bm else ":material/bookmark_add:"
+        if st.button(bm_label, key=f"bm_toggle_{lesson.id}", icon=bm_icon):
             added = services.progress.toggle_bookmark(user, lesson.id)
             render_success_state("Bookmark saved." if added else "Bookmark removed.")
             st.rerun()
@@ -94,6 +95,7 @@ def render() -> None:
             t("start_practice", locale),
             type="primary",
             key="lesson_start_practice",
+            icon=":material/quiz:",
             use_container_width=True,
         ):
             navigate_to("practice", lesson_id=lesson.id)
@@ -101,6 +103,7 @@ def render() -> None:
         if st.button(
             t("ask_ustaad", locale),
             key="lesson_ask_ustaad",
+            icon=":material/smart_toy:",
             use_container_width=True,
         ):
             navigate_to("tutor", lesson_id=lesson.id)

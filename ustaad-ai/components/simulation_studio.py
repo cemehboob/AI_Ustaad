@@ -34,7 +34,17 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         )
     with h2:
         toggle_label = "Hide Studio" if st.session_state[show_key] else "Show Studio"
-        if st.button(toggle_label, key=f"sim_toggle_{lesson.id}", use_container_width=True):
+        toggle_icon = (
+            ":material/visibility_off:"
+            if st.session_state[show_key]
+            else ":material/visibility:"
+        )
+        if st.button(
+            toggle_label,
+            key=f"sim_toggle_{lesson.id}",
+            icon=toggle_icon,
+            use_container_width=True,
+        ):
             st.session_state[show_key] = not st.session_state[show_key]
             st.rerun()
 
@@ -95,9 +105,10 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
             )
         with c_gen:
             if st.button(
-                "✨ Generate Simulation",
+                "Generate Simulation",
                 key=f"sim_gen_btn_{lesson.id}",
                 type="primary",
+                icon=":material/auto_awesome:",
                 use_container_width=True,
             ):
                 st.session_state[generated_key] = True
@@ -121,9 +132,10 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
     components.html(sim_html, height=690, scrolling=False)
 
     st.download_button(
-        label="📥 Download Offline Simulation (HTML)",
+        label="Download Offline Simulation (HTML)",
         data=sim_html.encode("utf-8"),
         file_name=f"ustaad_ai_{lesson.id}_{sim_locale.value}.html",
         mime="text/html",
+        icon=":material/download:",
         key=f"sim_dl_{lesson.id}",
     )

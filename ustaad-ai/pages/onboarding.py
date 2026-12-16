@@ -97,6 +97,7 @@ def render() -> None:
         submitted = st.form_submit_button(
             "تشخیصی نتیجہ دیکھیں" if locale == Locale.UR else "See Suggested Starting Level",
             type="primary",
+            icon=":material/fact_check:",
             use_container_width=True,
         )
         if submitted:
@@ -126,6 +127,7 @@ def render() -> None:
             else "Start Recommended Lesson",
             type="primary",
             key="diag_start_rec",
+            icon=":material/play_arrow:",
             use_container_width=True,
         ):
             navigate_to("lesson", lesson_id=rec_id)
@@ -135,6 +137,7 @@ def render() -> None:
         if locale == Locale.UR
         else "Skip Diagnostic & Go to Dashboard",
         key="onboarding_skip_btn",
+        icon=":material/skip_next:",
         use_container_width=True,
     ):
         navigate_to("dashboard")

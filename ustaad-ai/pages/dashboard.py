@@ -57,6 +57,7 @@ def render() -> None:
             t("open_lesson", locale),
             type="primary",
             key="dash_open_rec",
+            icon=":material/play_arrow:",
             use_container_width=True,
         ):
             navigate_to("lesson", lesson_id=rec.lesson_id, subject_slug=rec.subject_slug)
@@ -92,6 +93,7 @@ def render() -> None:
             if st.button(
                 t("nav_subjects", locale),
                 key=f"dash_subj_{subj['slug']}",
+                icon=":material/library_books:",
                 use_container_width=True,
             ):
                 navigate_to("subjects", subject_slug=subj["slug"])

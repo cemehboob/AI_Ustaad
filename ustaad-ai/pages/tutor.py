@@ -73,6 +73,7 @@ def render() -> None:
             ask_btn = st.form_submit_button(
                 "مدد حاصل کریں" if locale == Locale.UR else "Ask Ustaad",
                 type="primary",
+                icon=":material/send:",
                 use_container_width=True,
             )
             if ask_btn:
@@ -130,6 +131,7 @@ def render() -> None:
                 if locale == Locale.UR
                 else "Get Advisory AI Feedback",
                 type="primary",
+                icon=":material/rate_review:",
                 use_container_width=True,
             )
             if eval_btn:

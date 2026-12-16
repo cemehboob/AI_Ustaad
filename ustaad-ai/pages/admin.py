@@ -61,20 +61,20 @@ def render() -> None:
                 with c2:
                     b1, b2, b3 = st.columns(3)
                     if lesson.status != ContentStatus.PUBLISHED:
-                        if b1.button("Publish", key=f"adm_pub_{lesson.id}"):
+                        if b1.button("Publish", key=f"adm_pub_{lesson.id}", icon=":material/publish:"):
                             services.content.set_lesson_status(
                                 user, lesson.id, ContentStatus.PUBLISHED
                             )
                             render_success_state(f"Published {lesson.id}")
                             st.rerun()
                     else:
-                        if b1.button("Unpublish", key=f"adm_unpub_{lesson.id}"):
+                        if b1.button("Unpublish", key=f"adm_unpub_{lesson.id}", icon=":material/unpublished:"):
                             services.content.set_lesson_status(
                                 user, lesson.id, ContentStatus.DRAFT
                             )
                             render_success_state(f"Moved {lesson.id} to draft")
                             st.rerun()
-                    if b2.button("Archive", key=f"adm_arch_{lesson.id}"):
+                    if b2.button("Archive", key=f"adm_arch_{lesson.id}", icon=":material/archive:"):
                         services.content.set_lesson_status(
                             user, lesson.id, ContentStatus.ARCHIVED
                         )
@@ -100,7 +100,7 @@ def render() -> None:
             prob_ur = st.text_input("Worked Example Problem (Urdu)")
             sol_en = st.text_input("Worked Example Solution (English)")
             sol_ur = st.text_input("Worked Example Solution (Urdu)")
-            save_draft = st.form_submit_button("Save as Draft", type="primary")
+            save_draft = st.form_submit_button("Save as Draft", type="primary", icon=":material/save:")
             if save_draft:
                 if not lesson_id.strip() or not title_en.strip() or not title_ur.strip():
                     render_error_state("Lesson ID, English title, and Urdu title are required.")
@@ -181,7 +181,7 @@ def render() -> None:
                     st.session_state.get("admin_sim_default_mode", "2.5D")
                 ),
             )
-            if st.form_submit_button("Update AI & Studio Settings", type="primary"):
+            if st.form_submit_button("Update AI & Studio Settings", type="primary", icon=":material/tune:"):
                 services.ai.set_kill_switch(user, kill_switch)
                 services.ai.update_quotas(user, int(user_quota), int(global_quota))
                 st.session_state["admin_sim_default_mode"] = default_sim_mode

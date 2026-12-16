@@ -46,5 +46,6 @@ def render_lesson_card(
     return st.button(
         t("open_lesson", locale),
         key=f"{key_prefix}_open_{lesson.id}",
+        icon=":material/menu_book:",
         use_container_width=True,
     )

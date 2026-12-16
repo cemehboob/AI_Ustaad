@@ -84,7 +84,7 @@ def render() -> None:
     if progress.bookmarks:
         st.subheader("بک مارک شدہ اسباق" if locale == Locale.UR else "Bookmarked Lessons")
         for lid in progress.bookmarks:
-            if st.button(f"Open {lid}", key=f"prog_bm_{lid}"):
+            if st.button(f"Open {lid}", key=f"prog_bm_{lid}", icon=":material/bookmark:"):
                 navigate_to("lesson", lesson_id=lid)
 
     if progress.next_recommendation:
@@ -98,6 +98,7 @@ def render() -> None:
             t("open_lesson", locale),
             type="primary",
             key="prog_open_next",
+            icon=":material/play_arrow:",
             use_container_width=True,
         ):
             navigate_to("lesson", lesson_id=rec.lesson_id)

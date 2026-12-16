@@ -107,6 +107,7 @@ def render() -> None:
             submitted = st.form_submit_button(
                 t("submit_answers", locale),
                 type="primary",
+                icon=":material/check_circle:",
                 use_container_width=True,
             )
             if submitted:
@@ -158,6 +159,7 @@ def render() -> None:
                 t("retry_practice", locale),
                 type="primary",
                 key="practice_retry_btn",
+                icon=":material/replay:",
                 use_container_width=True,
             ):
                 # Generate a fresh idempotency key for a new attempt
@@ -169,6 +171,7 @@ def render() -> None:
             if st.button(
                 t("nav_lesson", locale),
                 key="practice_back_lesson",
+                icon=":material/menu_book:",
                 use_container_width=True,
             ):
                 navigate_to("lesson", lesson_id=lesson.id)
@@ -176,6 +179,7 @@ def render() -> None:
             if st.button(
                 t("nav_progress", locale),
                 key="practice_go_progress",
+                icon=":material/monitoring:",
                 use_container_width=True,
             ):
                 navigate_to("progress")

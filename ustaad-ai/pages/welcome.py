@@ -52,6 +52,7 @@ def render() -> None:
                 t("start_learning", locale),
                 type="primary",
                 key="welcome_start_btn",
+                icon=":material/rocket_launch:",
                 use_container_width=True,
             ):
                 navigate_to("onboarding")
@@ -59,6 +60,7 @@ def render() -> None:
             if st.button(
                 t("sign_in", locale),
                 key="welcome_signin_modal_btn",
+                icon=":material/login:",
                 use_container_width=True,
             ):
                 open_auth_dialog(locale)
@@ -66,6 +68,7 @@ def render() -> None:
             if st.button(
                 t("nav_subjects", locale),
                 key="welcome_browse_btn",
+                icon=":material/library_books:",
                 use_container_width=True,
             ):
                 navigate_to("subjects")
@@ -76,6 +79,7 @@ def render() -> None:
                 t("start_learning", locale),
                 type="primary",
                 key="welcome_start_btn",
+                icon=":material/rocket_launch:",
                 use_container_width=True,
             ):
                 navigate_to("onboarding")
@@ -83,6 +87,7 @@ def render() -> None:
             if st.button(
                 t("nav_dashboard", locale),
                 key="welcome_go_dashboard",
+                icon=":material/dashboard:",
                 use_container_width=True,
             ):
                 navigate_to("dashboard")
@@ -107,6 +112,7 @@ def render() -> None:
             if st.button(
                 t("open_lesson", locale),
                 key=f"welcome_subj_{subj['slug']}",
+                icon=":material/menu_book:",
                 use_container_width=True,
             ):
                 navigate_to("subjects", subject_slug=subj["slug"])

@@ -152,7 +152,10 @@ def open_auth_dialog(locale: Locale) -> None:
                 "Password / پاس ورڈ", type="password", key="modal_signin_pw"
             )
             submitted = st.form_submit_button(
-                t("sign_in", locale), type="primary", use_container_width=True
+                t("sign_in", locale),
+                type="primary",
+                icon=":material/login:",
+                use_container_width=True,
             )
             if submitted:
                 res = services.auth.sign_in(email, password)
@@ -179,7 +182,10 @@ def open_auth_dialog(locale: Locale) -> None:
                 key="modal_signup_pw",
             )
             submitted = st.form_submit_button(
-                t("sign_up", locale), type="primary", use_container_width=True
+                t("sign_up", locale),
+                type="primary",
+                icon=":material/person_add:",
+                use_container_width=True,
             )
             if submitted:
                 res = services.auth.sign_up(email, password, display_name, locale)
@@ -197,6 +203,7 @@ def open_auth_dialog(locale: Locale) -> None:
             reset_email = st.text_input("Email / ای میل", key="modal_reset_email")
             submitted = st.form_submit_button(
                 "ری سیٹ لنک بھیجیں" if locale == Locale.UR else "Send Reset Link",
+                icon=":material/lock_reset:",
                 use_container_width=True,
             )
             if submitted:
@@ -238,38 +245,51 @@ def render_shell(active_page: str) -> tuple[ServiceContainer, UserContext, Local
 
         st.divider()
 
-        nav_items: list[tuple[str, str]] = [
-            ("welcome", t("nav_welcome", locale)),
-            ("onboarding", t("nav_onboarding", locale)),
-            ("dashboard", t("nav_dashboard", locale)),
-            ("subjects", t("nav_subjects", locale)),
-            ("lesson", t("nav_lesson", locale)),
-            ("practice", t("nav_practice", locale)),
-            ("tutor", t("nav_tutor", locale)),
-            ("progress", t("nav_progress", locale)),
-            ("profile", t("nav_profile", locale)),
+        nav_items: list[tuple[str, str, str]] = [
+            ("welcome", t("nav_welcome", locale), ":material/home:"),
+            ("onboarding", t("nav_onboarding", locale), ":material/rocket_launch:"),
+            ("dashboard", t("nav_dashboard", locale), ":material/dashboard:"),
+            ("subjects", t("nav_subjects", locale), ":material/library_books:"),
+            ("lesson", t("nav_lesson", locale), ":material/menu_book:"),
+            ("practice", t("nav_practice", locale), ":material/quiz:"),
+            ("tutor", t("nav_tutor", locale), ":material/smart_toy:"),
+            ("progress", t("nav_progress", locale), ":material/monitoring:"),
+            ("profile", t("nav_profile", locale), ":material/shield_person:"),
         ]
         if user.role == Role.ADMIN:
-            nav_items.append(("admin", t("nav_admin", locale)))
+            nav_items.append(
+                ("admin", t("nav_admin", locale), ":material/admin_panel_settings:")
+            )
 
-        for page_key, label in nav_items:
+        for page_key, label, icon_name in nav_items:
             btn_type = "primary" if page_key == active_page else "secondary"
             if st.button(
                 label,
                 key=f"nav_btn_{page_key}",
                 type=btn_type,
+                icon=icon_name,
                 use_container_width=True,
             ):
                 navigate_to(page_key)
 
         st.divider()
         if user.is_authenticated:
-            if st.button(t("sign_out", locale), key="sidebar_signout", use_container_width=True):
+            if st.button(
+                t("sign_out", locale),
+                key="sidebar_signout",
+                icon=":material/logout:",
+                use_container_width=True,
+            ):
                 guest = services.auth.sign_out(user)
                 set_current_user(guest)
                 navigate_to("welcome")
         else:
-            if st.button(t("sign_in", locale), key="sidebar_signin", use_container_width=True):
+            if st.button(
+                t("sign_in", locale),
+                key="sidebar_signin",
+                icon=":material/login:",
+                use_container_width=True,
+            ):
                 open_auth_dialog(locale)
 
         ai_status = services.ai.get_status(user)
