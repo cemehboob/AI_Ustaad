@@ -74,9 +74,17 @@ def test_math_solver_renders_only_in_mathematics_section() -> None:
     assert not at_math.exception
     assert any("Mathematics Question Solver" in m.value for m in at_math.markdown)
 
-    # English lesson -> solver is NOT rendered
+    # English lesson -> solver is NOT rendered, Simulation Studio IS rendered
     at_en = AppTest.from_file(str(ROOT / "pages/lesson.py"), default_timeout=15)
     at_en.session_state["active_lesson_id"] = "english-l1-daily-sentences"
     at_en.run()
     assert not at_en.exception
     assert not any("Mathematics Question Solver" in m.value for m in at_en.markdown)
+    assert any("Educational Simulation Studio" in m.value for m in at_en.markdown)
+
+    # Urdu lesson -> Simulation Studio IS rendered
+    at_ur = AppTest.from_file(str(ROOT / "pages/lesson.py"), default_timeout=15)
+    at_ur.session_state["active_lesson_id"] = "urdu-l1-huruf-alfaz"
+    at_ur.run()
+    assert not at_ur.exception
+    assert any("Educational Simulation Studio" in m.value for m in at_ur.markdown)

@@ -8,6 +8,7 @@ from components.feedback import render_empty_state, render_success_state
 from components.language import render_language_toggle, t
 from components.math_solver_ui import render_math_solver_section
 from components.navigation import navigate_to, render_shell
+from components.simulation_studio import render_simulation_studio
 from models.schemas import Locale
 
 
@@ -107,6 +108,9 @@ def render() -> None:
     if lesson.subject_slug == "math":
         st.divider()
         render_math_solver_section(locale, key_prefix=f"lesson_math_solver_{lesson.id}")
+
+    st.divider()
+    render_simulation_studio(lesson, locale)
 
 
 if __name__ == "__main__":

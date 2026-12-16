@@ -174,10 +174,18 @@ def render() -> None:
                 max_value=50000,
                 value=int(snapshot["daily_global_quota"]),
             )
-            if st.form_submit_button("Update AI Guardrails", type="primary"):
+            default_sim_mode = st.selectbox(
+                "Default Simulation Visual Mode (Admin Controlled)",
+                options=["2D", "2.5D", "3D"],
+                index=["2D", "2.5D", "3D"].index(
+                    st.session_state.get("admin_sim_default_mode", "2.5D")
+                ),
+            )
+            if st.form_submit_button("Update AI & Studio Settings", type="primary"):
                 services.ai.set_kill_switch(user, kill_switch)
                 services.ai.update_quotas(user, int(user_quota), int(global_quota))
-                render_success_state("AI guardrails updated.")
+                st.session_state["admin_sim_default_mode"] = default_sim_mode
+                render_success_state("AI guardrails and Simulation Studio defaults updated.")
                 st.rerun()
 
     with tab_analytics:
