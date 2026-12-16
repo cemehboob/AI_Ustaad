@@ -1,0 +1,347 @@
+{
+  "subject": {
+    "slug": "urdu",
+    "title": "Foundational Urdu",
+    "description": "Urdu reading, everyday vocabulary, simple sentence building, and understanding practical Urdu notices.",
+    "sort_order": 3
+  },
+  "lessons": [
+    {
+      "id": "urdu-l1-huruf-alfaz",
+      "subject_slug": "urdu",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "huruf-aur-alfaz",
+      "slug": "urdu-l1-huruf-alfaz",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Urdu Letters, Sounds & Everyday Words",
+      "objective": "Recognize how Urdu letters join from right to left to form common everyday words.",
+      "summary": "Learn right-to-left reading basics, connector vs non-connector letters, and common vocabulary.",
+      "explanation": [
+        "Urdu is read and written from right to left. Most letters join to the next letter, while some letters (like ا، د، ر، و) do not join to the letter after them.",
+        "For example, the word 'پانی' (water) joins پ + ا + ن + ی from right to left.",
+        "Recognizing common root words such as گھر (home), کتاب (book), and پانی (water) speeds up reading."
+      ],
+      "worked_example": {
+        "problem": "Join the letters ک + ت + ا + ب from right to left to read the word.",
+        "steps": [
+          "Start from the right with ک (kaaf) and join ت (te).",
+          "Join ا (alif) after ت. Because ا does not join forward, ب (be) stands separately at the end.",
+          "The word is کتاب (kitaab), meaning 'book'."
+        ],
+        "solution": "کتاب (book)"
+      },
+      "key_takeaways": [
+        "Always read Urdu from right to left.",
+        "Non-connecting letters (ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و) break the word visually without ending the word.",
+        "Practice reading everyday words on signs and labels."
+      ],
+      "audio_note": "Read slowly from right to left: کِ-تاب (kitaab), پا-نی (paani).",
+      "questions": [
+        {
+          "id": "urdu-l1-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "Which direction is Urdu written and read?",
+          "options": [
+            {"id": "a", "text": "Left to right"},
+            {"id": "b", "text": "Right to left"},
+            {"id": "c", "text": "Bottom to top"},
+            {"id": "d", "text": "In circles"}
+          ],
+          "hint": "Start from the right side of the line.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "Urdu is written and read from right to left."
+        },
+        {
+          "id": "urdu-l1-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What does the Urdu word 'کتاب' mean?",
+          "options": [
+            {"id": "a", "text": "Water"},
+            {"id": "b", "text": "Home"},
+            {"id": "c", "text": "Book"},
+            {"id": "d", "text": "Road"}
+          ],
+          "hint": "ک + ت + ا + ب is pronounced 'kitaab'.",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "'کتاب' (kitaab) means 'book'."
+        },
+        {
+          "id": "urdu-l1-q3",
+          "order_index": 3,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Type the Urdu word formed by joining پ + ا + ن + ی (meaning water):",
+          "options": [],
+          "hint": "It is pronounced 'paani'.",
+          "answer_spec": {"accepted_texts": ["پانی", "paani", "pani"]},
+          "explanation": "پ + ا + ن + ی forms the word پانی (water)."
+        },
+        {
+          "id": "urdu-l1-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: The letter 'ا' (alif) joins to the letter that comes after it.",
+          "options": [],
+          "hint": "Look at how ب stands after ا in کتاب.",
+          "answer_spec": {"correct_bool": false},
+          "explanation": "Alif (ا) is a non-connector on its left side, so it does not join to the following letter."
+        },
+        {
+          "id": "urdu-l1-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which Urdu word means 'home'?",
+          "options": [
+            {"id": "a", "text": "گھر"},
+            {"id": "b", "text": "قلم"},
+            {"id": "c", "text": "پانی"},
+            {"id": "d", "text": "سبزی"}
+          ],
+          "hint": "It is pronounced 'ghar'.",
+          "answer_spec": {"correct_option_id": "a"},
+          "explanation": "'گھر' (ghar) means 'home'."
+        }
+      ]
+    },
+    {
+      "id": "urdu-l2-jumla-sazi",
+      "subject_slug": "urdu",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "sada-jumla-sazi",
+      "slug": "urdu-l2-jumla-sazi",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["urdu-l1-huruf-alfaz"],
+      "estimated_minutes": 12,
+      "title": "Simple Urdu Sentence Building",
+      "objective": "Arrange Urdu words in natural Subject + Object + Verb (SOV) order and use ending punctuation '۔'.",
+      "summary": "Build clear, polite everyday Urdu sentences with the verb at the end.",
+      "explanation": [
+        "Unlike English (Subject + Verb + Object), Urdu usually places the verb at the end: Subject + Object + Verb.",
+        "For example: 'عائشہ کتاب پڑھتی ہے۔' (Ayesha book reads = Ayesha reads a book.)",
+        "Urdu sentences end with a small dash called khatma (۔) or a question mark (؟)."
+      ],
+      "worked_example": {
+        "problem": "Arrange into a natural Urdu sentence: 'پیتا ہے / بلال / پانی'.",
+        "steps": [
+          "Put the subject first: بلال (Bilal).",
+          "Put the object next: پانی (water).",
+          "Put the verb at the end with khatma: پیتا ہے۔",
+          "Complete sentence: بلال پانی پیتا ہے۔"
+        ],
+        "solution": "بلال پانی پیتا ہے۔"
+      },
+      "key_takeaways": [
+        "Urdu verbs normally come at the end of the sentence.",
+        "Use '۔' (khatma) at the end of a statement and '؟' for questions.",
+        "Use 'آپ' to speak respectfully."
+      ],
+      "audio_note": "Notice how the verb comes last: بلال پانی پیتا ہے۔",
+      "questions": [
+        {
+          "id": "urdu-l2-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "Where does the main verb usually appear in a simple Urdu sentence?",
+          "options": [
+            {"id": "a", "text": "At the very beginning"},
+            {"id": "b", "text": "At the end of the sentence"},
+            {"id": "c", "text": "Never written"},
+            {"id": "d", "text": "Before the subject"}
+          ],
+          "hint": "Look at 'بلال پانی پیتا ہے۔'.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "Urdu follows Subject + Object + Verb order, so the verb appears at the end."
+        },
+        {
+          "id": "urdu-l2-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which sentence is in correct Urdu word order?",
+          "options": [
+            {"id": "a", "text": "پڑھتی ہے سارہ کتاب۔"},
+            {"id": "b", "text": "سارہ کتاب پڑھتی ہے۔"},
+            {"id": "c", "text": "کتاب ہے سارہ پڑھتی۔"},
+            {"id": "d", "text": "سارہ پڑھتی کتاب ہے۔"}
+          ],
+          "hint": "Subject (سارہ) + Object (کتاب) + Verb (پڑھتی ہے).",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'سارہ کتاب پڑھتی ہے۔' follows standard Urdu SOV word order."
+        },
+        {
+          "id": "urdu-l2-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: 'آپ' is used in Urdu to address someone respectfully.",
+          "options": [],
+          "hint": "Think about how we speak politely to elders or strangers.",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "'آپ' is the polite/respectful form of 'you' in Urdu."
+        },
+        {
+          "id": "urdu-l2-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which mark is used at the end of an Urdu question?",
+          "options": [
+            {"id": "a", "text": "۔"},
+            {"id": "b", "text": "؟"},
+            {"id": "c", "text": "،"},
+            {"id": "d", "text": "!"}
+          ],
+          "hint": "The Urdu question mark faces right-to-left.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'؟' is the Urdu question mark."
+        },
+        {
+          "id": "urdu-l2-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Write the polite Urdu word for 'thank you' (شکریہ):",
+          "options": [],
+          "hint": "ش + ک + ر + ی + ہ",
+          "answer_spec": {"accepted_texts": ["شکریہ", "shukriya"]},
+          "explanation": "'شکریہ' (shukriya) means 'thank you'."
+        }
+      ]
+    },
+    {
+      "id": "urdu-l3-ibarat-fahmi",
+      "subject_slug": "urdu",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "ibarat-fahmi",
+      "slug": "urdu-l3-ibarat-fahmi",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["urdu-l2-jumla-sazi"],
+      "estimated_minutes": 15,
+      "title": "Reading Comprehension & Practical Urdu Messages",
+      "objective": "Understand short Urdu announcements, health messages, and community notices.",
+      "summary": "Read short Urdu paragraphs carefully to identify main ideas, times, and safety instructions.",
+      "explanation": [
+        "When reading an Urdu paragraph or SMS notice, first identify who sent it and what action it asks for.",
+        "Look for key words such as وقت (time), تاریخ (date), مفت (free), and احتیاط (precaution).",
+        "Reading carefully helps protect families from misinformation and missed appointments."
+      ],
+      "worked_example": {
+        "problem": "اعلان: 'محلے کے مرکز صحت میں جمعہ کو صبح 9 بجے سے دوپہر 1 بجے تک مفت طبی معائنہ ہوگا۔' سوال: معائنہ کب شروع ہوگا؟",
+        "steps": [
+          "Find the word 'صبح' (morning) and the time next to it.",
+          "The notice says 'صبح 9 بجے' (9:00 AM).",
+          "It also says 'مفت' (free)."
+        ],
+        "solution": "معائنہ جمعہ کو صبح 9 بجے شروع ہوگا۔ (Friday at 9:00 AM.)"
+      },
+      "key_takeaways": [
+        "Always check day, time, and location in announcements.",
+        "Verify unknown SMS messages before sharing personal details.",
+        "Summarize the main point in one simple sentence."
+      ],
+      "audio_note": "Read the announcement aloud and pause at each comma and khatma.",
+      "questions": [
+        {
+          "id": "urdu-l3-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "پیغام: 'پانی ابال کر پئیں تاکہ بیماریوں سے بچا جا سکے۔' اس پیغام کا بنیادی مقصد کیا ہے؟",
+          "options": [
+            {"id": "a", "text": "سفر کی اطلاع دینا"},
+            {"id": "b", "text": "صحت کی حفاظت کا مشورہ دینا"},
+            {"id": "c", "text": "دکان کا پتہ بتانا"},
+            {"id": "d", "text": "موسم کا حال بتانا"}
+          ],
+          "hint": "پانی ابالنے اور بیماریوں سے بچنے کی بات ہو رہی ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "یہ پیغام صاف پانی پی کر صحت کی حفاظت کا مشورہ دیتا ہے۔"
+        },
+        {
+          "id": "urdu-l3-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "اعلان: 'کتاب گھر اتوار کو بند رہتا ہے۔' درست یا غلط: آپ اتوار کو کتاب گھر جا سکتے ہیں۔",
+          "options": [],
+          "hint": "'بند' کا مطلب ہے کھلا نہیں ہے۔",
+          "answer_spec": {"correct_bool": false},
+          "explanation": "کتاب گھر اتوار کو بند رہتا ہے، اس لیے یہ بیان غلط ہے۔"
+        },
+        {
+          "id": "urdu-l3-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اعلان میں لفظ 'مفت' (muft) کا کیا مطلب ہے؟",
+          "options": [
+            {"id": "a", "text": "بہت مہنگا"},
+            {"id": "b", "text": "بغیر فیس / بغیر پیسوں کے"},
+            {"id": "c", "text": "صرف رات کو"},
+            {"id": "d", "text": "بند"}
+          ],
+          "hint": "مفت سہولت کے لیے پیسے نہیں دینے پڑتے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'مفت' کا مطلب ہے بغیر کسی فیس یا قیمت کے۔"
+        },
+        {
+          "id": "urdu-l3-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پیغام: 'کلاس روزانہ شام 4 بجے شروع ہوتی ہے۔' کلاس کس بجے شروع ہوتی ہے؟ (صرف عدد لکھیں)",
+          "options": [],
+          "hint": "پیغام میں وقت کا عدد دیکھیں۔",
+          "answer_spec": {"correct_number": "4", "tolerance": "0"},
+          "explanation": "کلاس شام 4 بجے شروع ہوتی ہے۔"
+        },
+        {
+          "id": "urdu-l3-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اگر کسی انجان پیغام میں آپ کا شناختی کارڈ نمبر یا پاس ورڈ مانگا جائے تو کیا کرنا چاہیے؟",
+          "options": [
+            {"id": "a", "text": "فوراً بھیج دینا چاہیے"},
+            {"id": "b", "text": "ہرگز نہ بھیجیں اور تصدیق کریں"},
+            {"id": "c", "text": "سب دوستوں کو فارورڈ کریں"},
+            {"id": "d", "text": "پیسے بھیج دیں"}
+          ],
+          "hint": "ذاتی معلومات کی حفاظت ضروری ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "انجان پیغامات میں کبھی بھی ذاتی معلومات یا پاس ورڈ شیئر نہیں کرنا چاہیے۔"
+        }
+      ]
+    }
+  ]
+}

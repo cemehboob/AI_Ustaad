@@ -1,0 +1,26 @@
+{
+  "manifest_version": "1.0",
+  "project": "Ustaad AI",
+  "content_origin": "Original educational content authored specifically for Ustaad AI.",
+  "license": "CC-BY-4.0 (curriculum text) / MIT (application code)",
+  "copyright_compliance": "Zero third-party copyrighted question banks, IELTS exams, or scraped textbooks included.",
+  "subjects": ["math", "english", "urdu"],
+  "locales": ["en", "ur"],
+  "counts": {
+    "subjects": 3,
+    "levels_per_subject": 3,
+    "lessons": 9,
+    "questions": 45,
+    "diagnostic_questions": 9
+  },
+  "files": [
+    "data/en/math.json",
+    "data/en/english.json",
+    "data/en/urdu.json",
+    "data/ur/math.json",
+    "data/ur/english.json",
+    "data/ur/urdu.json"
+  ],
+  "media_assets": [],
+  "safeguarding_note": "Curriculum uses inclusive, everyday Pakistani contexts without stereotypes and avoids soliciting personal learner data."
+}

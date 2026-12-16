@@ -1,0 +1,326 @@
+{
+  "subject": {
+    "slug": "math",
+    "title": "Foundational Mathematics",
+    "description": "Everyday numeracy: counting, place value, fractions, and practical household budgeting.",
+    "sort_order": 1
+  },
+  "lessons": [
+    {
+      "id": "math-l1-place-value",
+      "subject_slug": "math",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "place-value-counting",
+      "slug": "math-l1-place-value",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "Place Value & Everyday Counting",
+      "objective": "Identify ones, tens, and hundreds in 2- and 3-digit numbers using everyday Pakistani Rupee examples.",
+      "summary": "Learn how digits represent different values depending on their position, from 1-rupee coins to 100-rupee notes.",
+      "explanation": [
+        "Every digit in a number has a value based on its place. Starting from the right, the places are ones, tens, and hundreds.",
+        "For example, in 245 rupees, the 2 means 2 hundreds (200), the 4 means 4 tens (40), and the 5 means 5 ones (5).",
+        "Breaking numbers into hundreds, tens, and ones makes mental addition and checking change at a shop much faster."
+      ],
+      "worked_example": {
+        "problem": "Amina saves three 100-rupee notes, two 10-rupee notes, and six 1-rupee coins. How much money does she have in total?",
+        "steps": [
+          "Count the hundreds: 3 x 100 = 300.",
+          "Count the tens: 2 x 10 = 20.",
+          "Count the ones: 6 x 1 = 6.",
+          "Add them together: 300 + 20 + 6 = 326."
+        ],
+        "solution": "Amina has 326 rupees."
+      },
+      "key_takeaways": [
+        "Place value tells us how much each digit is worth.",
+        "10 ones make 1 ten; 10 tens make 1 hundred.",
+        "Expanded form (300 + 20 + 6) helps check addition."
+      ],
+      "audio_note": "Read each digit aloud from left to right: three hundred, twenty, six.",
+      "questions": [
+        {
+          "id": "math-l1-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "In the number 472, what is the value of the digit 7?",
+          "options": [
+            {"id": "a", "text": "7"},
+            {"id": "b", "text": "70"},
+            {"id": "c", "text": "700"},
+            {"id": "d", "text": "72"}
+          ],
+          "hint": "Check which position 7 is in from the right: ones, then tens.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "The digit 7 is in the tens place, so its value is 7 x 10 = 70."
+        },
+        {
+          "id": "math-l1-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Bilal has four 100-rupee notes and five 10-rupee notes. How many rupees does he have in total?",
+          "options": [],
+          "hint": "Multiply 4 by 100 and 5 by 10, then add.",
+          "answer_spec": {"correct_number": "450", "tolerance": "0"},
+          "explanation": "400 + 50 = 450 rupees."
+        },
+        {
+          "id": "math-l1-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: The number 309 has 0 in the tens place.",
+          "options": [],
+          "hint": "Look at the middle digit of 309.",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "309 = 3 hundreds, 0 tens, and 9 ones, so the statement is true."
+        },
+        {
+          "id": "math-l1-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "You buy vegetables for 135 rupees and pay with a 200-rupee amount. How many rupees change should you receive?",
+          "options": [],
+          "hint": "Subtract 135 from 200 (135 + 5 = 140, then + 60 = 200).",
+          "answer_spec": {"correct_number": "65", "tolerance": "0"},
+          "explanation": "200 - 135 = 65 rupees."
+        },
+        {
+          "id": "math-l1-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which expanded form matches 608?",
+          "options": [
+            {"id": "a", "text": "600 + 80"},
+            {"id": "b", "text": "60 + 8"},
+            {"id": "c", "text": "600 + 8"},
+            {"id": "d", "text": "6 + 0 + 8"}
+          ],
+          "hint": "There are 6 hundreds, 0 tens, and 8 ones.",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "608 equals 600 + 0 + 8, which is 600 + 8."
+        }
+      ]
+    },
+    {
+      "id": "math-l2-fractions-sharing",
+      "subject_slug": "math",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "fractions-fair-sharing",
+      "slug": "math-l2-fractions-sharing",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["math-l1-place-value"],
+      "estimated_minutes": 12,
+      "title": "Fractions & Fair Sharing",
+      "objective": "Understand halves, quarters, and equivalent fractions using everyday sharing and measurement.",
+      "summary": "Represent equal parts of a whole and add simple fractions with the same denominator.",
+      "explanation": [
+        "A fraction shows equal parts of a whole. The bottom number (denominator) tells how many equal parts make the whole.",
+        "The top number (numerator) tells how many of those equal parts we have. For example, 1/4 means 1 out of 4 equal parts.",
+        "When two fractions have the same denominator, add the numerators and keep the denominator the same: 1/4 + 2/4 = 3/4."
+      ],
+      "worked_example": {
+        "problem": "A tailor cuts a 1-meter cloth into 4 equal pieces and uses 3 pieces for a collar. What fraction of the cloth is left?",
+        "steps": [
+          "The whole cloth is 4/4.",
+          "The tailor uses 3/4.",
+          "Subtract the numerators: 4/4 - 3/4 = 1/4."
+        ],
+        "solution": "1/4 (one quarter) of the cloth is left."
+      },
+      "key_takeaways": [
+        "Fractions require equal-sized parts.",
+        "2/4 is equivalent to 1/2.",
+        "Add or subtract numerators when denominators match."
+      ],
+      "audio_note": "Say 'one quarter' for 1/4 and 'three quarters' for 3/4.",
+      "questions": [
+        {
+          "id": "math-l2-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "A flatbread is cut into 4 equal pieces. Sana eats 2 pieces. Which fraction equals what she ate?",
+          "options": [
+            {"id": "a", "text": "1/4"},
+            {"id": "b", "text": "1/2"},
+            {"id": "c", "text": "3/4"},
+            {"id": "d", "text": "1/3"}
+          ],
+          "hint": "2 out of 4 equal pieces is the same as half.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "2/4 simplifies to 1/2 because 2 is half of 4."
+        },
+        {
+          "id": "math-l2-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is 1/5 + 2/5?",
+          "options": [
+            {"id": "a", "text": "3/10"},
+            {"id": "b", "text": "3/5"},
+            {"id": "c", "text": "2/5"},
+            {"id": "d", "text": "1/5"}
+          ],
+          "hint": "Keep the bottom number 5 the same and add 1 + 2.",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "1/5 + 2/5 = (1+2)/5 = 3/5."
+        },
+        {
+          "id": "math-l2-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: 1/3 is larger than 1/6.",
+          "options": [],
+          "hint": "Sharing one cake among 3 people gives bigger slices than sharing among 6.",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "With fewer equal parts, each part is larger, so 1/3 > 1/6."
+        },
+        {
+          "id": "math-l2-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "A water bottle holds 2 liters. You drink half (1/2) of it. How many liters are left?",
+          "options": [],
+          "hint": "Half of 2 is 1.",
+          "answer_spec": {"correct_number": "1", "tolerance": "0.01"},
+          "explanation": "Half of 2 liters is 1 liter, leaving 1 liter."
+        },
+        {
+          "id": "math-l2-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "What is 1/4 of 20 mangoes?",
+          "options": [],
+          "hint": "Divide 20 into 4 equal groups.",
+          "answer_spec": {"correct_number": "5", "tolerance": "0"},
+          "explanation": "20 divided by 4 equals 5 mangoes."
+        }
+      ]
+    },
+    {
+      "id": "math-l3-percentages-budget",
+      "subject_slug": "math",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "percentages-budgeting",
+      "slug": "math-l3-percentages-budget",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["math-l2-fractions-sharing"],
+      "estimated_minutes": 15,
+      "title": "Percentages & Household Budgeting",
+      "objective": "Calculate 10%, 25%, and 50% of amounts to check discounts, savings, and monthly expenses.",
+      "summary": "Connect percentages to fractions and decimals so you can plan budgets and compare prices accurately.",
+      "explanation": [
+        "Percent (%) means 'out of 100'. So 50% means 50/100 (half), 25% means 25/100 (one quarter), and 10% means 10/100 (one tenth).",
+        "To find 10% of any number quickly, divide it by 10. For example, 10% of 800 rupees is 80 rupees.",
+        "Once you know 10%, you can double it for 20% or halve it for 5%."
+      ],
+      "worked_example": {
+        "problem": "A notebook costs 200 rupees and has a 10% discount. What is the sale price?",
+        "steps": [
+          "Find 10% of 200: 200 / 10 = 20 rupees.",
+          "Subtract the discount from the original price: 200 - 20 = 180 rupees."
+        ],
+        "solution": "The sale price is 180 rupees."
+      },
+      "key_takeaways": [
+        "10% = divide by 10; 50% = divide by 2; 25% = divide by 4.",
+        "Discount price = Original price - Discount amount.",
+        "Saving even 10% of income regularly builds an emergency buffer."
+      ],
+      "audio_note": "Remember: percent literally means per hundred.",
+      "questions": [
+        {
+          "id": "math-l3-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "What is 10% of 1500 rupees?",
+          "options": [],
+          "hint": "Divide 1500 by 10.",
+          "answer_spec": {"correct_number": "150", "tolerance": "0"},
+          "explanation": "10% of 1500 = 1500 / 10 = 150 rupees."
+        },
+        {
+          "id": "math-l3-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "A solar lamp costs 1000 rupees and is offered at 25% off. How many rupees will you pay?",
+          "options": [],
+          "hint": "25% of 1000 is 250. Subtract 250 from 1000.",
+          "answer_spec": {"correct_number": "750", "tolerance": "0"},
+          "explanation": "25% of 1000 is 250, so 1000 - 250 = 750 rupees."
+        },
+        {
+          "id": "math-l3-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "Which fraction is equal to 50%?",
+          "options": [
+            {"id": "a", "text": "1/5"},
+            {"id": "b", "text": "1/4"},
+            {"id": "c", "text": "1/2"},
+            {"id": "d", "text": "3/4"}
+          ],
+          "hint": "50 out of 100 is half.",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "50/100 simplifies to 1/2."
+        },
+        {
+          "id": "math-l3-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "True or False: 20% of 500 is 100.",
+          "options": [],
+          "hint": "10% of 500 is 50, so 20% is twice 50.",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "20% of 500 = 0.20 x 500 = 100."
+        },
+        {
+          "id": "math-l3-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "A family earns 20000 rupees and saves 10% this month. How many rupees do they save?",
+          "options": [],
+          "hint": "Divide 20000 by 10.",
+          "answer_spec": {"correct_number": "2000", "tolerance": "0"},
+          "explanation": "10% of 20000 = 2000 rupees."
+        }
+      ]
+    }
+  ]
+}

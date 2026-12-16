@@ -1,0 +1,347 @@
+{
+  "subject": {
+    "slug": "urdu",
+    "title": "بنیادی اردو",
+    "description": "اردو پڑھنا، روزمرہ الفاظ، سادہ جملہ سازی اور عملی اعلانات کو سمجھنا۔",
+    "sort_order": 3
+  },
+  "lessons": [
+    {
+      "id": "urdu-l1-huruf-alfaz",
+      "subject_slug": "urdu",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "huruf-aur-alfaz",
+      "slug": "urdu-l1-huruf-alfaz",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "اردو حروف، آوازیں اور روزمرہ الفاظ",
+      "objective": "دائیں سے بائیں اردو حروف کو جوڑ کر روزمرہ کے الفاظ پڑھنا سیکھنا۔",
+      "summary": "اردو پڑھنے کی سمت، جڑنے والے اور نہ جڑنے والے حروف اور عام الفاظ کی پہچان۔",
+      "explanation": [
+        "اردو دائیں سے بائیں لکھی اور پڑھی جاتی ہے۔ زیادہ تر حروف آگے جڑ جاتے ہیں، جبکہ کچھ حروف (جیسے ا، د، ر، و) اپنے بعد آنے والے حرف سے نہیں جڑتے۔",
+        "مثال کے طور پر لفظ 'پانی' میں پ + ا + ن + ی دائیں سے بائیں ملتے ہیں۔",
+        "روزمرہ کے عام الفاظ جیسے گھر، کتاب اور پانی پہچاننے سے پڑھنے کی رفتار بڑھتی ہے۔"
+      ],
+      "worked_example": {
+        "problem": "حروف ک + ت + ا + ب کو دائیں سے بائیں جوڑ کر لفظ پڑھیں۔",
+        "steps": [
+          "دائیں طرف سے ک اور ت کو جوڑیں۔",
+          "ت کے بعد ا جوڑیں۔ چونکہ ا آگے نہیں جڑتا، اس لیے ب آخر میں الگ لکھا جائے گا۔",
+          "یہ لفظ 'کتاب' بن گیا۔"
+        ],
+        "solution": "کتاب"
+      },
+      "key_takeaways": [
+        "اردو ہمیشہ دائیں سے بائیں پڑھیں۔",
+        "شرارتی/غیر متصل حروف (ا، د، ڈ، ذ، ر، ڑ، ز، ژ، و) آگے نہیں جڑتے۔",
+        "سائن بورڈ اور لیبل پر روزمرہ الفاظ پڑھنے کی مشق کریں۔"
+      ],
+      "audio_note": "آہستہ آہستہ دائیں سے بائیں پڑھیں: کِ-تاب، پا-نی۔",
+      "questions": [
+        {
+          "id": "urdu-l1-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "اردو کس سمت سے لکھی اور پڑھی جاتی ہے؟",
+          "options": [
+            {"id": "a", "text": "بائیں سے دائیں"},
+            {"id": "b", "text": "دائیں سے بائیں"},
+            {"id": "c", "text": "نیچے سے اوپر"},
+            {"id": "d", "text": "گول دائرے میں"}
+          ],
+          "hint": "سطر کے دائیں کنارے سے شروع کریں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "اردو دائیں سے بائیں لکھی اور پڑھی جاتی ہے۔"
+        },
+        {
+          "id": "urdu-l1-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اردو لفظ 'کتاب' کا انگریزی معنی کیا ہے؟",
+          "options": [
+            {"id": "a", "text": "Water"},
+            {"id": "b", "text": "Home"},
+            {"id": "c", "text": "Book"},
+            {"id": "d", "text": "Road"}
+          ],
+          "hint": "پڑھنے والی چیز۔",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "'کتاب' کا مطلب Book ہے۔"
+        },
+        {
+          "id": "urdu-l1-q3",
+          "order_index": 3,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پ + ا + ن + ی کو جوڑ کر بننے والا اردو لفظ لکھیں:",
+          "options": [],
+          "hint": "پینے والی چیز۔",
+          "answer_spec": {"accepted_texts": ["پانی", "paani", "pani"]},
+          "explanation": "پ + ا + ن + ی سے لفظ 'پانی' بنتا ہے۔"
+        },
+        {
+          "id": "urdu-l1-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: حرف 'ا' (الف) اپنے بعد آنے والے حرف سے جڑ جاتا ہے۔",
+          "options": [],
+          "hint": "لفظ 'کتاب' میں الف کے بعد ب کو دیکھیں۔",
+          "answer_spec": {"correct_bool": false},
+          "explanation": "الف اپنے بعد آنے والے حرف سے نہیں جڑتا، اس لیے بیان غلط ہے۔"
+        },
+        {
+          "id": "urdu-l1-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ان میں سے کس لفظ کا مطلب 'Home' ہے؟",
+          "options": [
+            {"id": "a", "text": "گھر"},
+            {"id": "b", "text": "قلم"},
+            {"id": "c", "text": "پانی"},
+            {"id": "d", "text": "سبزی"}
+          ],
+          "hint": "جہاں خاندان رہتا ہے۔",
+          "answer_spec": {"correct_option_id": "a"},
+          "explanation": "'گھر' کا مطلب Home ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "urdu-l2-jumla-sazi",
+      "subject_slug": "urdu",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "sada-jumla-sazi",
+      "slug": "urdu-l2-jumla-sazi",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["urdu-l1-huruf-alfaz"],
+      "estimated_minutes": 12,
+      "title": "سادہ اردو جملہ سازی",
+      "objective": "اردو میں فاعل + مفعول + فعل کی درست ترتیب اور ختمہ (۔) کے ساتھ جملے بنانا۔",
+      "summary": "روزمرہ گفتگو کے لیے صاف اور شائستہ اردو جملے بنانا سیکھیں جن میں فعل آخر میں آتا ہے۔",
+      "explanation": [
+        "اردو جملے میں عموماً ترتیب یہ ہوتی ہے: فاعل (کام کرنے والا) + مفعول (جس پر کام ہو) + فعل (کام)۔",
+        "مثال: 'عائشہ کتاب پڑھتی ہے۔' یہاں عائشہ فاعل، کتاب مفعول اور پڑھتی ہے فعل ہے۔",
+        "بیانیہ جملے کے آخر میں ختمہ (۔) اور سوالیہ جملے کے آخر میں سوالیہ نشان (؟) لگایا جاتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "الفاظ کو درست اردو جملے میں ترتیب دیں: 'پیتا ہے / بلال / پانی'۔",
+        "steps": [
+          "پہلے فاعل لکھیں: بلال۔",
+          "پھر مفعول لکھیں: پانی۔",
+          "آخر میں فعل اور ختمہ لکھیں: پیتا ہے۔",
+          "مکمل جملہ: بلال پانی پیتا ہے۔"
+        ],
+        "solution": "بلال پانی پیتا ہے۔"
+      },
+      "key_takeaways": [
+        "اردو میں فعل عموماً جملے کے آخر میں آتا ہے۔",
+        "ختمہ (۔) اور سوالیہ نشان (؟) درست جگہ لگائیں۔",
+        "ادب سے بات کرنے کے لیے 'آپ' استعمال کریں۔"
+      ],
+      "audio_note": "غور کریں کہ فعل آخر میں آتا ہے: بلال پانی پیتا ہے۔",
+      "questions": [
+        {
+          "id": "urdu-l2-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "سادہ اردو جملے میں فعل عموماً کہاں آتا ہے؟",
+          "options": [
+            {"id": "a", "text": "بالکل شروع میں"},
+            {"id": "b", "text": "جملے کے آخر میں"},
+            {"id": "c", "text": "کبھی نہیں لکھا جاتا"},
+            {"id": "d", "text": "فاعل سے پہلے"}
+          ],
+          "hint": "'بلال پانی پیتا ہے۔' کو دیکھیں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "اردو جملے میں فعل عموماً آخر میں آتا ہے۔"
+        },
+        {
+          "id": "urdu-l2-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "کون سا اردو جملہ درست ترتیب میں ہے؟",
+          "options": [
+            {"id": "a", "text": "پڑھتی ہے سارہ کتاب۔"},
+            {"id": "b", "text": "سارہ کتاب پڑھتی ہے۔"},
+            {"id": "c", "text": "کتاب ہے سارہ پڑھتی۔"},
+            {"id": "d", "text": "سارہ پڑھتی کتاب ہے۔"}
+          ],
+          "hint": "فاعل (سارہ) + مفعول (کتاب) + فعل (پڑھتی ہے)۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'سارہ کتاب پڑھتی ہے۔' درست اردو ترتیب میں ہے۔"
+        },
+        {
+          "id": "urdu-l2-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: اردو میں ادب اور احترام کے لیے 'آپ' استعمال کیا جاتا ہے۔",
+          "options": [],
+          "hint": "بڑوں یا اجنبیوں سے بات کرنے کا طریقہ سوچیں۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "'آپ' احترام سے مخاطب کرنے کا لفظ ہے۔"
+        },
+        {
+          "id": "urdu-l2-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اردو سوالیہ جملے کے آخر میں کون سی علامت لگتی ہے؟",
+          "options": [
+            {"id": "a", "text": "۔"},
+            {"id": "b", "text": "؟"},
+            {"id": "c", "text": "،"},
+            {"id": "d", "text": "!"}
+          ],
+          "hint": "سوالیہ نشان دائیں سے بائیں رخ رکھتا ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'؟' اردو کا سوالیہ نشان ہے۔"
+        },
+        {
+          "id": "urdu-l2-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اردو میں 'Thank you' کے لیے شائستہ لفظ لکھیں:",
+          "options": [],
+          "hint": "ش + ک + ر + ی + ہ",
+          "answer_spec": {"accepted_texts": ["شکریہ", "shukriya"]},
+          "explanation": "'شکریہ' کا مطلب Thank you ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "urdu-l3-ibarat-fahmi",
+      "subject_slug": "urdu",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "ibarat-fahmi",
+      "slug": "urdu-l3-ibarat-fahmi",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["urdu-l2-jumla-sazi"],
+      "estimated_minutes": 15,
+      "title": "عبارت فہمی اور عملی پیغامات",
+      "objective": "مختصر اردو اعلانات، صحت کے پیغامات اور محلے کے نوٹس درست سمجھنا۔",
+      "summary": "مختصر اردو پیراگراف غور سے پڑھ کر مرکزی خیال، وقت اور احتیاطی ہدایات نکالنا سیکھیں۔",
+      "explanation": [
+        "کسی اردو اعلان یا ایس ایم ایس کو پڑھتے وقت پہلے دیکھیں کہ یہ کس کی طرف سے ہے اور کیا پیغام دے رہا ہے۔",
+        "اہم الفاظ جیسے وقت، تاریخ، مفت اور احتیاط پر خاص توجہ دیں۔",
+        "غور سے پڑھنا خاندان کو غلط معلومات اور دھوکے سے بچانے میں مدد دیتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "اعلان: 'محلے کے مرکز صحت میں جمعہ کو صبح 9 بجے سے دوپہر 1 بجے تک مفت طبی معائنہ ہوگا۔' سوال: معائنہ کب شروع ہوگا؟",
+        "steps": [
+          "اعلان میں وقت تلاش کریں۔",
+          "لکھا ہے 'جمعہ کو صبح 9 بجے'۔",
+          "مزید لکھا ہے کہ یہ معائنہ 'مفت' ہے۔"
+        ],
+        "solution": "معائنہ جمعہ کو صبح 9 بجے شروع ہوگا۔"
+      },
+      "key_takeaways": [
+        "اعلانات میں دن، وقت اور جگہ ضرور دیکھیں۔",
+        "انجان پیغامات پر ذاتی معلومات شیئر نہ کریں۔",
+        "پوری عبارت کا خلاصہ ایک سادہ جملے میں سمجھیں۔"
+      ],
+      "audio_note": "اعلان کو اونچی آواز میں پڑھیں اور ختمہ پر تھوڑا رکیں۔",
+      "questions": [
+        {
+          "id": "urdu-l3-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "پیغام: 'پانی ابال کر پئیں تاکہ بیماریوں سے بچا جا سکے۔' اس پیغام کا بنیادی مقصد کیا ہے؟",
+          "options": [
+            {"id": "a", "text": "سفر کی اطلاع دینا"},
+            {"id": "b", "text": "صحت کی حفاظت کا مشورہ دینا"},
+            {"id": "c", "text": "دکان کا پتہ بتانا"},
+            {"id": "d", "text": "موسم کا حال بتانا"}
+          ],
+          "hint": "پانی ابالنے اور بیماریوں سے بچنے کی بات ہو رہی ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "یہ پیغام صاف پانی پی کر صحت کی حفاظت کا مشورہ دیتا ہے۔"
+        },
+        {
+          "id": "urdu-l3-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "اعلان: 'کتاب گھر اتوار کو بند رہتا ہے۔' درست یا غلط: آپ اتوار کو کتاب گھر جا سکتے ہیں۔",
+          "options": [],
+          "hint": "'بند' کا مطلب کھلا نہیں ہے۔",
+          "answer_spec": {"correct_bool": false},
+          "explanation": "کتاب گھر اتوار کو بند رہتا ہے، اس لیے یہ بیان غلط ہے۔"
+        },
+        {
+          "id": "urdu-l3-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اعلان میں لفظ 'مفت' کا کیا مطلب ہے؟",
+          "options": [
+            {"id": "a", "text": "بہت مہنگا"},
+            {"id": "b", "text": "بغیر فیس / بغیر پیسوں کے"},
+            {"id": "c", "text": "صرف رات کو"},
+            {"id": "d", "text": "بند"}
+          ],
+          "hint": "مفت سہولت کے لیے پیسے نہیں دینے پڑتے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'مفت' کا مطلب ہے بغیر کسی فیس یا قیمت کے۔"
+        },
+        {
+          "id": "urdu-l3-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پیغام: 'کلاس روزانہ شام 4 بجے شروع ہوتی ہے۔' کلاس کس بجے شروع ہوتی ہے؟ (صرف عدد لکھیں)",
+          "options": [],
+          "hint": "پیغام میں وقت کا عدد دیکھیں۔",
+          "answer_spec": {"correct_number": "4", "tolerance": "0"},
+          "explanation": "کلاس شام 4 بجے شروع ہوتی ہے۔"
+        },
+        {
+          "id": "urdu-l3-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "اگر کسی انجان پیغام میں آپ کا شناختی کارڈ نمبر یا پاس ورڈ مانگا جائے تو کیا کرنا چاہیے؟",
+          "options": [
+            {"id": "a", "text": "فوراً بھیج دینا چاہیے"},
+            {"id": "b", "text": "ہرگز نہ بھیجیں اور تصدیق کریں"},
+            {"id": "c", "text": "سب دوستوں کو فارورڈ کریں"},
+            {"id": "d", "text": "پیسے بھیج دیں"}
+          ],
+          "hint": "ذاتی معلومات کی حفاظت ضروری ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "انجان پیغامات میں کبھی بھی ذاتی معلومات یا پاس ورڈ شیئر نہیں کرنا چاہیے۔"
+        }
+      ]
+    }
+  ]
+}

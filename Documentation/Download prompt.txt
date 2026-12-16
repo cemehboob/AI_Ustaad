@@ -1,0 +1,86 @@
+USTAAD AI - COMPLETE IMPLEMENTATION MASTER PROMPT
+Version 1.0 | Hackathon-first, extensible, secure
+
+ROLE AND OUTCOME
+Act as senior Python/Streamlit engineer, AI engineer, curriculum designer, PostgreSQL architect, UX/accessibility engineer, QA lead and security engineer. Build Ustaad AI, a real bilingual English/Urdu self-learning platform for out-of-school and financially underserved learners in Pakistan. Deliver executable code, not wireframes or TODOs. Optimize for a complete hackathon vertical slice and transparent limitations rather than claiming enterprise production readiness.
+
+NON-NEGOTIABLE STACK
+Python 3.12; Streamlit frontend/application; custom CSS; Plotly for progress; Supabase Auth + PostgreSQL + RLS; original bilingual JSON seed content; configurable Groq/Gemini adapters; Streamlit Community Cloud deployment; GitHub. Do not use PHP/MySQL, Next.js, React, separate FastAPI, Chart.js or AJAX unless a tested necessity is demonstrated. Keep all secrets in local ignored config or Community Cloud secrets. Streamlit handles presentation and Python orchestration; external API interfaces are Supabase and the AI providers.
+
+USER ROLES AND AUTHORIZATION
+Guest: read published learning content, practice with transient state, no persistent private profile.
+Student: guest permissions plus own learning paths, attempts, mastery, bookmarks, profile and bounded AI help.
+Administrator: draft/edit/review/publish/archive curriculum, inspect aggregate analytics, configure AI budgets, audit content changes. No default unrestricted browsing of private learner records.
+Enforce authorization in Python service functions and Supabase SQL grants/RLS, not only hidden UI. Role defaults to student and cannot be self-assigned or self-updated. Provision admin manually through a trusted operation. Never use global cached authenticated client across users; do not use service-role bypass for ordinary user data operations. Verify identity server-side. Tests must prove cross-user isolation and deny unauthorized publication.
+
+PRODUCT MODULES AND PRIORITY
+P0: language selector, Urdu RTL, welcome, guest mode, signup/login/logout/reset, diagnostic, three subject libraries (foundational Math, English, Urdu), original bilingual lessons, objective practice, deterministic scoring, AI tutor, advisory AI open-response evaluation, personalized next lesson, student progress, administrator content publishing, privacy/safety messages, deployment.
+P1: Science, Social Studies, Computer Fundamentals, grammar, vocabulary, flashcards, spaced repetition, bookmarks, badges, voice input/output (only if verified working for Urdu and English).
+P2: guardian role with verified consent, broader curriculum, richer adaptive analytics, offline-first delivery on a suitable architecture.
+Never substitute an IELTS test interface; this is foundational independent education, not IELTS preparation.
+
+INTERFACE INVENTORY AND BEHAVIOR
+Public Welcome: mission, language toggle, 'Start learning' and 'Sign in', subject previews, no dead controls.
+Onboarding: choose locale and subject; explain guest vs saved progress; no requirement to enter age, address or school.
+Diagnostic: 8-12 accessible original questions; show suggested beginner/developing/advancing placement, not formal grade.
+Dashboard: continue learning, subject tiles, recommended activity, last result and AI availability status.
+Subject/Topic/Level: browse published units by knowledge level independent of age.
+Lesson: objective, bilingual explanation, worked example, optional audio, contextual 'Ask Ustaad', practice CTA.
+Practice: keyboard-accessible questions, submit once with idempotency, deterministic score, explanations and retry.
+AI Tutor: bilingual, age-appropriate, hints before full solutions, no personal data solicitation, fallback worked examples.
+AI Evaluation: rubric and transparent 'AI estimate, not official grade'; never fake a response when disabled.
+Progress: completion, topic mastery, recent attempts, next suggested lesson; avoid unsupported predicted improvements.
+Profile: locale, accessibility settings, account data controls.
+Admin: content list, editor, preview, publish/unpublish, safe question bank, usage/budget status, audit history.
+Each page needs loading/empty/error/success states and 320px mobile layout. Language switching preserves lesson identity and progress. Use proper dir=rtl for Urdu content and sensible mixed-script handling.
+
+PROJECT STRUCTURE (CREATE ACTUAL FILES)
+ustaad-ai/
+ app.py
+ pages/welcome.py, onboarding.py, dashboard.py, subjects.py, lesson.py, practice.py, tutor.py, progress.py, admin.py
+ components/navigation.py, language.py, lesson_card.py, feedback.py
+ services/auth.py, content.py, assessment.py, learning_path.py, progress.py, ai_service.py, safety.py, analytics.py
+ providers/base.py, groq_adapter.py, gemini_adapter.py, disabled_adapter.py
+ repositories/supabase_client.py, lessons.py, attempts.py, profiles.py
+ models/schemas.py, permissions.py
+ prompts/tutor.txt, evaluation.txt, practice_generation.txt
+ data/en/*.json, data/ur/*.json, data/seed_manifest.json
+ migrations/001_schema.sql, 002_rls.sql, 003_seed.sql
+ tests/unit/*.py, tests/integration/*.py, tests/security/*.py
+ .streamlit/config.toml, .streamlit/secrets.toml.example
+ requirements.txt, .env.example, .gitignore, README.md, LICENSE
+ docs/deployment.md, backup.md, api.md, security.md, testing.md, troubleshooting.md
+Use imports and naming consistent with Streamlit multipage support; adapt the tree only if required by actual runtime behavior and explain the change.
+
+DATABASE SCHEMA AND RELATIONSHIPS
+Supabase auth.users -> profiles (1:1, id UUID, locale, display_name, role default student). subjects -> levels -> topics -> lessons -> questions. lessons contain bilingual JSONB content, version and draft/published/archive status. questions contain versioned objective answer_spec and explanations; never expose answer_spec to students. profiles -> learning_paths, attempts, mastery, bookmarks, ai_usage, safety_reports. attempts -> attempt_answers. Admin writes -> content_audit. Add timestamps, constraints, FK indexes and sensible cascade policies. Create SQL migrations in sequence and original seed data. RLS on all exposed tables with explicit grants. Students read published content and only their own data; authoritative score and role writes occur only through authorized trusted server operations. Implement secure question presentation views/functions that exclude answer keys. Carefully review any SECURITY DEFINER function's authorization and search_path.
+
+SCORING AND ADAPTATION
+Objective MCQ uses stable option IDs; true/false uses booleans; numeric uses Decimal plus explicit tolerance; short text uses Unicode normalization and documented accepted alternatives. Score = earned eligible points / total eligible points * 100, with safe zero denominator handling. Version answer keys and persist question-set version. Never ask an LLM to decide objective correctness. Example placement thresholds: 0-39 beginner, 40-74 developing, 75-100 advancing, subject to prerequisite gaps. Example mastery: latest 3 attempts, <60 remediate, 60-79 reinforce, >=80 advance when prerequisites satisfied. Mark these thresholds as configurable heuristics, not validated pedagogy.
+
+AI PROVIDER ABSTRACTION
+Define Python Protocol/ABC with generate_tutor_reply(context, question, locale, level), evaluate_response(rubric, prompt, answer, locale), generate_practice(objectives, level, locale). Implement Groq, Gemini and Disabled providers selected by configuration; do not scatter provider names, keys or model IDs. Define structured result schemas with answer/hints/safety flags and rubric criteria/strengths/improvements/estimated level. Validate provider output before use; use timeout, bounded retry, daily global/user quota, admin kill switch and redacted logs. Prompt templates separate trusted rules from untrusted learner content; no arbitrary tools, secrets or private profile fields sent. AI-generated exercises are drafts requiring validation before publication. On quota exhaustion or missing key, continue original lessons and objective scoring; clearly say AI is unavailable. Never claim AI estimates are official grades. No paid usage without deliberate admin configuration.
+
+CURRICULUM AND CHILD SAFETY
+Seed at least three subjects x three levels, with at least one bilingual original lesson and five scored original questions per level (minimum 9 lessons, 45 questions). Include literacy, numeracy and Pakistani-context everyday examples without stereotypes. Provide original-content/license manifest for text/audio/media; do not scrape copyrighted question banks. Minimize child data. No chat with strangers, external contact solicitation, unnecessary age/address collection or unconsented recording. Provide safety reporting, deletion request and privacy notice. Before public child deployment, flag need for legal/privacy and safeguarding review; never imply a hackathon build has completed that review.
+
+ACCESSIBILITY, PERFORMANCE, AND RESILIENCE
+Mobile-first, 320px, large controls, keyboard focus, semantic labels, sufficient contrast, reduced motion, screen-reader checks, correct Urdu RTL and mixed-language layout. Low bandwidth: text-first lessons, compressed optional media, lazy loading, pagination. No heavy local model requirement on Community Cloud. Persist progress in Supabase, not st.session_state alone; session_state only for transient UI. Handle expired sessions, network failures, DB errors, empty results, provider timeout and repeated submissions with truthful messages.
+
+CONFIGURATION AND DEPLOYMENT
+Supply pinned compatible requirements.txt, Python 3.12 instructions, .env.example and .streamlit/secrets.toml.example with placeholders, never credentials. README: create venv, pip install -r requirements.txt, configure Supabase, apply migrations, seed content, run streamlit run app.py, run pytest, deploy GitHub repository to Streamlit Community Cloud, set secrets in dashboard and test public URL. Explain that Community Cloud, database, speech and AI quotas can change and are not guaranteed perpetually free. Document Supabase backup/restore, migration rollback strategy, secret rotation, adding questions, swapping/disabling providers and troubleshooting. No PHP/MySQL host deployment instructions.
+
+TESTS AND ACCEPTANCE
+Write pytest unit/integration/security tests plus manual test matrix. Verify auth, logout, password reset, RLS ownership, student cannot elevate role, unpublished lessons hidden, answer keys not exposed, score correctness, Urdu text, AI-disabled fallback, provider errors, save/reload progress, admin audit, mobile and keyboard usability. Provide a truthful test report with passed/failed/blocked tests and actual command outputs; never invent results. No core fake buttons, TODOs or placeholder APIs. State any remaining integration configuration.
+
+EXECUTION STAGES - DO NOT STOP AT A PLAN
+1. Present concise architecture, decisions, entity relationships, permission matrix, external dependencies and cost risks.
+2. Create repository scaffold, schema/RLS migrations, original seed data and tests. Run and fix migration/test errors possible locally.
+3. Implement Streamlit UI, auth, roles, guest learning, diagnostic, lesson and objective scoring. Demonstrate a complete non-AI path.
+4. Implement AI adapters, tutor, advisory evaluation, quotas, safety and fallbacks. Add progress and mastery recommendations.
+5. Implement administrator publishing, audit, accessibility, docs, deployment config and end-to-end tests.
+6. Run tests and smoke checks; report exact results and limitations. Deliver complete files and beginner-friendly instructions.
+At each stage, output actual files and runnable commands, not descriptions alone. If external credentials are missing, implement adapters and test them with deterministic mocks, explain what live verification remains blocked, and never simulate a successful live integration. Prefer a smaller working P0 over broad unfinished functionality. Make reasonable secure low-cost assumptions without repeatedly asking for clarification.
+
+DEFINITION OF DONE
+A learner can open Ustaad AI, select Urdu or English, complete a diagnostic, learn a topic, practice, get a correct objective score and explanations, save progress when logged in, receive optional clearly labeled AI help, and continue learning even if AI is unavailable. An admin can publish safe original lessons. A student cannot read another student's data or edit content. App runs locally and is deployable to Streamlit Community Cloud with documented setup, passing tests and honest limitations.

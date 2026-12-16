@@ -1,0 +1,342 @@
+{
+  "subject": {
+    "slug": "english",
+    "title": "بنیادی انگریزی",
+    "description": "روزمرہ کی عملی انگریزی پڑھنا، الفاظ سیکھنا اور سادہ جملے بنانا۔",
+    "sort_order": 2
+  },
+  "lessons": [
+    {
+      "id": "english-l1-daily-sentences",
+      "subject_slug": "english",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "everyday-sentences",
+      "slug": "english-l1-daily-sentences",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "روزمرہ جملے اور اسم (Naming Words)",
+      "objective": "انگریزی میں اسم (nouns) پہچاننا اور سلام و درخواست کے سادہ شائستہ جملے بنانا۔",
+      "summary": "انگریزی جملوں کی بنیادی ترتیب (Subject + Verb + Object) اور شائستہ الفاظ سیکھیں۔",
+      "explanation": [
+        "اسم (Noun) کسی شخص، جگہ یا چیز کے نام کو کہتے ہیں، جیسے 'doctor'، 'clinic'، 'water' یا 'Lahore'۔",
+        "سادہ انگریزی جملے میں ترتیب یہ ہوتی ہے: فاعل + فعل + مفعول (Subject + Verb + Object)۔ مثلاً: 'I need water.'",
+        "'please'، 'thank you' اور 'excuse me' جیسے شائستہ الفاظ کلینک، بس اور بازار میں مدد دیتے ہیں۔"
+      ],
+      "worked_example": {
+        "problem": "ان الفاظ کو درست انگریزی ترتیب میں لکھیں: 'book / reads / Tariq / a'۔",
+        "steps": [
+          "پہلے فاعل (کام کرنے والا) لکھیں: Tariq۔",
+          "پھر فعل (کام) لکھیں: reads۔",
+          "پھر مفعول (چیز) لکھیں: a book۔",
+          "پورا جملہ: Tariq reads a book."
+        ],
+        "solution": "Tariq reads a book."
+      },
+      "key_takeaways": [
+        "اسم (Noun) شخص، جگہ یا چیز کا نام ہے۔",
+        "ہر انگریزی جملہ بڑے حرف (Capital letter) سے شروع ہوتا ہے۔",
+        "درخواست کرتے وقت 'please' استعمال کریں۔"
+      ],
+      "audio_note": "اونچی آواز میں مشق کریں: 'Excuse me, where is the bus stop, please?'",
+      "questions": [
+        {
+          "id": "english-l1-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "جملے 'Nadia drinks clean water' میں کون سا لفظ اسم (noun) ہے؟",
+          "options": [
+            {"id": "a", "text": "drinks"},
+            {"id": "b", "text": "clean"},
+            {"id": "c", "text": "water"},
+            {"id": "d", "text": "quickly"}
+          ],
+          "hint": "کسی چیز کا نام تلاش کریں۔",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "'water' ایک چیز کا نام ہے، اس لیے یہ noun (اسم) ہے۔"
+        },
+        {
+          "id": "english-l1-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "درست انگریزی جملہ منتخب کریں:",
+          "options": [
+            {"id": "a", "text": "Water needs he."},
+            {"id": "b", "text": "He needs water."},
+            {"id": "c", "text": "Needs he water."},
+            {"id": "d", "text": "He water needs."}
+          ],
+          "hint": "ترتیب Subject + Verb + Object استعمال کریں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'He needs water.' درست انگریزی ترتیب ہے۔"
+        },
+        {
+          "id": "english-l1-q3",
+          "order_index": 3,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "درخواست کو شائستہ بنانے والا انگریزی لفظ لکھیں: 'Give me a ticket, ____.'",
+          "options": [],
+          "hint": "یہ لفظ 'p' سے شروع ہوتا ہے۔",
+          "answer_spec": {"accepted_texts": ["please"]},
+          "explanation": "'please' درخواست کو شائستہ بناتا ہے۔"
+        },
+        {
+          "id": "english-l1-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: 'Hospital' ایک اسم (noun) ہے کیونکہ یہ ایک جگہ کا نام ہے۔",
+          "options": [],
+          "hint": "اسم شخص، جگہ یا چیز کا نام ہوتا ہے۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "اسپتال ایک جگہ کا نام ہے، اس لیے 'Hospital' ایک noun ہے۔"
+        },
+        {
+          "id": "english-l1-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "صبح کے وقت ملنے پر کون سا جملہ بہتر ہے؟",
+          "options": [
+            {"id": "a", "text": "Good night"},
+            {"id": "b", "text": "Good morning"},
+            {"id": "c", "text": "Goodbye"},
+            {"id": "d", "text": "See you tomorrow"}
+          ],
+          "hint": "صبح (morning) والا جملہ منتخب کریں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "صبح کے وقت 'Good morning' کہا جاتا ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "english-l2-verbs-tenses",
+      "subject_slug": "english",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "verbs-and-tenses",
+      "slug": "english-l2-verbs-tenses",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["english-l1-daily-sentences"],
+      "estimated_minutes": 12,
+      "title": "فعل (Action Words) اور سادہ زمانے",
+      "objective": "روزمرہ عادات کے لیے فعل حال اور گزرے ہوئے کاموں کے لیے فعل ماضی درست استعمال کرنا۔",
+      "summary": "جانیں کہ روز ہونے والے کام اور کل ہو چکے کام انگریزی میں کیسے بیان کیے جاتے ہیں۔",
+      "explanation": [
+        "فعل (Verb) کسی کام کو ظاہر کرتا ہے، جیسے 'walk'، 'study'، 'help' اور 'cook'۔",
+        "سادہ فعل حال میں he، she یا it کے ساتھ فعل کے آخر میں '-s' لگتا ہے: 'She walks to work.'",
+        "ماضی (past) کے لیے عام افعال کے آخر میں '-ed' لگاتے ہیں: 'Yesterday I studied math.'"
+      ],
+      "worked_example": {
+        "problem": "کل کے لیے جملہ مکمل کریں: 'Yesterday, Imran ____ (repair) the bicycle.'",
+        "steps": [
+          "'Yesterday' کا مطلب گزرا ہوا کل (ماضی) ہے۔",
+          "'repair' عام فعل ہے، اس لیے آخر میں '-ed' لگائیں۔",
+          "مکمل جملہ: 'Yesterday, Imran repaired the bicycle.'"
+        ],
+        "solution": "repaired"
+      },
+      "key_takeaways": [
+        "روزمرہ عادات کے لیے simple present استعمال کریں۔",
+        "he/she/it کے ساتھ فعل میں '-s' کا اضافہ کریں۔",
+        "عام افعال کے ماضی کے لیے '-ed' لگائیں۔"
+      ],
+      "audio_note": "فرق سنیں: 'walk' (آج) اور 'walked' (کل)۔",
+      "questions": [
+        {
+          "id": "english-l2-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "درست فعل منتخب کریں: 'Every morning, Fatima ____ her lessons.'",
+          "options": [
+            {"id": "a", "text": "study"},
+            {"id": "b", "text": "studies"},
+            {"id": "c", "text": "studied"},
+            {"id": "d", "text": "studying"}
+          ],
+          "hint": "'Every morning' روزمرہ عادت ہے اور 'Fatima' واحد (she) ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "فعل حال میں 'she' کے ساتھ 'study' بدل کر 'studies' ہو جاتا ہے۔"
+        },
+        {
+          "id": "english-l2-q2",
+          "order_index": 2,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "'help' کی سادہ ماضی شکل لکھیں: 'Last night, I ____ my brother.'",
+          "options": [],
+          "hint": "'help' کے آخر میں '-ed' لگائیں۔",
+          "answer_spec": {"accepted_texts": ["helped"]},
+          "explanation": "'help' کا سادہ ماضی 'helped' ہے۔"
+        },
+        {
+          "id": "english-l2-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: جملہ 'We goes to the market' قواعد کے مطابق درست ہے۔",
+          "options": [],
+          "hint": "'We' کے ساتھ 'go' استعمال ہوتا ہے، 'goes' نہیں۔",
+          "answer_spec": {"correct_bool": false},
+          "explanation": "درست جملہ 'We go to the market' ہے۔"
+        },
+        {
+          "id": "english-l2-q4",
+          "order_index": 4,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "کون سا جملہ گزرے ہوئے وقت (ماضی) کے بارے میں ہے؟",
+          "options": [
+            {"id": "a", "text": "She writes a letter every week."},
+            {"id": "b", "text": "They visited Multan last month."},
+            {"id": "c", "text": "I drink tea in the morning."},
+            {"id": "d", "text": "He opens the shop at nine."}
+          ],
+          "hint": "'-ed' اور ماضی کا وقت تلاش کریں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "'visited' اور 'last month' واضح طور پر ماضی کو ظاہر کرتے ہیں۔"
+        },
+        {
+          "id": "english-l2-q5",
+          "order_index": 5,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "'clean' کی سادہ ماضی شکل لکھیں: 'Yesterday, we ____ the courtyard.'",
+          "options": [],
+          "hint": "'clean' کے آخر میں '-ed' لگائیں۔",
+          "answer_spec": {"accepted_texts": ["cleaned"]},
+          "explanation": "'clean' کی ماضی شکل 'cleaned' ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "english-l3-reading-signs",
+      "subject_slug": "english",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "practical-reading",
+      "slug": "english-l3-reading-signs",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["english-l2-verbs-tenses"],
+      "estimated_minutes": 15,
+      "title": "عملی نوٹس اور لیبل پڑھنا",
+      "objective": "عوامی نوٹس اور دوائی کے لیبل سے وقت، احتیاط اور ہدایات درست سمجھنا۔",
+      "summary": "مختصر انگریزی تحریروں میں ضروری معلومات (کب، کہاں، کیا کرنا ہے) تیزی سے تلاش کرنے کی مشق کریں۔",
+      "explanation": [
+        "عملی نوٹس اہم معلومات مختصر انداز میں دیتے ہیں، جیسے کلینک کے اوقات، بس کا وقت یا حفاظتی ہدایات۔",
+        "پہلے اعداد (وقت، تاریخ، خوراک) اور اہم افعال ('Open'، 'Closed'، 'Take'، 'Keep') پر نظر ڈالیں۔",
+        "انتباہی الفاظ جیسے 'Do not'، 'Before'، 'After' اور 'Expiry' کو ہمیشہ غور سے پڑھیں۔"
+      ],
+      "worked_example": {
+        "problem": "نوٹس: 'Community Clinic — Open Mon to Sat, 8:00 AM to 2:00 PM. Closed Sunday. Bring your ID card.' سوال: کیا آپ اتوار کو صبح 10 بجے جا سکتے ہیں؟",
+        "steps": [
+          "نوٹس میں 'Sunday' تلاش کریں۔",
+          "لکھا ہے 'Closed Sunday' یعنی اتوار کو بند ہے۔",
+          "لہٰذا اتوار کو نہیں جایا جا سکتا۔"
+        ],
+        "solution": "نہیں، کلینک اتوار کو بند رہتا ہے۔"
+      },
+      "key_takeaways": [
+        "نوٹس میں دن، وقت اور ضروری کاغذات غور سے دیکھیں۔",
+        "'Do not' اور 'Closed' جیسے الفاظ پر خاص توجہ دیں۔",
+        "دوائی یا کھانے کی تاریخِ تنسیخ (Expiry) ضرور چیک کریں۔"
+      ],
+      "audio_note": "نوٹس کو دو بار پڑھیں: پہلے مجموعی مطلب اور پھر اعداد و ہدایات کے لیے۔",
+      "questions": [
+        {
+          "id": "english-l3-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "لیبل: 'Take 1 tablet after breakfast. Keep out of reach of children.' گولی کب کھانی چاہیے؟",
+          "options": [
+            {"id": "a", "text": "ناشتے سے پہلے (Before breakfast)"},
+            {"id": "b", "text": "ناشتے کے بعد (After breakfast)"},
+            {"id": "c", "text": "آدھی رات کو"},
+            {"id": "d", "text": "دوپہر سے پہلے دو گولیاں"}
+          ],
+          "hint": "'breakfast' سے پہلے لکھا ہوا لفظ دیکھیں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "لیبل میں واضح لکھا ہے: 'Take 1 tablet after breakfast' (ناشتے کے بعد)۔"
+        },
+        {
+          "id": "english-l3-q2",
+          "order_index": 2,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "نوٹس: 'Bus to Rawalpindi leaves at 7:30 AM from Gate 3.' درست یا غلط: مسافروں کو گیٹ 3 پر جانا چاہیے۔",
+          "options": [],
+          "hint": "نوٹس میں گیٹ نمبر دیکھیں۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "نوٹس کے مطابق بس گیٹ 3 سے روانہ ہوتی ہے۔"
+        },
+        {
+          "id": "english-l3-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "بورڈ: 'Boil drinking water for 5 minutes during monsoon.' اس بورڈ کا بنیادی مقصد کیا ہے؟",
+          "options": [
+            {"id": "a", "text": "چائے بیچنا"},
+            {"id": "b", "text": "پینے کے پانی کو محفوظ بنانا"},
+            {"id": "c", "text": "بارش کا وقت بتانا"},
+            {"id": "d", "text": "سڑک بند کرنا"}
+          ],
+          "hint": "پانی ابالنے سے جراثیم ختم ہوتے ہیں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "پانی ابالنے سے پینے کا پانی جراثیم سے محفوظ ہو جاتا ہے۔"
+        },
+        {
+          "id": "english-l3-q4",
+          "order_index": 4,
+          "question_type": "short_text",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "نوٹس: 'Library is open Monday to Friday. Closed Saturday and Sunday.' انگریزی میں کسی ایک بند دن کا نام لکھیں:",
+          "options": [],
+          "hint": "آخری جملے میں دو دن لکھے ہیں۔",
+          "answer_spec": {"accepted_texts": ["saturday", "sunday"]},
+          "explanation": "لائبریری Saturday اور Sunday کو بند رہتی ہے۔"
+        },
+        {
+          "id": "english-l3-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "کھانے کے پیکٹ پر 'EXP 09/2027' کا کیا مطلب ہے؟",
+          "options": [
+            {"id": "a", "text": "قیمت 9 روپے ہے"},
+            {"id": "b", "text": "ستمبر 2027 کے بعد استعمال نہ کریں"},
+            {"id": "c", "text": "9 منٹ پکائیں"},
+            {"id": "d", "text": "وزن 2027 گرام ہے"}
+          ],
+          "hint": "'EXP' کا مطلب Expiry Date ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "EXP تاریخِ تنسیخ ہے — ستمبر 2027 کے بعد اسے استعمال نہیں کرنا چاہیے۔"
+        }
+      ]
+    }
+  ]
+}

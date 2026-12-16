@@ -1,0 +1,326 @@
+{
+  "subject": {
+    "slug": "math",
+    "title": "بنیادی ریاضی",
+    "description": "روزمرہ حساب کتاب: گنتی، مقامی قیمت، کسور (حصے) اور گھریلو بجٹ۔",
+    "sort_order": 1
+  },
+  "lessons": [
+    {
+      "id": "math-l1-place-value",
+      "subject_slug": "math",
+      "level_slug": "beginner",
+      "level_order": 1,
+      "topic_slug": "place-value-counting",
+      "slug": "math-l1-place-value",
+      "version": 1,
+      "status": "published",
+      "prerequisites": [],
+      "estimated_minutes": 10,
+      "title": "مقامی قیمت اور روزمرہ گنتی",
+      "objective": "پاکستانی روپے کی مثالوں سے دو اور تین ہندسوں کے اعداد میں اکائی، دہائی اور سینکڑہ پہچاننا۔",
+      "summary": "سیکھیں کہ عدد میں ہر ہندسے کی قیمت اس کی جگہ کے مطابق کیسے بدلتی ہے، 1 روپے کے سکے سے 100 روپے کے نوٹ تک۔",
+      "explanation": [
+        "کسی بھی عدد میں ہر ہندسے کی قیمت اس کے مقام (جگہ) پر منحصر ہوتی ہے۔ دائیں طرف سے مقامات اکائی، دہائی اور سینکڑہ ہوتے ہیں۔",
+        "مثال کے طور پر 245 روپے میں 2 کا مطلب 2 سینکڑے (200)، 4 کا مطلب 4 دہائیاں (40) اور 5 کا مطلب 5 اکائیاں (5) ہے۔",
+        "اعداد کو سینکڑے، دہائی اور اکائی میں توڑ کر دکان پر بقایا رقم گننا بہت آسان ہو جاتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "آمنہ کے پاس 100 روپے کے تین نوٹ، 10 روپے کے دو نوٹ اور 1 روپے کے چھ سکے ہیں۔ اس کے پاس کل کتنے روپے ہیں؟",
+        "steps": [
+          "سینکڑے گنیں: 3 × 100 = 300۔",
+          "دہائیاں گنیں: 2 × 10 = 20۔",
+          "اکائیاں گنیں: 6 × 1 = 6۔",
+          "سب کو جمع کریں: 300 + 20 + 6 = 326۔"
+        ],
+        "solution": "آمنہ کے پاس کل 326 روپے ہیں۔"
+      },
+      "key_takeaways": [
+        "مقامی قیمت بتاتی ہے کہ ہر ہندسے کی اصل قیمت کیا ہے۔",
+        "10 اکائیاں = 1 دہائی؛ 10 دہائیاں = 1 سینکڑہ۔",
+        "توسیعی شکل (300 + 20 + 6) جمع کی جانچ میں مدد دیتی ہے۔"
+      ],
+      "audio_note": "ہر ہندسہ اونچی آواز میں پڑھیں: تین سو، بیس، چھ۔",
+      "questions": [
+        {
+          "id": "math-l1-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "عدد 472 میں ہندسہ 7 کی مقامی قیمت کیا ہے؟",
+          "options": [
+            {"id": "a", "text": "7"},
+            {"id": "b", "text": "70"},
+            {"id": "c", "text": "700"},
+            {"id": "d", "text": "72"}
+          ],
+          "hint": "دائیں طرف سے دیکھیں: پہلا مقام اکائی اور دوسرا دہائی ہے۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "ہندسہ 7 دہائی کے مقام پر ہے، اس لیے اس کی قیمت 7 × 10 = 70 ہے۔"
+        },
+        {
+          "id": "math-l1-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "بلال کے پاس 100 روپے کے چار نوٹ اور 10 روپے کے پانچ نوٹ ہیں۔ اس کے پاس کل کتنے روپے ہیں؟",
+          "options": [],
+          "hint": "4 کو 100 سے اور 5 کو 10 سے ضرب دے کر جمع کریں۔",
+          "answer_spec": {"correct_number": "450", "tolerance": "0"},
+          "explanation": "400 + 50 = 450 روپے۔"
+        },
+        {
+          "id": "math-l1-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: عدد 309 میں دہائی کے مقام پر 0 ہے۔",
+          "options": [],
+          "hint": "309 کے درمیانی ہندسے کو دیکھیں۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "309 میں 3 سینکڑے، 0 دہائیاں اور 9 اکائیاں ہیں، اس لیے بیان درست ہے۔"
+        },
+        {
+          "id": "math-l1-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "آپ نے 135 روپے کی سبزی خریدی اور 200 روپے دیے۔ آپ کو کتنے روپے واپس ملیں گے؟",
+          "options": [],
+          "hint": "200 میں سے 135 تفریق کریں۔",
+          "answer_spec": {"correct_number": "65", "tolerance": "0"},
+          "explanation": "200 - 135 = 65 روپے۔"
+        },
+        {
+          "id": "math-l1-q5",
+          "order_index": 5,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "608 کی درست توسیعی شکل کون سی ہے؟",
+          "options": [
+            {"id": "a", "text": "600 + 80"},
+            {"id": "b", "text": "60 + 8"},
+            {"id": "c", "text": "600 + 8"},
+            {"id": "d", "text": "6 + 0 + 8"}
+          ],
+          "hint": "6 سینکڑے، 0 دہائیاں اور 8 اکائیاں ہیں۔",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "608 برابر ہے 600 + 0 + 8 یعنی 600 + 8۔"
+        }
+      ]
+    },
+    {
+      "id": "math-l2-fractions-sharing",
+      "subject_slug": "math",
+      "level_slug": "developing",
+      "level_order": 2,
+      "topic_slug": "fractions-fair-sharing",
+      "slug": "math-l2-fractions-sharing",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["math-l1-place-value"],
+      "estimated_minutes": 12,
+      "title": "کسور اور برابر تقسیم",
+      "objective": "روزمرہ تقسیم اور پیمائش کے ذریعے آدھا، چوتھائی اور مساوی کسور کو سمجھنا۔",
+      "summary": "کسی پوری چیز کے برابر حصوں کو لکھنا اور یکساں مخرج والی کسور کو جمع کرنا سیکھیں۔",
+      "explanation": [
+        "کسر کسی پوری چیز کے برابر حصوں کو ظاہر کرتی ہے۔ نیچے والا عدد (مخرج) بتاتا ہے کہ کل کتنے برابر حصے کیے گئے ہیں۔",
+        "اوپر والا عدد (شمار کنندہ) بتاتا ہے کہ ہمارے پاس کتنے حصے ہیں۔ مثلاً 1/4 کا مطلب 4 برابر حصوں میں سے 1 حصہ ہے۔",
+        "جب دو کسور کا مخرج ایک جیسا ہو تو اوپر والے اعداد جمع کریں اور نیچے والا عدد وہی رکھیں: 1/4 + 2/4 = 3/4۔"
+      ],
+      "worked_example": {
+        "problem": "ایک درزی نے 1 میٹر کپڑے کے 4 برابر حصے کیے اور 3 حصے کالر میں استعمال کیے۔ کتنا حصہ باقی بچا؟",
+        "steps": [
+          "پورا کپڑا 4/4 ہے۔",
+          "استعمال شدہ حصہ 3/4 ہے۔",
+          "تفریق کریں: 4/4 - 3/4 = 1/4۔"
+        ],
+        "solution": "کپڑے کا 1/4 (ایک چوتھائی) حصہ باقی بچا۔"
+      },
+      "key_takeaways": [
+        "کسور کے لیے تمام حصوں کا برابر ہونا ضروری ہے۔",
+        "2/4 اور 1/2 برابر ہیں۔",
+        "یکساں مخرج والی کسور میں صرف شمار کنندہ جمع یا تفریق ہوتا ہے۔"
+      ],
+      "audio_note": "1/4 کو 'ایک چوتھائی' اور 3/4 کو 'تین چوتھائی' پڑھیں۔",
+      "questions": [
+        {
+          "id": "math-l2-q1",
+          "order_index": 1,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "ایک روٹی کے 4 برابر حصے کیے گئے۔ ثناء نے 2 حصے کھائے۔ یہ کس کسر کے برابر ہے؟",
+          "options": [
+            {"id": "a", "text": "1/4"},
+            {"id": "b", "text": "1/2"},
+            {"id": "c", "text": "3/4"},
+            {"id": "d", "text": "1/3"}
+          ],
+          "hint": "4 میں سے 2 برابر حصے آدھے کے برابر ہوتے ہیں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "2/4 برابر ہے 1/2 کے، کیونکہ 2 عدد 4 کا آدھا ہے۔"
+        },
+        {
+          "id": "math-l2-q2",
+          "order_index": 2,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "1/5 + 2/5 کس کے برابر ہے؟",
+          "options": [
+            {"id": "a", "text": "3/10"},
+            {"id": "b", "text": "3/5"},
+            {"id": "c", "text": "2/5"},
+            {"id": "d", "text": "1/5"}
+          ],
+          "hint": "نیچے 5 کو وہی رکھیں اور 1 + 2 جمع کریں۔",
+          "answer_spec": {"correct_option_id": "b"},
+          "explanation": "1/5 + 2/5 = 3/5۔"
+        },
+        {
+          "id": "math-l2-q3",
+          "order_index": 3,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: 1/3 کسر 1/6 سے بڑی ہے۔",
+          "options": [],
+          "hint": "ایک چیز کو 3 لوگوں میں بانٹیں تو 6 لوگوں کے مقابلے میں بڑا حصہ ملتا ہے۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "کم برابر حصوں میں ہر حصہ بڑا ہوتا ہے، اس لیے 1/3 > 1/6۔"
+        },
+        {
+          "id": "math-l2-q4",
+          "order_index": 4,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "پانی کی بوتل میں 2 لیٹر پانی ہے۔ آپ نے آدھا (1/2) پی لیا۔ کتنے لیٹر پانی باقی بچا؟",
+          "options": [],
+          "hint": "2 کا آدھا 1 ہوتا ہے۔",
+          "answer_spec": {"correct_number": "1", "tolerance": "0.01"},
+          "explanation": "2 لیٹر کا آدھا 1 لیٹر ہے، تو 1 لیٹر باقی بچا۔"
+        },
+        {
+          "id": "math-l2-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "20 آموں کا 1/4 (ایک چوتھائی) کتنے آم ہوں گے؟",
+          "options": [],
+          "hint": "20 کو 4 برابر حصوں میں تقسیم کریں۔",
+          "answer_spec": {"correct_number": "5", "tolerance": "0"},
+          "explanation": "20 ÷ 4 = 5 آم۔"
+        }
+      ]
+    },
+    {
+      "id": "math-l3-percentages-budget",
+      "subject_slug": "math",
+      "level_slug": "advancing",
+      "level_order": 3,
+      "topic_slug": "percentages-budgeting",
+      "slug": "math-l3-percentages-budget",
+      "version": 1,
+      "status": "published",
+      "prerequisites": ["math-l2-fractions-sharing"],
+      "estimated_minutes": 15,
+      "title": "فیصد اور گھریلو بجٹ",
+      "objective": "رعایت، بچت اور ماہانہ اخراجات کا حساب لگانے کے لیے 10%، 25% اور 50% معلوم کرنا۔",
+      "summary": "فیصد کو کسور سے جوڑ کر قیمتوں کا موازنہ کرنا اور بہتر بجٹ بنانا سیکھیں۔",
+      "explanation": [
+        "فیصد (%) کا مطلب '100 میں سے' ہے۔ 50% کا مطلب آدھا، 25% کا مطلب ایک چوتھائی اور 10% کا مطلب دسواں حصہ ہے۔",
+        "کسی بھی رقم کا 10% نکالنے کے لیے اسے 10 پر تقسیم کر دیں۔ مثلاً 800 روپے کا 10% = 80 روپے۔",
+        "10% معلوم ہو جائے تو اس کا دگنا 20% اور آدھا 5% ہوتا ہے۔"
+      ],
+      "worked_example": {
+        "problem": "ایک کاپی کی قیمت 200 روپے ہے اور اس پر 10% رعایت ہے۔ نئی قیمت کیا ہوگی؟",
+        "steps": [
+          "200 کا 10% معلوم کریں: 200 ÷ 10 = 20 روپے۔",
+          "اصل قیمت میں سے رعایت تفریق کریں: 200 - 20 = 180 روپے۔"
+        ],
+        "solution": "کاپی کی نئی قیمت 180 روپے ہے۔"
+      },
+      "key_takeaways": [
+        "10% = 10 پر تقسیم؛ 50% = 2 پر تقسیم؛ 25% = 4 پر تقسیم۔",
+        "رعایتی قیمت = اصل قیمت - رعایت۔",
+        "آمدنی کا 10% باقاعدگی سے بچانا مشکل وقت میں کام آتا ہے۔"
+      ],
+      "audio_note": "یاد رکھیں: فیصد یعنی فی صد (ہر سو میں سے)۔",
+      "questions": [
+        {
+          "id": "math-l3-q1",
+          "order_index": 1,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": true,
+          "prompt": "1500 روپے کا 10% کتنے روپے ہوگا؟",
+          "options": [],
+          "hint": "1500 کو 10 پر تقسیم کریں۔",
+          "answer_spec": {"correct_number": "150", "tolerance": "0"},
+          "explanation": "1500 ÷ 10 = 150 روپے۔"
+        },
+        {
+          "id": "math-l3-q2",
+          "order_index": 2,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ایک سولر لیمپ کی قیمت 1000 روپے ہے اور اس پر 25% رعایت ہے۔ آپ کتنے روپے ادا کریں گے؟",
+          "options": [],
+          "hint": "1000 کا 25% = 250۔ اب 1000 میں سے 250 تفریق کریں۔",
+          "answer_spec": {"correct_number": "750", "tolerance": "0"},
+          "explanation": "1000 - 250 = 750 روپے۔"
+        },
+        {
+          "id": "math-l3-q3",
+          "order_index": 3,
+          "question_type": "mcq",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "کون سی کسر 50% کے برابر ہے؟",
+          "options": [
+            {"id": "a", "text": "1/5"},
+            {"id": "b", "text": "1/4"},
+            {"id": "c", "text": "1/2"},
+            {"id": "d", "text": "3/4"}
+          ],
+          "hint": "100 میں سے 50 آدھا ہوتا ہے۔",
+          "answer_spec": {"correct_option_id": "c"},
+          "explanation": "50/100 برابر ہے 1/2 کے۔"
+        },
+        {
+          "id": "math-l3-q4",
+          "order_index": 4,
+          "question_type": "true_false",
+          "points": 1,
+          "is_diagnostic": false,
+          "prompt": "درست یا غلط: 500 کا 20% برابر ہے 100 کے۔",
+          "options": [],
+          "hint": "500 کا 10% = 50، اس لیے 20% دگنا یعنی 100 ہوگا۔",
+          "answer_spec": {"correct_bool": true},
+          "explanation": "500 کا 20% = 100، اس لیے بیان درست ہے۔"
+        },
+        {
+          "id": "math-l3-q5",
+          "order_index": 5,
+          "question_type": "numeric",
+          "points": 2,
+          "is_diagnostic": false,
+          "prompt": "ایک خاندان 20000 روپے کماتا ہے اور 10% بچت کرتا ہے۔ وہ کتنے روپے بچاتے ہیں؟",
+          "options": [],
+          "hint": "20000 کو 10 پر تقسیم کریں۔",
+          "answer_spec": {"correct_number": "2000", "tolerance": "0"},
+          "explanation": "20000 ÷ 10 = 2000 روپے۔"
+        }
+      ]
+    }
+  ]
+}
