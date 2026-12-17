@@ -56,9 +56,11 @@ class ContentService:
         require_permission(actor.role, Permission.READ_PUBLISHED_CONTENT)
         return self._repo.get_public_questions(lesson_id, include_unpublished=False)
 
-    def get_diagnostic_questions(self, actor: UserContext) -> list[QuestionPublic]:
+    def get_diagnostic_questions(
+        self, actor: UserContext, subject_slug: str | None = None
+    ) -> list[QuestionPublic]:
         require_permission(actor.role, Permission.READ_PUBLISHED_CONTENT)
-        return self._repo.get_diagnostic_public_questions()
+        return self._repo.get_diagnostic_public_questions(subject_slug=subject_slug)
 
     # --- Admin-only curriculum lifecycle operations ---
     def save_lesson_draft(

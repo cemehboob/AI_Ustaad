@@ -224,20 +224,16 @@ class LessonRepository:
         qs.sort(key=lambda q: q.order_index)
         return qs
 
-    def get_diagnostic_public_questions(self) -> list[QuestionPublic]:
-        """Return safe diagnostic questions from published lessons only."""
-        published_ids = {
-            l.id
-            for l in self._store.lessons.values()
-            if l.status == ContentStatus.PUBLISHED
-        }
-        qs = [
+    def get_diagnostic_public_questions(
+        self, subject_slug: str | None = None
+    ) -> list[QuestionPublic]:
+        """Return safe diagnostic questions from published lessons (filtered by subject when given)."""
+        return [
             q.to_public()
-            for q in self._store.questions.values()
-            if q.is_diagnostic and q.lesson_id in published_ids
+            for q in self.get_diagnostic_private_questions_internal(
+                subject_slug=subject_slug
+            )
         ]
-        qs.sort(key=lambda q: (q.lesson_id, q.order_index))
-        return qs
 
     def get_private_questions_internal(self, lesson_id: str) -> list[QuestionPrivate]:
         """Internal scoring/admin lookup including answer_spec. Never return to UI directly."""
@@ -247,7 +243,20 @@ class LessonRepository:
         qs.sort(key=lambda q: q.order_index)
         return qs
 
-    def get_diagnostic_private_questions_internal(self) -> list[QuestionPrivate]:
+    def get_diagnostic_private_questions_internal(
+        self, subject_slug: str | None = None
+    ) -> list[QuestionPrivate]:
+        if subject_slug:
+            subject_lessons = self.list_lessons(
+                include_unpublished=False, subject_slug=subject_slug
+            )
+            # Pick 3 questions per level (beginner, developing, advancing) -> 9 questions strictly for this subject
+            selected: list[QuestionPrivate] = []
+            for lesson in subject_lessons[:3]:
+                l_qs = self.get_private_questions_internal(lesson.id)
+                selected.extend(l_qs[:3])
+            return selected
+
         published_ids = {
             l.id
             for l in self._store.lessons.values()

@@ -194,10 +194,16 @@ class AssessmentService:
         return result
 
     def evaluate_diagnostic(
-        self, actor: UserContext, responses: list[QuestionResponseInput]
+        self,
+        actor: UserContext,
+        responses: list[QuestionResponseInput],
+        *,
+        subject_slug: str | None = None,
     ) -> DiagnosticResult:
         require_permission(actor.role, Permission.PRACTICE_TRANSIENT)
-        diag_questions = self._lesson_repo.get_diagnostic_private_questions_internal()
+        diag_questions = self._lesson_repo.get_diagnostic_private_questions_internal(
+            subject_slug=subject_slug
+        )
         response_map = {r.question_id: r.answer for r in responses}
 
         earned_total = 0
@@ -224,7 +230,7 @@ class AssessmentService:
         }
         placement = determine_placement_level(score_pct, subject_scores)
         recommended_id = self._learning_path.pick_starting_lesson_id(
-            placement, subject_scores
+            placement, subject_scores, preferred_subject=subject_slug
         )
 
         result = DiagnosticResult(

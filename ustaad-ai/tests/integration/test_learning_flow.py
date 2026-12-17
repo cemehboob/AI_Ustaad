@@ -54,6 +54,14 @@ def test_seed_curriculum_meets_minimum_counts_and_bilingual_parity(env: dict) ->
     diag = content.get_diagnostic_questions(guest)
     assert 8 <= len(diag) <= 12
 
+    # Subject-scoped diagnostic MUST return strictly questions for that subject only
+    for subj_slug in ("math", "biology", "islamiat", "physics"):
+        subj_diag = content.get_diagnostic_questions(guest, subject_slug=subj_slug)
+        assert len(subj_diag) == 9
+        for q in subj_diag:
+            lesson_obj = content.get_lesson(guest, q.lesson_id)
+            assert lesson_obj is not None and lesson_obj.subject_slug == subj_slug
+
 
 def test_guest_and_student_full_non_ai_flow_with_idempotency(env: dict) -> None:
     assessment = env["assessment"]

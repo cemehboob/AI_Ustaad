@@ -40,24 +40,27 @@ def render() -> None:
     if apply_subject_locale(chosen_subject):
         st.rerun()
 
+    diag_questions = services.content.get_diagnostic_questions(
+        user, subject_slug=chosen_subject
+    )
+    subj_title = subject_labels.get(chosen_subject, chosen_subject)
     st.divider()
     st.subheader(
-        "مختصر تشخیصی جائزہ (9 سوالات)"
+        f"مختصر تشخیصی جائزہ: {subj_title} ({len(diag_questions)} سوالات)"
         if locale == Locale.UR
-        else "Quick Starting-Level Check (9 Original Questions)"
+        else f"Quick Starting-Level Check: {subj_title} ({len(diag_questions)} Original Questions)"
     )
     st.caption(
-        "یہ جائزہ صرف آپ کے لیے مناسب ابتدائی سطح (ابتدائی / درمیانی / اعلیٰ بنیادی) تجویز کرتا ہے — یہ کوئی رسمی اسکول گریڈ نہیں ہے۔"
+        "یہ جائزہ صرف منتخب مضمون کے لیے مناسب ابتدائی سطح (ابتدائی / درمیانی / اعلیٰ بنیادی) تجویز کرتا ہے — یہ کوئی رسمی اسکول گریڈ نہیں ہے۔"
         if locale == Locale.UR
-        else "This short check suggests a comfortable starting level (Beginner / Developing / Advancing) — not a formal school grade."
+        else "This short check suggests a comfortable starting level for the selected subject (Beginner / Developing / Advancing) — not a formal school grade."
     )
 
-    diag_questions = services.content.get_diagnostic_questions(user)
     if not diag_questions:
         st.warning("No diagnostic questions available yet.")
         return
 
-    with st.form("diagnostic_form"):
+    with st.form(f"diagnostic_form_{chosen_subject}"):
         responses: list[QuestionResponseInput] = []
         for idx, q in enumerate(diag_questions, start=1):
             st.markdown(f"**{idx}. {q.prompt.get(locale)}**")
@@ -102,7 +105,9 @@ def render() -> None:
             use_container_width=True,
         )
         if submitted:
-            result = services.assessment.evaluate_diagnostic(user, responses)
+            result = services.assessment.evaluate_diagnostic(
+                user, responses, subject_slug=chosen_subject
+            )
             st.session_state["last_diagnostic"] = result
             render_success_state(
                 f"Score: {result.score_percent:.0f}% ({result.earned_points}/{result.total_points})"
