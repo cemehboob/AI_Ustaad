@@ -140,3 +140,34 @@ def test_pii_redaction_and_safeguarding_flags(env: dict) -> None:
     assert "prompt_injection_attempt" in flags
     assert "safeguarding_alert" in flags
     assert "03001234567" not in cleaned
+
+
+def test_groq_automatic_failover_and_live_model_test(env: dict) -> None:
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        model_id = body["model"]
+        calls.append(model_id)
+        if model_id == "bad-primary-model":
+            return httpx.Response(404, json={"error": {"message": "model_not_found"}})
+        content = json.dumps({"answer": "Failover succeeded!", "hints": ["Hint"], "safety_flags": []})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    provider = GroqAIProvider(
+        api_key="k",
+        model="bad-primary-model",
+        failover_model="openai/gpt-oss-20b",
+        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    ai = AIService(attempts_repo=env["attempts_repo"], config=env["config"], provider=provider)
+
+    reply = ai.ask_tutor(env["student1"], "Help with math", Locale.EN)
+    assert reply.is_fallback is False
+    assert "Failover succeeded!" in reply.answer
+    assert "bad-primary-model" in calls and "openai/gpt-oss-20b" in calls
+
+    ok, msg = ai.test_model(env["admin"], "openai/gpt-oss-20b")
+    assert ok is True and "Connected" in msg
+    ok_bad, _ = ai.test_model(env["admin"], "bad-primary-model")
+    assert ok_bad is False

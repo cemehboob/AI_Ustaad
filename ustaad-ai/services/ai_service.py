@@ -49,11 +49,26 @@ class AIService:
         self._daily_user_quota = max(0, int(daily_user_quota))
         self._daily_global_quota = max(0, int(daily_global_quota))
 
-    def update_model(self, actor: UserContext, model_name: str) -> None:
+    def update_model(
+        self, actor: UserContext, model_name: str, failover_model_name: str | None = None
+    ) -> None:
         require_permission(actor.role, Permission.CONFIGURE_AI_BUDGET)
         cleaned = model_name.strip()
         if cleaned and not isinstance(self._provider, DisabledAIProvider):
             self._provider.model_name = cleaned
+        if failover_model_name is not None and not isinstance(
+            self._provider, DisabledAIProvider
+        ):
+            setattr(self._provider, "failover_model_name", failover_model_name.strip())
+
+    def test_model(self, actor: UserContext, model_name: str) -> tuple[bool, str]:
+        require_permission(actor.role, Permission.CONFIGURE_AI_BUDGET)
+        if isinstance(self._provider, DisabledAIProvider):
+            return False, "AI provider is currently disabled."
+        tester = getattr(self._provider, "test_model", None)
+        if callable(tester):
+            return tester(model_name)
+        return False, f"Live model test is not implemented for '{self._provider.provider_name}'."
 
     def get_status(self, actor: UserContext) -> AIStatus:
         uid = actor.user_id or "guest"
@@ -280,6 +295,7 @@ class AIService:
         return {
             "provider": self._provider.provider_name,
             "model": self._provider.model_name,
+            "failover_model": getattr(self._provider, "failover_model_name", ""),
             "kill_switch_disabled": self._kill_switch_disabled,
             "daily_user_quota": self._daily_user_quota,
             "daily_global_quota": self._daily_global_quota,

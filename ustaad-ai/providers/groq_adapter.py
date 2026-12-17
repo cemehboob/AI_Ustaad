@@ -29,18 +29,20 @@ class GroqAIProvider(BaseAIProvider):
         self,
         *,
         api_key: str,
-        model: str = "llama-3.1-8b-instant",
+        model: str = "openai/gpt-oss-20b",
+        failover_model: str = "",
         timeout_seconds: float = 15.0,
         max_retries: int = 1,
         http_client: httpx.Client | None = None,
     ) -> None:
         self._api_key = api_key
         self.model_name = model
+        self.failover_model_name = failover_model.strip()
         self._timeout = timeout_seconds
         self._max_retries = max_retries
         self._http_client = http_client
 
-    def _call_chat(self, prompt_text: str) -> str:
+    def _call_single_model(self, model_id: str, prompt_text: str) -> str:
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
@@ -57,7 +59,7 @@ class GroqAIProvider(BaseAIProvider):
 
         for _ in range(self._max_retries + 2):
             payload: dict[str, object] = {
-                "model": self.model_name,
+                "model": model_id,
                 "messages": base_messages,
                 "temperature": 0.3,
             }
@@ -73,7 +75,6 @@ class GroqAIProvider(BaseAIProvider):
                         resp = client.post(GROQ_API_URL, headers=headers, json=payload)
 
                 if resp.status_code == 400 and use_json_mode:
-                    # Fallback if Groq json_object validation rejects output on this model
                     use_json_mode = False
                     try:
                         err_body = resp.json().get("error", {}).get("message", resp.text[:160])
@@ -97,7 +98,33 @@ class GroqAIProvider(BaseAIProvider):
             except Exception as exc:
                 last_error_detail = f"{type(exc).__name__}"
 
-        raise ProviderError(f"Groq request failed ({last_error_detail})")
+        raise ProviderError(f"Groq model '{model_id}' failed ({last_error_detail})")
+
+    def _call_chat(self, prompt_text: str) -> str:
+        try:
+            return self._call_single_model(self.model_name, prompt_text)
+        except ProviderError as primary_exc:
+            if self.failover_model_name and self.failover_model_name != self.model_name:
+                try:
+                    return self._call_single_model(self.failover_model_name, prompt_text)
+                except ProviderError as failover_exc:
+                    raise ProviderError(
+                        f"{primary_exc}; failover also failed: {failover_exc}"
+                    ) from failover_exc
+            raise
+
+    def test_model(self, model_id: str) -> tuple[bool, str]:
+        """Run a lightweight connectivity check against a specific Groq model ID."""
+        cleaned = model_id.strip()
+        if not cleaned:
+            return False, "Please enter a Model ID to test."
+        try:
+            self._call_single_model(
+                cleaned, 'Reply with JSON: {"status": "ok"}'
+            )
+            return True, f"Connected! Model '{cleaned}' responded successfully."
+        except ProviderError as exc:
+            return False, str(exc)
 
     def generate_tutor_reply(
         self, context: str, question: str, locale: Locale, level: str

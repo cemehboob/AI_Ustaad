@@ -25,6 +25,7 @@ class AppConfig:
     ai_enabled: bool
     groq_api_key: str
     groq_model: str
+    groq_failover_model: str
     gemini_api_key: str
     gemini_model: str
     ai_daily_user_quota: int
@@ -65,7 +66,8 @@ def load_config() -> AppConfig:
         ai_provider=_read_setting("AI_PROVIDER", "disabled").strip().lower(),
         ai_enabled=ai_enabled_raw in {"1", "true", "yes", "on"},
         groq_api_key=_read_setting("GROQ_API_KEY", "").strip(),
-        groq_model=_read_setting("GROQ_MODEL", "llama-3.1-8b-instant").strip(),
+        groq_model=_read_setting("GROQ_MODEL", "openai/gpt-oss-20b").strip(),
+        groq_failover_model=_read_setting("GROQ_FAILOVER_MODEL", "").strip(),
         gemini_api_key=_read_setting("GEMINI_API_KEY", "").strip(),
         gemini_model=_read_setting("GEMINI_MODEL", "gemini-2.0-flash").strip(),
         ai_daily_user_quota=max(1, int(_read_setting("AI_DAILY_USER_QUOTA", "20"))),

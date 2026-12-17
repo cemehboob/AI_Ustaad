@@ -52,7 +52,7 @@ class ServiceContainer:
 
 
 @st.cache_resource
-def get_services() -> ServiceContainer:
+def get_services(_cache_version: int = 3) -> ServiceContainer:
     """Create shared stateless/repository services.
 
     NOTE: This NEVER caches any authenticated Supabase client or user JWT.

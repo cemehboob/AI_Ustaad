@@ -259,39 +259,61 @@ def render() -> None:
         st.json(snapshot)
         provider_name = str(snapshot["provider"])
         current_model = str(snapshot["model"])
-        suggested_models = (
-            [
-                "llama-3.1-8b-instant",
-                "llama-3.3-70b-versatile",
-                "meta-llama/llama-4-scout-17b-16e-instruct",
-                "qwen/qwen3-32b",
-            ]
-            if provider_name == "groq"
-            else (
-                ["gemini-2.0-flash", "gemini-2.5-flash"]
-                if provider_name == "gemini"
-                else ["none"]
+        current_failover = str(snapshot.get("failover_model", ""))
+
+        st.markdown("**Model Configuration & Live Connectivity Test** *(Free-text — enter any supported model ID)*")
+        c_pm, c_pt = st.columns([3, 1], vertical_alignment="bottom")
+        with c_pm:
+            primary_model_input = st.text_input(
+                f"Primary {provider_name.title()} Model ID",
+                value=current_model,
+                placeholder="e.g. openai/gpt-oss-20b",
+                key="adm_primary_model_input",
+                disabled=provider_name == "disabled",
             )
-        )
-        if current_model not in suggested_models:
-            suggested_models = [current_model] + suggested_models
+        with c_pt:
+            if st.button(
+                "Test Primary",
+                key="adm_test_primary_btn",
+                icon=":material/network_check:",
+                disabled=provider_name == "disabled",
+                use_container_width=True,
+            ):
+                with st.spinner(f"Testing '{primary_model_input}'..."):
+                    ok, msg = services.ai.test_model(user, primary_model_input)
+                if ok:
+                    render_success_state(msg)
+                else:
+                    render_error_state(msg)
+
+        c_fm, c_ft = st.columns([3, 1], vertical_alignment="bottom")
+        with c_fm:
+            failover_model_input = st.text_input(
+                f"Failover {provider_name.title()} Model ID (optional — used automatically if Primary fails)",
+                value=current_failover,
+                placeholder="e.g. llama-3.1-8b-instant",
+                key="adm_failover_model_input",
+                disabled=provider_name == "disabled",
+            )
+        with c_ft:
+            if st.button(
+                "Test Failover",
+                key="adm_test_failover_btn",
+                icon=":material/network_check:",
+                disabled=provider_name == "disabled" or not failover_model_input.strip(),
+                use_container_width=True,
+            ):
+                with st.spinner(f"Testing '{failover_model_input}'..."):
+                    ok, msg = services.ai.test_model(user, failover_model_input)
+                if ok:
+                    render_success_state(msg)
+                else:
+                    render_error_state(msg)
 
         with st.form("admin_ai_budget_form"):
             kill_switch = st.checkbox(
                 "Emergency AI Kill Switch (Pause all AI calls immediately)",
                 value=snapshot["kill_switch_disabled"],
-            )
-            chosen_preset = st.selectbox(
-                f"Active {provider_name.title()} Model",
-                options=suggested_models,
-                index=suggested_models.index(current_model),
-                disabled=provider_name == "disabled",
-            )
-            custom_model = st.text_input(
-                "Or enter a custom Model ID (optional — overrides dropdown above)",
-                value="",
-                placeholder="e.g. llama-3.3-70b-versatile",
-                disabled=provider_name == "disabled",
             )
             user_quota = st.number_input(
                 "Daily Per-User AI Quota",
@@ -315,16 +337,19 @@ def render() -> None:
             if st.form_submit_button("Update AI & Studio Settings", type="primary", icon=":material/tune:"):
                 services.ai.set_kill_switch(user, kill_switch)
                 services.ai.update_quotas(user, int(user_quota), int(global_quota))
-                target_model = custom_model.strip() or chosen_preset
-                if provider_name != "disabled" and target_model:
-                    services.ai.update_model(user, target_model)
+                if provider_name != "disabled" and primary_model_input.strip():
+                    services.ai.update_model(
+                        user,
+                        primary_model_input.strip(),
+                        failover_model_name=failover_model_input.strip(),
+                    )
                 st.session_state["admin_sim_default_mode"] = default_sim_mode
                 render_success_state(
-                    f"AI guardrails, active model ({target_model}), and Simulation Studio defaults updated."
+                    f"Updated! Primary: '{primary_model_input.strip()}', Failover: '{failover_model_input.strip() or 'none'}'."
                 )
                 st.rerun()
         st.caption(
-            "Tip: Changes take effect immediately. To make a new default persist across full Streamlit Cloud reboots, also update GROQ_MODEL (or GEMINI_MODEL) in App Settings → Secrets."
+            "Tip: Changes take effect immediately. To persist defaults across full Streamlit Cloud reboots, also set GROQ_MODEL and GROQ_FAILOVER_MODEL in App Settings → Secrets."
         )
 
     with tab_analytics:

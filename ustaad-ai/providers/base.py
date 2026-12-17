@@ -190,6 +190,7 @@ def build_provider(config: AppConfig) -> BaseAIProvider:
         return GroqAIProvider(
             api_key=config.groq_api_key,
             model=config.groq_model,
+            failover_model=config.groq_failover_model,
             timeout_seconds=config.ai_timeout_seconds,
             max_retries=config.ai_max_retries,
         )
