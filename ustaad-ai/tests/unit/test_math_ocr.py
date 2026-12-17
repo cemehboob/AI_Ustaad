@@ -72,3 +72,33 @@ def test_no_api_key_returns_honest_fallback() -> None:
     res = extract_math_from_image(b"\xff\xd8fake", "image/jpeg", config=cfg)
     assert res.ok is False
     assert "GROQ_API_KEY" in res.message
+
+
+def test_groq_vision_404_falls_back_to_next_vision_model_and_strips_think() -> None:
+    import json
+
+    tried_models: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        model = body["model"]
+        tried_models.append(model)
+        if len(tried_models) == 1:
+            return httpx.Response(404, json={"error": {"message": "model not found"}})
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": "<think>reading fraction</think>\n3/5 + 2/3"}}]},
+        )
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    res = extract_math_from_image(
+        b"\xff\xd8fake",
+        "image/jpeg",
+        config=_cfg(),
+        http_client=client,
+        preferred_vision_model="deprecated/model-id",
+    )
+    assert res.ok is True
+    assert res.extracted_text == "3/5 + 2/3"
+    assert tried_models[0] == "deprecated/model-id"
+    assert tried_models[1] == "qwen/qwen3.8-27b"

@@ -334,6 +334,11 @@ def render() -> None:
                     st.session_state.get("admin_sim_default_mode", "2.5D")
                 ),
             )
+            vision_model_input = st.text_input(
+                "Vision / Math Image OCR Model ID (Groq Multimodal)",
+                value=st.session_state.get("admin_vision_model", "qwen/qwen3.8-27b"),
+                placeholder="e.g. qwen/qwen3.8-27b",
+            )
             if st.form_submit_button("Update AI & Studio Settings", type="primary", icon=":material/tune:"):
                 services.ai.set_kill_switch(user, kill_switch)
                 services.ai.update_quotas(user, int(user_quota), int(global_quota))
@@ -344,8 +349,10 @@ def render() -> None:
                         failover_model_name=failover_model_input.strip(),
                     )
                 st.session_state["admin_sim_default_mode"] = default_sim_mode
+                if vision_model_input.strip():
+                    st.session_state["admin_vision_model"] = vision_model_input.strip()
                 render_success_state(
-                    f"Updated! Primary: '{primary_model_input.strip()}', Failover: '{failover_model_input.strip() or 'none'}'."
+                    f"Updated! Primary: '{primary_model_input.strip()}', Failover: '{failover_model_input.strip() or 'none'}', Vision: '{vision_model_input.strip()}'."
                 )
                 st.rerun()
         st.caption(

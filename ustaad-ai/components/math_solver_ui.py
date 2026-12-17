@@ -246,7 +246,11 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
                     # Automatically extract math once when a new image is uploaded
                     if st.session_state.get(last_sig_key) != file_sig:
                         with st.spinner("Reading math question from image..."):
-                            ocr = extract_math_from_image(raw_bytes, mime_type=uploaded.type)
+                            ocr = extract_math_from_image(
+                                raw_bytes,
+                                mime_type=uploaded.type,
+                                preferred_vision_model=st.session_state.get("admin_vision_model"),
+                            )
                         st.session_state[last_sig_key] = file_sig
                         st.session_state[ocr_msg_key] = ocr
                         if ocr.ok and ocr.extracted_text:
@@ -266,7 +270,11 @@ def render_math_solver_section(locale: Locale, *, key_prefix: str = "math_solver
                         icon=":material/document_scanner:",
                     ):
                         with st.spinner("Reading math question from image..."):
-                            ocr = extract_math_from_image(raw_bytes, mime_type=uploaded.type)
+                            ocr = extract_math_from_image(
+                                raw_bytes,
+                                mime_type=uploaded.type,
+                                preferred_vision_model=st.session_state.get("admin_vision_model"),
+                            )
                         st.session_state[ocr_msg_key] = ocr
                         if ocr.ok and ocr.extracted_text:
                             st.session_state[input_key] = ocr.extracted_text
