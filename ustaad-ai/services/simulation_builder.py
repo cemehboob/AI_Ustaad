@@ -23,6 +23,9 @@ class SimulationScene:
     subtitle: str
     badge: str
     narration: str
+    card_front: str = ""
+    card_back: str = ""
+    flow_label: str = ""
 
 
 def build_lesson_scenes(
@@ -30,7 +33,7 @@ def build_lesson_scenes(
     locale: Locale,
     style: str = "process_flow",
 ) -> list[SimulationScene]:
-    """Deterministically transform a bilingual Lesson into 6 animated scenes."""
+    """Deterministically transform a bilingual Lesson into 6 style-specific animated scenes."""
     is_ur = locale == Locale.UR
     title = lesson.title.get(locale)
     objective = lesson.objective.get(locale)
@@ -51,94 +54,79 @@ def build_lesson_scenes(
     steps_joined = " ".join(f"({i + 1}) {st}" for i, st in enumerate(we_steps))
     takeaways_joined = " • ".join(takeaways) if takeaways else objective
 
-    style_tag = {
-        "process_flow": ("PROCESS FLOW" if not is_ur else "مرحلہ وار بہاؤ"),
-        "worked_walkthrough": ("WORKED WALKTHROUGH" if not is_ur else "حل شدہ مثال"),
-        "concept_cards": ("CONCEPT CARDS" if not is_ur else "بنیادی تصورات"),
-    }.get(style, "SIMULATION")
+    step_1 = we_steps[0] if len(we_steps) > 0 else expl_1
+    step_2 = we_steps[1] if len(we_steps) > 1 else (we_steps[0] if we_steps else expl_2)
+    step_rest = (
+        " ".join(we_steps[2:])
+        if len(we_steps) > 2
+        else (we_steps[-1] if we_steps else we_solution)
+    )
+    tk_1 = takeaways[0] if len(takeaways) > 0 else objective
+    tk_2 = " • ".join(takeaways[1:]) if len(takeaways) > 1 else summary
 
-    if is_ur:
-        raw_scenes = [
-            (
-                f"بنیادی تصور اور مقصد • {style_tag}",
-                f"بنیادی تصور: {title}",
-                f"{objective} {summary}",
-                lesson.subject_slug.upper(),
-            ),
-            (
-                "تفصیلی وضاحت • حصہ 1",
-                f"اہم اصول سمجھیں: {title}",
-                expl_1,
-                "بنیادی اصول",
-            ),
-            (
-                "عملی اطلاق • حصہ 2",
-                "روزمرہ زندگی میں استعمال",
-                expl_2,
-                "عملی مثال",
-            ),
-            (
-                "حل شدہ مثال • سوال",
-                "آئیے ایک مثال حل کریں",
-                we_problem,
-                "سوال",
-            ),
-            (
-                "مرحلہ وار حل",
-                f"جواب: {we_solution}",
-                steps_joined or we_solution,
-                "مکمل حل",
-            ),
-            (
-                "اہم نکات اور اگلا قدم",
-                "یاد رکھنے کے اہم نکات",
-                takeaways_joined,
-                "مشق کے لیے تیار",
-            ),
-        ]
+    # Each tuple: (tag, title, body, badge, card_front, card_back, flow_label)
+    if style == "worked_walkthrough":
+        if is_ur:
+            raw_scenes = [
+                ("مرحلہ 1 • سوال سمجھیں", f"سوال: {title}", we_problem, "سوال کا جائزہ", we_problem, we_problem, "سوال"),
+                ("مرحلہ 2 • بنیادی اصول", "حل کے لیے اہم اصول", expl_1, "قانون / اصول", expl_1, expl_1, "اصول"),
+                ("مرحلہ 3 • پہلا قدم", "حل کا پہلا مرحلہ", step_1, "قدم 1", step_1, step_1, "قدم 1"),
+                ("مرحلہ 4 • دوسرا قدم", "حل کا دوسرا مرحلہ", step_2, "قدم 2", step_2, step_2, "قدم 2"),
+                ("مرحلہ 5 • حتمی حساب", "آخری مرحلہ اور جانچ", step_rest, "قدم 3", step_rest, step_rest, "حساب"),
+                ("مرحلہ 6 • تصدیق شدہ جواب", f"حتمی جواب: {we_solution}", f"{we_solution} — {tk_1}", "مکمل حل ✓", we_problem, we_solution, "جواب ✓"),
+            ]
+        else:
+            raw_scenes = [
+                ("STEP 1 • READ THE PROBLEM", f"Worked Problem: {title}", we_problem, "Problem Statement", we_problem, we_problem, "Problem"),
+                ("STEP 2 • RECALL THE RULE", "Concept & Rule Needed", expl_1, "Key Rule", expl_1, expl_1, "Rule"),
+                ("STEP 3 • FIRST OPERATION", "Worked Step 1", step_1, "Step 1 of Solution", step_1, step_1, "Step 1"),
+                ("STEP 4 • NEXT OPERATION", "Worked Step 2", step_2, "Step 2 of Solution", step_2, step_2, "Step 2"),
+                ("STEP 5 • FINAL COMPUTATION", "Completing the Solution", step_rest, "Step 3 of Solution", step_rest, step_rest, "Solve"),
+                ("STEP 6 • VERIFIED ANSWER", f"Final Answer: {we_solution}", f"{we_solution} — {tk_1}", "Verified ✓", we_problem, we_solution, "Verify ✓"),
+            ]
+    elif style == "concept_cards":
+        if is_ur:
+            raw_scenes = [
+                ("فلیش کارڈ 1 از 6 • ہدف", f"کارڈ 1: {title} کا مقصد", objective, "مقصد کارڈ", f"{title} سیکھنے کا بنیادی مقصد کیا ہے؟", objective, "مقصد"),
+                ("فلیش کارڈ 2 از 6 • بنیادی تصور", "کارڈ 2: کلیدی تصور", expl_1, "تصور کارڈ", f"{title} کا بنیادی اصول کیا ہے؟", expl_1, "تصور"),
+                ("فلیش کارڈ 3 از 6 • عملی مثال", "کارڈ 3: روزمرہ استعمال", expl_2, "عملی کارڈ", "یہ تصور روزمرہ زندگی میں کہاں استعمال ہوتا ہے؟", expl_2, "استعمال"),
+                ("فلیش کارڈ 4 از 6 • فوری سوال", "کارڈ 4: خود آزمائیں", f"{we_problem} → {we_solution}", "سوال و جواب", we_problem, f"جواب: {we_solution}", "آزمائش"),
+                ("فلیش کارڈ 5 از 6 • اہم نکتہ 1", "کارڈ 5: یاد رکھنے کی بات", tk_1, "اہم نکتہ", "اس سبق کا پہلا اہم نکتہ کیا ہے؟", tk_1, "نکتہ 1"),
+                ("فلیش کارڈ 6 از 6 • خلاصہ", "کارڈ 6: مکمل خلاصہ", tk_2, "خلاصہ کارڈ", "مشق سے پہلے کیا یاد رکھنا چاہیے؟", tk_2, "خلاصہ"),
+            ]
+        else:
+            raw_scenes = [
+                ("FLASHCARD 1 OF 6 • GOAL", f"Card 1: Why Learn {title}?", objective, "Goal Card", f"What will you be able to do after mastering {title}?", objective, "Goal"),
+                ("FLASHCARD 2 OF 6 • CORE IDEA", "Card 2: Core Concept", expl_1, "Concept Card", f"How does {title} work at its core?", expl_1, "Concept"),
+                ("FLASHCARD 3 OF 6 • REAL WORLD", "Card 3: Everyday Connection", expl_2, "Real-World Card", f"Where do we use {title} in daily life?", expl_2, "Daily Use"),
+                ("FLASHCARD 4 OF 6 • QUICK CHECK", "Card 4: Example Flashcard", f"{we_problem} → {we_solution}", "Q & A Card", f"Try solving: {we_problem}", f"Answer: {we_solution}", "Q & A"),
+                ("FLASHCARD 5 OF 6 • TAKEAWAY 1", "Card 5: Key Rule to Remember", tk_1, "Memory Card", "What is the #1 takeaway from this lesson?", tk_1, "Key Rule"),
+                ("FLASHCARD 6 OF 6 • TAKEAWAY 2", "Card 6: Quick Recap", tk_2, "Recap Card", "What else should you keep in mind before practice?", tk_2, "Recap"),
+            ]
     else:
-        raw_scenes = [
-            (
-                f"CORE CONCEPT & OVERVIEW • {style_tag}",
-                f"Core Concept: {title}",
-                f"{objective} {summary}",
-                lesson.subject_slug.title(),
-            ),
-            (
-                "DETAILED EXPLANATION • PART 1",
-                f"Understanding {title}",
-                expl_1,
-                "Foundation",
-            ),
-            (
-                "EVERYDAY CONTEXT • PART 2",
-                "How It Works in Daily Life",
-                expl_2,
-                "Real-World Use",
-            ),
-            (
-                "WORKED EXAMPLE • PROBLEM",
-                "Let's Walk Through an Example",
-                we_problem,
-                "Worked Example",
-            ),
-            (
-                "STEP-BY-STEP SOLUTION",
-                f"Solution: {we_solution}",
-                steps_joined or we_solution,
-                "Verified Steps",
-            ),
-            (
-                "KEY TAKEAWAYS & PRACTICE",
-                "Remember These Key Points",
-                takeaways_joined,
-                "Ready for Practice",
-            ),
-        ]
+        # process_flow (default)
+        if is_ur:
+            raw_scenes = [
+                ("مرحلہ 1 • آغاز اور ہدف (PROCESS FLOW)", f"بنیادی تصور: {title}", f"{objective} {summary}", lesson.subject_slug.upper(), title, f"{objective} {summary}", "آغاز"),
+                ("مرحلہ 2 • بنیادی عمل", f"اصول سمجھیں: {title}", expl_1, "بنیادی اصول", title, expl_1, "اصول"),
+                ("مرحلہ 3 • عملی بہاؤ", "روزمرہ زندگی میں عمل", expl_2, "عملی بہاؤ", title, expl_2, "اطلاق"),
+                ("مرحلہ 4 • مثال کا آغاز", "مثال میں اصول لاگو کریں", we_problem, "سوال", we_problem, we_problem, "مثال"),
+                ("مرحلہ 5 • تبدیلی اور حل", f"نتیجہ: {we_solution}", steps_joined or we_solution, "نتیجہ", we_problem, steps_joined or we_solution, "نتیجہ"),
+                ("مرحلہ 6 • خلاصہ اور مشق", "اہم نکات کا خلاصہ", takeaways_joined, "مشق کے لیے تیار", title, takeaways_joined, "خلاصہ"),
+            ]
+        else:
+            raw_scenes = [
+                ("STAGE 1 • INPUT & GOAL (PROCESS FLOW)", f"Process Overview: {title}", f"{objective} {summary}", lesson.subject_slug.title(), title, f"{objective} {summary}", "1. Goal"),
+                ("STAGE 2 • CORE MECHANISM", f"Core Mechanism: {title}", expl_1, "Core Rule", title, expl_1, "2. Rule"),
+                ("STAGE 3 • REAL-WORLD FLOW", "How It Flows in Daily Life", expl_2, "Application", title, expl_2, "3. Context"),
+                ("STAGE 4 • WORKED INPUT", "Applying to an Example", we_problem, "Worked Input", we_problem, we_problem, "4. Input"),
+                ("STAGE 5 • STEP TRANSFORMATION", f"Output: {we_solution}", steps_joined or we_solution, "Output Result", we_problem, steps_joined or we_solution, "5. Output"),
+                ("STAGE 6 • TAKEAWAY PIPELINE", "Key Takeaways & Next Step", takeaways_joined, "Ready for Practice", title, takeaways_joined, "6. Summary"),
+            ]
 
     total = len(raw_scenes)
     scenes: list[SimulationScene] = []
-    for idx, (tag, s_title, body, badge) in enumerate(raw_scenes, start=1):
+    for idx, (tag, s_title, body, badge, c_front, c_back, f_label) in enumerate(raw_scenes, start=1):
         narration = (
             f"مرحلہ {idx} از {total}: {s_title}۔ {body}"
             if is_ur
@@ -154,6 +142,9 @@ def build_lesson_scenes(
                 subtitle=body,
                 badge=badge,
                 narration=narration,
+                card_front=c_front,
+                card_back=c_back,
+                flow_label=f_label,
             )
         )
     return scenes
@@ -188,6 +179,8 @@ def detect_visual_simulation_type(lesson: Lesson) -> str:
         return "solar_system"
     if "fraction" in haystack:
         return "fractions"
+    if "percent" in haystack or "budget" in haystack or "discount" in haystack:
+        return "percentages"
     if "place-value" in haystack or "place value" in haystack:
         return "place_value"
     return "text"
@@ -393,6 +386,29 @@ def _build_visual_svg(sim_type: str, is_ur: bool) -> str:
         </svg>
         """
 
+    if sim_type == "percentages":
+        l_total = "کل رقم: 1,000 روپے (100%)" if is_ur else "Total Amount: PKR 1,000 (100%)"
+        l_disc = "25% رعایت / بچت (250 روپے)" if is_ur else "25% Discount / Saving (PKR 250)"
+        l_rem = "75% باقی رقم (750 روپے)" if is_ur else "75% Remaining Price (PKR 750)"
+        return f"""
+        <svg viewBox="0 0 760 240" class="sim-svg" aria-label="Percentages and Budgeting">
+          <g class="vis-part" data-steps="1,2,6">
+            <text x="380" y="34" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="700" class="svg-label">{l_total}</text>
+            <rect x="60" y="52" width="640" height="44" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="60" y="52" width="640" height="44" rx="10" fill="#0284C7" opacity="0.35"/>
+            <text x="380" y="79" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">100% = PKR 1,000</text>
+          </g>
+          <g class="vis-part" data-steps="1,3,4,5,6">
+            <rect x="60" y="124" width="160" height="52" rx="10" fill="#D97706" stroke="#FDE68A" stroke-width="2" class="pulse-slow"/>
+            <text x="140" y="155" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">25% (250)</text>
+            <rect x="228" y="124" width="472" height="52" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>
+            <text x="464" y="155" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">75% (PKR 750)</text>
+            <text x="140" y="202" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="700" class="svg-label">{l_disc}</text>
+            <text x="464" y="202" text-anchor="middle" fill="#5EEAD4" font-size="12.5" font-weight="700" class="svg-label">{l_rem}</text>
+          </g>
+        </svg>
+        """
+
     if sim_type == "place_value":
         return """
         <svg viewBox="0 0 760 250" class="sim-svg" aria-label="Place Value">
@@ -457,11 +473,70 @@ def build_simulation_html(
     lang_code = "ur-PK" if is_ur else "en-US"
     lang_badge = "UR" if is_ur else "EN"
     subject_upper = html.escape(lesson.subject_slug.upper())
-    style_label = html.escape(style.replace("_", " "))
+    style_safe = style if style in {"process_flow", "worked_walkthrough", "concept_cards"} else "process_flow"
+    style_label = html.escape(style_safe.replace("_", " "))
     mode_safe = visual_mode if visual_mode in {"2D", "2.5D", "3D"} else "2.5D"
     visual_sim_type = detect_visual_simulation_type(lesson)
     visual_svg = _build_visual_svg(visual_sim_type, is_ur)
     sim_kind_badge = "VISUAL DIAGRAM" if visual_sim_type != "text" else "TEXTUAL WALKTHROUGH"
+    we_problem_escaped = html.escape(lesson.worked_example.problem.get(locale))
+    we_solution_escaped = html.escape(lesson.worked_example.solution.get(locale))
+
+    if style_safe == "worked_walkthrough":
+        lbl_prob = "سوال (Problem)" if is_ur else "PROBLEM STATEMENT"
+        lbl_ans = "تصدیق شدہ جواب (Verified Answer)" if is_ur else "VERIFIED ANSWER"
+        stage_markup = f"""
+      <div class="wt-board">
+        <div class="wt-problem-banner">
+          <span class="wt-chip">{lbl_prob}</span>
+          <div class="wt-problem-text">{we_problem_escaped}</div>
+        </div>
+        <div class="wt-steps-list" id="wtStepsList"></div>
+        <div class="wt-answer-box" id="wtAnswerBox" style="display:none;">
+          <span class="wt-ans-chip">✓ {lbl_ans}</span>
+          <span class="wt-ans-text">{we_solution_escaped}</span>
+        </div>
+      </div>"""
+    elif style_safe == "concept_cards":
+        lbl_flip = "کارڈ پلٹیں" if is_ur else "Flip Card"
+        lbl_front = "سوال / تصور (FRONT)" if is_ur else "CONCEPT PROMPT (FRONT)"
+        lbl_back = "وضاحت / جواب (BACK)" if is_ur else "EXPLANATION & ANSWER (BACK)"
+        stage_markup = f"""
+      <div class="deck-wrap">
+        <div class="flip-card" id="flipCard" title="Click to flip card">
+          <div class="flip-card-inner" id="flipCardInner">
+            <div class="flip-face flip-front">
+              <div class="flip-top-row">
+                <span class="scene-tag" id="sceneTag"></span>
+                <span class="face-pill front-pill">{lbl_front}</span>
+              </div>
+              <h2 class="flip-prompt" id="cardFrontText"></h2>
+              <div class="flip-hint">👆 {'جواب دیکھنے کے لیے کارڈ پر کلک کریں' if is_ur else 'Click card or press Flip Card to reveal answer'}</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-top-row">
+                <span class="scene-pill" id="scenePill"></span>
+                <span class="face-pill back-pill">{lbl_back}</span>
+              </div>
+              <p class="flip-answer" id="cardBackText"></p>
+            </div>
+          </div>
+        </div>
+        <div class="deck-actions">
+          <button type="button" class="ctrl active-amber" id="btnFlipCard">🔄 {lbl_flip}</button>
+        </div>
+      </div>"""
+    else:
+        # process_flow
+        flow_ribbon = '<div class="flow-pipeline" id="flowPipeline"></div>'
+        if visual_svg:
+            stage_markup = f"{visual_svg}{flow_ribbon}"
+        else:
+            stage_markup = f"""{flow_ribbon}
+      <div class="scene-tag" id="sceneTag"></div>
+      <h2 class="scene-heading" id="sceneHeading"></h2>
+      <p class="scene-body" id="sceneBody"></p>
+      <span class="scene-pill" id="scenePill"></span>"""
 
     return f"""<!DOCTYPE html>
 <html lang="{lang_code}" dir="{direction}">
@@ -734,10 +809,226 @@ def build_simulation_html(
     color: #FBBF24;
     font-size: 11.5px;
   }}
+  /* --- Style 1: Process Flow Pipeline --- */
+  .flow-pipeline {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 2px;
+  }}
+  .flow-node {{
+    flex: 1 1 0;
+    min-width: 82px;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #334155;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }}
+  .flow-node.done {{
+    background: rgba(15, 118, 110, 0.35);
+    border-color: #2DD4BF;
+    color: #CCFBF1;
+  }}
+  .flow-node.active {{
+    background: linear-gradient(135deg, #0284C7, #0D9488);
+    border-color: #7DD3FC;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.45);
+  }}
+  .flow-arrow {{
+    color: #38BDF8;
+    font-weight: 800;
+    font-size: 13px;
+    opacity: 0.7;
+  }}
+  /* --- Style 2: Worked Example Walkthrough Chalkboard --- */
+  .style-worked_walkthrough .scene-card {{
+    background: linear-gradient(155deg, #0B2620 0%, #0F2E28 60%, #091E1A 100%);
+    border-color: rgba(45, 212, 191, 0.45);
+  }}
+  .wt-problem-banner {{
+    background: rgba(15, 118, 110, 0.25);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }}
+  .wt-chip {{
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #5EEAD4;
+    margin-bottom: 4px;
+  }}
+  .wt-problem-text {{
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }}
+  .wt-steps-list {{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }}
+  .wt-step-row {{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(2, 6, 23, 0.45);
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.25s ease;
+  }}
+  .wt-step-row.done {{
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #D1FAE5;
+  }}
+  .wt-step-row.active {{
+    background: rgba(217, 119, 6, 0.22);
+    border-color: #FBBF24;
+    color: #FEF3C7;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+  }}
+  .wt-step-row.locked {{
+    opacity: 0.35;
+    color: #94A3B8;
+  }}
+  .wt-step-num {{
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: #1E293B;
+    color: #CBD5E1;
+  }}
+  .wt-step-row.done .wt-step-num {{ background: #059669; color: #FFFFFF; }}
+  .wt-step-row.active .wt-step-num {{ background: #D97706; color: #FFFFFF; }}
+  .wt-answer-box {{
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(5, 150, 105, 0.28);
+    border: 1.5px solid #34D399;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }}
+  .wt-ans-chip {{ font-size: 11.5px; font-weight: 800; color: #6EE7B7; }}
+  .wt-ans-text {{ font-size: 15px; font-weight: 800; color: #FFFFFF; }}
+  /* --- Style 3: Interactive 3D Concept Flip Cards --- */
+  .style-concept_cards .scene-card {{
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 0;
+  }}
+  .deck-wrap {{
+    max-width: 720px;
+    margin: 0 auto;
+    perspective: 1200px;
+  }}
+  .flip-card {{
+    width: 100%;
+    min-height: 215px;
+    cursor: pointer;
+    position: relative;
+  }}
+  .flip-card-inner {{
+    position: relative;
+    width: 100%;
+    min-height: 215px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }}
+  .flip-card.flipped .flip-card-inner {{
+    transform: rotateY(180deg);
+  }}
+  .flip-face {{
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55), 0 6px 0 -2px rgba(129, 140, 248, 0.25);
+  }}
+  .flip-front {{
+    background: linear-gradient(145deg, #1E1B4B 0%, #312E81 60%, #1E293B 100%);
+    border: 1.5px solid #818CF8;
+  }}
+  .flip-back {{
+    background: linear-gradient(145deg, #064E3B 0%, #0F766E 60%, #0F172A 100%);
+    border: 1.5px solid #2DD4BF;
+    transform: rotateY(180deg);
+  }}
+  .flip-top-row {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }}
+  .face-pill {{
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }}
+  .front-pill {{ background: rgba(129, 140, 248, 0.25); color: #C7D2FE; border: 1px solid #818CF8; }}
+  .back-pill {{ background: rgba(45, 212, 191, 0.25); color: #99F6E4; border: 1px solid #2DD4BF; }}
+  .flip-prompt {{
+    font-size: 20px;
+    font-weight: 700;
+    color: #FDE047;
+    margin: 12px 0;
+    line-height: 1.45;
+  }}
+  .flip-answer {{
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #F8FAFC;
+    margin: 10px 0;
+  }}
+  .flip-hint {{
+    font-size: 12px;
+    color: #C7D2FE;
+    opacity: 0.85;
+  }}
+  .deck-actions {{
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }}
 </style>
 </head>
 <body>
-<div class="studio-shell mode-{mode_safe.replace('.', '').lower()}" id="studioShell">
+<div class="studio-shell mode-{mode_safe.replace('.', '').lower()} style-{style_safe}" id="studioShell">
   <div class="stage-header">
     <div class="meta-top" id="metaTop">USTAAD AI {mode_safe} SIMULATION • {subject_upper} • SCENE 1/{len(scenes)}</div>
     <div class="meta-right" id="metaRight">{sim_kind_badge} • {mode_safe} • {lang_badge} • {style_label}</div>
@@ -748,7 +1039,7 @@ def build_simulation_html(
   <div class="canvas-area">
     <div class="stepper" id="stepper"></div>
     <div class="scene-card" id="sceneCard">
-      {visual_svg if visual_svg else '<div class="scene-tag" id="sceneTag"></div><h2 class="scene-heading" id="sceneHeading"></h2><p class="scene-body" id="sceneBody"></p><span class="scene-pill" id="scenePill"></span>'}
+      {stage_markup}
     </div>
     <div class="subtitle-box" id="subtitleBox"></div>
   </div>
@@ -802,7 +1093,9 @@ const SCENES = {scenes_json};
 const LANG_CODE = "{lang_code}";
 const SUBJECT_UPPER = "{subject_upper}";
 const LANG_BADGE = "{lang_badge}";
+const STYLE_KEY = "{style_safe}";
 const STYLE_LABEL = "{style_label}";
+const SIM_KIND_BADGE = "{sim_kind_badge}";
 
 let currentIdx = 0;
 let playing = false;
@@ -812,6 +1105,7 @@ let narrationOn = {"true" if enable_narration else "false"};
 let subtitlesOn = {"true" if enable_subtitles else "false"};
 let labelsOn = true;
 let timerId = null;
+let flipTimerId = null;
 let subtitleTimerId = null;
 
 const shell = document.getElementById("studioShell");
@@ -824,17 +1118,24 @@ const sceneTag = document.getElementById("sceneTag");
 const sceneHeading = document.getElementById("sceneHeading");
 const sceneBody = document.getElementById("sceneBody");
 const scenePill = document.getElementById("scenePill");
+const flowPipeline = document.getElementById("flowPipeline");
+const wtStepsList = document.getElementById("wtStepsList");
+const wtAnswerBox = document.getElementById("wtAnswerBox");
+const flipCard = document.getElementById("flipCard");
+const cardFrontText = document.getElementById("cardFrontText");
+const cardBackText = document.getElementById("cardBackText");
+const btnFlipCard = document.getElementById("btnFlipCard");
 const subtitleBox = document.getElementById("subtitleBox");
 const transcriptBox = document.getElementById("transcriptBox");
 const voiceNote = document.getElementById("voiceNote");
 
 function updateModeButtons() {{
-  shell.className = "studio-shell mode-" + visualMode.replace(".", "").toLowerCase();
+  shell.className = "studio-shell mode-" + visualMode.replace(".", "").toLowerCase() + " style-" + STYLE_KEY;
   ["2D", "2.5D", "3D"].forEach(m => {{
     const el = document.getElementById("mode" + m.replace(".", ""));
     el.className = "ctrl" + (m === visualMode ? " primary" : "");
   }});
-  metaRight.textContent = visualMode + " • " + LANG_BADGE + " • " + STYLE_LABEL;
+  metaRight.textContent = SIM_KIND_BADGE + " • " + visualMode + " • " + LANG_BADGE + " • " + STYLE_LABEL;
   const s = SCENES[currentIdx];
   metaTop.textContent = "USTAAD AI " + visualMode + " SIMULATION • " + SUBJECT_UPPER + " • SCENE " + s.step + "/" + s.total;
 }}
@@ -934,6 +1235,7 @@ function speakCurrent() {{
 }}
 
 function renderScene(speak = false) {{
+  clearTimeout(flipTimerId);
   const s = SCENES[currentIdx];
   stageTitle.textContent = s.title;
   progressFill.style.width = ((s.step / s.total) * 100) + "%";
@@ -942,6 +1244,59 @@ function renderScene(speak = false) {{
   if (sceneBody) sceneBody.textContent = s.body;
   if (scenePill) scenePill.textContent = s.badge;
   transcriptBox.innerHTML = "<strong style='color:#38BDF8;'>STEP " + s.step + " VOICE-OVER (" + LANG_BADGE + "):</strong> " + s.narration;
+
+  // Style 1: Process Flow horizontal connected pipeline
+  if (flowPipeline) {{
+    flowPipeline.innerHTML = "";
+    SCENES.forEach((sc, idx) => {{
+      const node = document.createElement("div");
+      node.className = "flow-node" + (idx === currentIdx ? " active" : idx < currentIdx ? " done" : "");
+      node.textContent = sc.flow_label || ("Stage " + sc.step);
+      node.onclick = () => {{ currentIdx = idx; renderScene(true); }};
+      flowPipeline.appendChild(node);
+      if (idx < SCENES.length - 1) {{
+        const arrow = document.createElement("span");
+        arrow.className = "flow-arrow";
+        arrow.textContent = document.documentElement.dir === "rtl" ? "←" : "→";
+        flowPipeline.appendChild(arrow);
+      }}
+    }});
+  }}
+
+  // Style 2: Worked Example Walkthrough progressive derivation trail
+  if (wtStepsList) {{
+    wtStepsList.innerHTML = "";
+    SCENES.forEach((sc, idx) => {{
+      const row = document.createElement("div");
+      const statusCls = idx < currentIdx ? "done" : idx === currentIdx ? "active" : "locked";
+      row.className = "wt-step-row " + statusCls;
+      const num = document.createElement("span");
+      num.className = "wt-step-num";
+      num.textContent = idx < currentIdx ? "✓" : String(sc.step);
+      const txt = document.createElement("div");
+      txt.innerHTML = "<strong>" + sc.title + ":</strong> " + (idx <= currentIdx ? sc.body : "···");
+      row.appendChild(num);
+      row.appendChild(txt);
+      row.style.cursor = "pointer";
+      row.onclick = () => {{ currentIdx = idx; renderScene(true); }};
+      wtStepsList.appendChild(row);
+    }});
+    if (wtAnswerBox) {{
+      wtAnswerBox.style.display = currentIdx === SCENES.length - 1 ? "flex" : "none";
+    }}
+  }}
+
+  // Style 3: Interactive 3D Concept Flip Cards
+  if (flipCard && cardFrontText && cardBackText) {{
+    flipCard.classList.remove("flipped");
+    cardFrontText.textContent = s.card_front || s.title;
+    cardBackText.textContent = s.card_back || s.body;
+    if (playing) {{
+      flipTimerId = setTimeout(() => {{
+        flipCard.classList.add("flipped");
+      }}, Math.round(1600 / speed));
+    }}
+  }}
 
   // Synchronize animated visual diagram parts with the active step (1..6)
   document.querySelectorAll(".vis-part").forEach(part => {{
@@ -968,6 +1323,16 @@ function renderScene(speak = false) {{
   updateToggleButtons();
   animateSubtitles(s.subtitle);
   if (speak) speakCurrent();
+}}
+
+if (flipCard) {{
+  flipCard.onclick = () => {{ flipCard.classList.toggle("flipped"); }};
+}}
+if (btnFlipCard) {{
+  btnFlipCard.onclick = (e) => {{
+    e.stopPropagation();
+    if (flipCard) flipCard.classList.toggle("flipped");
+  }};
 }}
 
 function scheduleNext() {{

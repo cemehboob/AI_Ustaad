@@ -147,7 +147,8 @@ def render_simulation_studio(lesson: Lesson, locale: Locale) -> None:
         enable_subtitles=enable_subtitles,
         scene_audio_uris=scene_audio_uris,
     )
-    components.html(sim_html, height=690, scrolling=False)
+    iframe_height = 760 if sim_style == "worked_walkthrough" else 690
+    components.html(sim_html, height=iframe_height, scrolling=False)
 
     st.download_button(
         label="Download Offline Simulation (HTML)",

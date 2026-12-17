@@ -59,3 +59,30 @@ def test_simulation_builds_six_scenes_for_all_subjects_and_locales() -> None:
             assert 'value="girl"' in html_doc
             assert 'value="boy"' in html_doc
             assert "data:audio/mpeg;base64,SUQz" in html_doc
+
+
+def test_each_simulation_style_renders_distinct_scenes_and_layout() -> None:
+    repo = LessonRepository()
+    lesson = repo.get_lesson("math-l3-percentages-budget")
+    assert lesson is not None
+    assert detect_visual_simulation_type(lesson) == "percentages"
+
+    pf_scenes = build_lesson_scenes(lesson, Locale.EN, style="process_flow")
+    wt_scenes = build_lesson_scenes(lesson, Locale.EN, style="worked_walkthrough")
+    cc_scenes = build_lesson_scenes(lesson, Locale.EN, style="concept_cards")
+
+    # Scenes must differ meaningfully across all three styles
+    assert [s.title for s in pf_scenes] != [s.title for s in wt_scenes]
+    assert [s.title for s in wt_scenes] != [s.title for s in cc_scenes]
+    assert [s.body for s in pf_scenes] != [s.body for s in wt_scenes]
+
+    pf_html = build_simulation_html(lesson, Locale.EN, style="process_flow")
+    wt_html = build_simulation_html(lesson, Locale.EN, style="worked_walkthrough")
+    cc_html = build_simulation_html(lesson, Locale.EN, style="concept_cards")
+
+    assert 'id="flowPipeline"' in pf_html
+    assert 'id="wtStepsList"' in wt_html and 'id="wtAnswerBox"' in wt_html
+    assert 'id="flipCard"' in cc_html and 'id="btnFlipCard"' in cc_html
+    assert "style-process_flow" in pf_html
+    assert "style-worked_walkthrough" in wt_html
+    assert "style-concept_cards" in cc_html
