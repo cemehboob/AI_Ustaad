@@ -42,16 +42,25 @@ class GroqAIProvider(BaseAIProvider):
         self._max_retries = max_retries
         self._http_client = http_client
 
-    def _call_single_model(self, model_id: str, prompt_text: str) -> str:
+    def _call_single_model(
+        self, model_id: str, prompt_text: str, *, locale: Locale | None = None
+    ) -> str:
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
         }
+        sys_content = (
+            "You are Ustaad AI. Follow all safety rules and respond ONLY with a valid JSON object."
+        )
+        if locale is not None and getattr(locale, "value", str(locale)) == "ur":
+            sys_content += (
+                " CRITICAL LANGUAGE RULE: The learner selected Urdu (ur). "
+                "You MUST write ALL human-readable text values ('answer', 'hints', "
+                "'strengths', 'improvements', 'comment') in natural Urdu script (اردو). "
+                "NEVER write explanations or hints in English."
+            )
         base_messages = [
-            {
-                "role": "system",
-                "content": "You are Ustaad AI. Follow all safety rules and respond ONLY with a valid JSON object.",
-            },
+            {"role": "system", "content": sys_content},
             {"role": "user", "content": prompt_text},
         ]
         use_json_mode = True
@@ -100,13 +109,15 @@ class GroqAIProvider(BaseAIProvider):
 
         raise ProviderError(f"Groq model '{model_id}' failed ({last_error_detail})")
 
-    def _call_chat(self, prompt_text: str) -> str:
+    def _call_chat(self, prompt_text: str, *, locale: Locale | None = None) -> str:
         try:
-            return self._call_single_model(self.model_name, prompt_text)
+            return self._call_single_model(self.model_name, prompt_text, locale=locale)
         except ProviderError as primary_exc:
             if self.failover_model_name and self.failover_model_name != self.model_name:
                 try:
-                    return self._call_single_model(self.failover_model_name, prompt_text)
+                    return self._call_single_model(
+                        self.failover_model_name, prompt_text, locale=locale
+                    )
                 except ProviderError as failover_exc:
                     raise ProviderError(
                         f"{primary_exc}; failover also failed: {failover_exc}"
@@ -138,7 +149,7 @@ class GroqAIProvider(BaseAIProvider):
                 "learner_question": question[:800],
             },
         )
-        raw = self._call_chat(rendered)
+        raw = self._call_chat(rendered, locale=locale)
         return parse_tutor_reply(raw, provider=self.provider_name, locale=locale)
 
     def evaluate_response(
@@ -153,7 +164,7 @@ class GroqAIProvider(BaseAIProvider):
                 "learner_answer": answer[:1500],
             },
         )
-        raw = self._call_chat(rendered)
+        raw = self._call_chat(rendered, locale=locale)
         return parse_evaluation_result(raw, provider=self.provider_name, locale=locale)
 
     def generate_practice(
@@ -167,5 +178,5 @@ class GroqAIProvider(BaseAIProvider):
                 "locale": locale.value,
             },
         )
-        raw = self._call_chat(rendered)
+        raw = self._call_chat(rendered, locale=locale)
         return parse_practice_draft(raw, provider=self.provider_name)

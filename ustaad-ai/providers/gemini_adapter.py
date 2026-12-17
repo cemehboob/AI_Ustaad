@@ -40,14 +40,24 @@ class GeminiAIProvider(BaseAIProvider):
         self._max_retries = max_retries
         self._http_client = http_client
 
-    def _call_generate(self, prompt_text: str) -> str:
+    def _call_generate(
+        self, prompt_text: str, *, locale: Locale | None = None
+    ) -> str:
         url = f"{GEMINI_API_BASE}/{self.model_name}:generateContent"
         headers = {
             "Content-Type": "application/json",
             "x-goog-api-key": self._api_key,
         }
+        effective_prompt = prompt_text
+        if locale is not None and getattr(locale, "value", str(locale)) == "ur":
+            effective_prompt = (
+                "CRITICAL LANGUAGE RULE: The learner selected Urdu (ur). "
+                "Write ALL human-readable JSON values ('answer', 'hints', 'strengths', "
+                "'improvements', 'comment') strictly in natural Urdu script (اردو), NEVER English.\n\n"
+                + prompt_text
+            )
         payload = {
-            "contents": [{"parts": [{"text": prompt_text}]}],
+            "contents": [{"parts": [{"text": effective_prompt}]}],
             "generationConfig": {
                 "temperature": 0.3,
                 "responseMimeType": "application/json",
@@ -84,7 +94,7 @@ class GeminiAIProvider(BaseAIProvider):
                 "learner_question": question[:800],
             },
         )
-        raw = self._call_generate(rendered)
+        raw = self._call_generate(rendered, locale=locale)
         return parse_tutor_reply(raw, provider=self.provider_name, locale=locale)
 
     def evaluate_response(
@@ -99,7 +109,7 @@ class GeminiAIProvider(BaseAIProvider):
                 "learner_answer": answer[:1500],
             },
         )
-        raw = self._call_generate(rendered)
+        raw = self._call_generate(rendered, locale=locale)
         return parse_evaluation_result(raw, provider=self.provider_name, locale=locale)
 
     def generate_practice(
@@ -113,5 +123,5 @@ class GeminiAIProvider(BaseAIProvider):
                 "locale": locale.value,
             },
         )
-        raw = self._call_generate(rendered)
+        raw = self._call_generate(rendered, locale=locale)
         return parse_practice_draft(raw, provider=self.provider_name)
